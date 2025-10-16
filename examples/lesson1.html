@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 1: CSS Introduction - Interactive Example</title>
+    <link rel="stylesheet" href="styles_lesson1.css">
+    <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+    <div class="example-container">
+        <header class="example-header">
+            <h1>Lesson 1: CSS Introduction</h1>
+            <p class="lesson-subtitle">Learn the three ways to apply CSS to HTML</p>
+            <nav class="example-nav">
+                <a href="../index.html" class="nav-link">← Back to Course</a>
+                <a href="../lessons/lesson1.md" class="nav-link">📖 Lesson Notes</a>
+                <a href="lesson2.html" class="nav-link">Next Example →</a>
+            </nav>
+        </header>
+
+        <main class="example-content">
+            <section class="demo-section">
+                <h2>CSS Methods Demonstration</h2>
+                
+                <!-- External CSS -->
+                <div class="css-method">
+                    <h3>1. External CSS (Recommended)</h3>
+                    <p class="external-style">This paragraph is styled using external CSS linked from <code>styles_lesson1.css</code></p>
+                    <div class="code-example">
+                        <pre><code>&lt;link rel="stylesheet" href="styles_lesson1.css"&gt;</code></pre>
+                    </div>
+                </div>
+
+                <!-- Internal CSS -->
+                <div class="css-method">
+                    <h3>2. Internal CSS</h3>
+                    <p class="internal-style">This paragraph uses internal CSS defined in the &lt;style&gt; tag</p>
+                    <div class="code-example">
+                        <pre><code>&lt;style&gt;
+.internal-style {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    padding: 1rem;
+    border-radius: 8px;
+}
+&lt;/style&gt;</code></pre>
+                    </div>
+                </div>
+
+                <!-- Inline CSS -->
+                <div class="css-method">
+                    <h3>3. Inline CSS</h3>
+                    <p style="color: #e74c3c; font-weight: bold; padding: 1rem; border: 2px dashed #e74c3c; border-radius: 8px; background: rgba(231, 76, 60, 0.1);">This paragraph uses inline CSS with the style attribute</p>
+                    <div class="code-example">
+                        <pre><code>&lt;p style="color: #e74c3c; font-weight: bold;"&gt;Inline styled text&lt;/p&gt;</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section class="interactive-section">
+                <h2>🎯 Try It Yourself</h2>
+                <div class="exercise-box">
+                    <h4>Exercise: Modify CSS Properties</h4>
+                    <p>Right-click on any styled element and select "Inspect Element" to see the CSS. Try modifying the styles in your browser's developer tools!</p>
+                    
+                    <div class="practice-elements">
+                        <div class="practice-box" id="box1">
+                            <h4>Practice Box 1</h4>
+                            <p>Try changing my background color!</p>
+                        </div>
+                        <div class="practice-box" id="box2">
+                            <h4>Practice Box 2</h4>
+                            <p>Try changing my font size!</p>
+                        </div>
+                        <div class="practice-box" id="box3">
+                            <h4>Practice Box 3</h4>
+                            <p>Try adding a border to me!</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="concept-section">
+                <h2>📚 Key Concepts Review</h2>
+                <div class="concept-grid">
+                    <div class="concept-card">
+                        <h4>CSS Syntax</h4>
+                        <div class="syntax-example">
+                            <pre><code>selector {
+    property: value;
+    property: value;
+}</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="concept-card">
+                        <h4>Cascade Priority</h4>
+                        <ol>
+                            <li><strong>Inline styles</strong> (highest)</li>
+                            <li><strong>Internal styles</strong></li>
+                            <li><strong>External styles</strong> (lowest)</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="concept-card">
+                        <h4>Best Practices</h4>
+                        <ul>
+                            <li>Use external CSS for maintainability</li>
+                            <li>Keep content and presentation separate</li>
+                            <li>Use meaningful class names</li>
+                            <li>Avoid inline styles when possible</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="example-footer">
+            <p>💡 <strong>Tip:</strong> Open your browser's developer tools (F12) to inspect and modify CSS in real-time!</p>
+            <button onclick="markLessonComplete(1)" class="btn btn-primary">Mark Lesson 1 Complete ✓</button>
+        </footer>
+    </div>
+
+    <!-- Internal CSS for this example -->
+    <style>
+        .internal-style {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        
+        .practice-elements {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .practice-box {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .practice-box:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        
+        .concept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .concept-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .syntax-example {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-top: 1rem;
+        }
+    </style>
+
+    <script src="../assets/main.js"></script>
+    <script>
+        // Add some interactivity for learning
+        document.querySelectorAll('.practice-box').forEach((box, index) => {
+            box.addEventListener('click', function() {
+                const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#ffeaa7'];
+                this.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                this.style.transform = 'scale(1.05)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 200);
+            });
+        });
+    </script>
+</body>
+</html>

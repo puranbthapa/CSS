@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Box Model - Interactive Examples | Class XI</title>
+    <link rel="stylesheet" href="../assets/styles.css">
+    <link rel="stylesheet" href="styles_lesson3.css">
+</head>
+<body>
+    <div class="example-container">
+        <!-- Header -->
+        <header class="example-header">
+            <h1>CSS Box Model</h1>
+            <p class="lesson-subtitle">Understanding Content, Padding, Border, and Margin</p>
+            <nav class="example-nav">
+                <a href="../index.html" class="nav-link">← Back to Course</a>
+                <a href="lesson2.html" class="nav-link">← Previous: Selectors</a>
+                <a href="lesson4.html" class="nav-link">Next: Colors & Units →</a>
+                <a href="../lessons/lesson3.md" class="nav-link">📖 Read Lesson</a>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="example-content">
+            
+            <!-- Interactive Box Model Visualizer -->
+            <section class="demo-section">
+                <h3>🎯 Interactive Box Model Visualizer</h3>
+                <p>Adjust the values below to see how the box model works in real-time:</p>
+                
+                <div class="box-model-demo">
+                    <div class="controls-panel">
+                        <div class="control-group">
+                            <label>Content (Width × Height):</label>
+                            <input type="range" id="content-width" min="100" max="300" value="200">
+                            <span id="width-value">200px</span> ×
+                            <input type="range" id="content-height" min="50" max="200" value="100">
+                            <span id="height-value">100px</span>
+                        </div>
+
+                        <div class="control-group">
+                            <label>Padding:</label>
+                            <input type="range" id="padding-control" min="0" max="50" value="20">
+                            <span id="padding-value">20px</span>
+                        </div>
+
+                        <div class="control-group">
+                            <label>Border Width:</label>
+                            <input type="range" id="border-control" min="0" max="20" value="5">
+                            <span id="border-value">5px</span>
+                        </div>
+
+                        <div class="control-group">
+                            <label>Margin:</label>
+                            <input type="range" id="margin-control" min="0" max="50" value="15">
+                            <span id="margin-value">15px</span>
+                        </div>
+                    </div>
+
+                    <div class="box-model-container">
+                        <div class="box-model-element" id="demo-box">
+                            <div class="content-area">CONTENT</div>
+                        </div>
+                        
+                        <div class="box-model-labels">
+                            <div class="label margin-label">Margin</div>
+                            <div class="label border-label">Border</div>
+                            <div class="label padding-label">Padding</div>
+                            <div class="label content-label">Content</div>
+                        </div>
+                    </div>
+
+                    <div class="calculations">
+                        <h4>📊 Calculated Dimensions:</h4>
+                        <div class="calc-grid">
+                            <div class="calc-item">
+                                <strong>Content:</strong> <span id="calc-content"></span>
+                            </div>
+                            <div class="calc-item">
+                                <strong>+ Padding:</strong> <span id="calc-padding"></span>
+                            </div>
+                            <div class="calc-item">
+                                <strong>+ Border:</strong> <span id="calc-border"></span>
+                            </div>
+                            <div class="calc-item total">
+                                <strong>Total Size:</strong> <span id="calc-total"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Box Sizing Demo -->
+            <section class="demo-section">
+                <h3>📦 Box Sizing Comparison</h3>
+                <p>See the difference between <code>content-box</code> and <code>border-box</code>:</p>
+                
+                <div class="box-sizing-demo">
+                    <div class="sizing-comparison">
+                        <div class="box-example content-box">
+                            <h4>box-sizing: content-box (default)</h4>
+                            <p>Width: 200px<br>
+                            Padding: 20px<br>
+                            Border: 5px<br>
+                            <strong>Total: 250px</strong></p>
+                        </div>
+                        
+                        <div class="box-example border-box">
+                            <h4>box-sizing: border-box</h4>
+                            <p>Width: 200px<br>
+                            Padding: 20px<br>
+                            Border: 5px<br>
+                            <strong>Total: 200px</strong></p>
+                        </div>
+                    </div>
+
+                    <div class="toggle-container">
+                        <button id="sizing-toggle" class="interactive-btn">
+                            Toggle Box Sizing
+                        </button>
+                        <p class="toggle-info">Click to see how box-sizing affects dimensions</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Margin Collapsing Demo -->
+            <section class="demo-section">
+                <h3>🔄 Margin Collapsing Demonstration</h3>
+                <p>Vertical margins between elements can collapse. See it in action:</p>
+                
+                <div class="margin-demo">
+                    <div class="margin-example">
+                        <div class="margin-box first-box">
+                            <strong>Box 1</strong>
+                            <br>margin-bottom: <span class="margin-value">30px</span>
+                        </div>
+                        
+                        <div class="margin-box second-box">
+                            <strong>Box 2</strong>
+                            <br>margin-top: <span class="margin-value">20px</span>
+                        </div>
+                        
+                        <div class="actual-margin">
+                            Actual margin: <strong>30px</strong> (larger value wins)
+                        </div>
+                    </div>
+
+                    <div class="margin-controls">
+                        <label>First box margin-bottom:</label>
+                        <input type="range" id="margin1" min="10" max="50" value="30">
+                        <span id="margin1-display">30px</span>
+
+                        <label>Second box margin-top:</label>
+                        <input type="range" id="margin2" min="10" max="50" value="20">
+                        <span id="margin2-display">20px</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Padding vs Margin Examples -->
+            <section class="demo-section">
+                <h3>🎯 Padding vs Margin: Visual Comparison</h3>
+                <p>Understanding when to use padding versus margin:</p>
+                
+                <div class="padding-margin-demo">
+                    <div class="comparison-grid">
+                        <div class="example-card padding-example">
+                            <h4>Using Padding</h4>
+                            <div class="demo-element padding-demo-element">
+                                Click me!
+                            </div>
+                            <p>✅ Padding extends the clickable area<br>
+                            ✅ Background color fills padding<br>
+                            ✅ Good for buttons and clickable elements</p>
+                        </div>
+
+                        <div class="example-card margin-example">
+                            <h4>Using Margin</h4>
+                            <div class="demo-element margin-demo-element">
+                                Click me!
+                            </div>
+                            <p>❌ Margin creates space outside element<br>
+                            ❌ Background doesn't extend to margin<br>
+                            ✅ Good for spacing between elements</p>
+                        </div>
+                    </div>
+
+                    <div class="interaction-demo">
+                        <p><strong>Try clicking both elements above to see the difference!</strong></p>
+                        <div id="click-feedback" class="feedback-message"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Border Styles Showcase -->
+            <section class="demo-section">
+                <h3>🖼️ Border Styles Showcase</h3>
+                <p>Explore different border properties:</p>
+                
+                <div class="border-showcase">
+                    <div class="border-grid">
+                        <div class="border-example solid-border">solid</div>
+                        <div class="border-example dashed-border">dashed</div>
+                        <div class="border-example dotted-border">dotted</div>
+                        <div class="border-example double-border">double</div>
+                        <div class="border-example groove-border">groove</div>
+                        <div class="border-example ridge-border">ridge</div>
+                        <div class="border-example inset-border">inset</div>
+                        <div class="border-example outset-border">outset</div>
+                    </div>
+
+                    <div class="border-customizer">
+                        <h4>🎨 Border Customizer</h4>
+                        <div class="customizer-controls">
+                            <div class="control-row">
+                                <label>Style:</label>
+                                <select id="border-style">
+                                    <option value="solid">solid</option>
+                                    <option value="dashed">dashed</option>
+                                    <option value="dotted">dotted</option>
+                                    <option value="double">double</option>
+                                    <option value="groove">groove</option>
+                                    <option value="ridge">ridge</option>
+                                    <option value="inset">inset</option>
+                                    <option value="outset">outset</option>
+                                </select>
+                            </div>
+                            
+                            <div class="control-row">
+                                <label>Width:</label>
+                                <input type="range" id="custom-border-width" min="1" max="20" value="5">
+                                <span id="border-width-display">5px</span>
+                            </div>
+                            
+                            <div class="control-row">
+                                <label>Color:</label>
+                                <input type="color" id="border-color" value="#3b82f6">
+                            </div>
+                        </div>
+
+                        <div class="custom-border-preview" id="border-preview">
+                            Custom Border Preview
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Practice Exercises -->
+            <section class="demo-section practice-section">
+                <h3>💪 Practice Exercises</h3>
+                <p>Test your understanding with these interactive challenges:</p>
+                
+                <div class="exercise">
+                    <h4>Exercise 1: Create a Card Layout</h4>
+                    <p>Adjust the properties to match the target design:</p>
+                    
+                    <div class="exercise-container">
+                        <div class="target-design">
+                            <h5>Target Design:</h5>
+                            <div class="target-card">
+                                Perfect Card!
+                            </div>
+                        </div>
+                        
+                        <div class="user-design">
+                            <h5>Your Design:</h5>
+                            <div class="user-card" id="practice-card">
+                                Your Card
+                            </div>
+                            
+                            <div class="practice-controls">
+                                <label>Padding:</label>
+                                <input type="range" id="practice-padding" min="0" max="40" value="0">
+                                <span id="practice-padding-value">0px</span>
+                                
+                                <label>Border:</label>
+                                <input type="range" id="practice-border" min="0" max="10" value="0">
+                                <span id="practice-border-value">0px</span>
+                                
+                                <label>Margin:</label>
+                                <input type="range" id="practice-margin" min="0" max="30" value="0">
+                                <span id="practice-margin-value">0px</span>
+                            </div>
+                            
+                            <div class="exercise-feedback" id="exercise-feedback"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Reference -->
+            <section class="demo-section reference-section">
+                <h3>📚 Quick Reference</h3>
+                
+                <div class="reference-grid">
+                    <div class="reference-card">
+                        <h4>Box Model Properties</h4>
+                        <ul>
+                            <li><code>width, height</code> - Content area</li>
+                            <li><code>padding</code> - Space inside border</li>
+                            <li><code>border</code> - Element boundary</li>
+                            <li><code>margin</code> - Space outside border</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="reference-card">
+                        <h4>Box Sizing Values</h4>
+                        <ul>
+                            <li><code>content-box</code> - Default behavior</li>
+                            <li><code>border-box</code> - Include padding/border</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="reference-card">
+                        <h4>Shorthand Syntax</h4>
+                        <ul>
+                            <li><code>margin: 10px;</code> - All sides</li>
+                            <li><code>margin: 10px 20px;</code> - V | H</li>
+                            <li><code>margin: 10px 20px 15px;</code> - T | H | B</li>
+                            <li><code>margin: 10px 20px 15px 25px;</code> - T R B L</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="example-footer">
+            <p>🎓 Class XI CSS Tutorial | Lesson 3: Box Model</p>
+            <p>Master the box model to control spacing and layout effectively!</p>
+        </footer>
+    </div>
+
+    <script src="../assets/main.js"></script>
+    <script>
+        // Box Model Interactive Demo
+        function updateBoxModel() {
+            const width = document.getElementById('content-width').value;
+            const height = document.getElementById('content-height').value;
+            const padding = document.getElementById('padding-control').value;
+            const border = document.getElementById('border-control').value;
+            const margin = document.getElementById('margin-control').value;
+            
+            const demoBox = document.getElementById('demo-box');
+            
+            demoBox.style.width = width + 'px';
+            demoBox.style.height = height + 'px';
+            demoBox.style.padding = padding + 'px';
+            demoBox.style.borderWidth = border + 'px';
+            demoBox.style.margin = margin + 'px';
+            
+            // Update display values
+            document.getElementById('width-value').textContent = width + 'px';
+            document.getElementById('height-value').textContent = height + 'px';
+            document.getElementById('padding-value').textContent = padding + 'px';
+            document.getElementById('border-value').textContent = border + 'px';
+            document.getElementById('margin-value').textContent = margin + 'px';
+            
+            // Update calculations
+            const totalWidth = parseInt(width) + (parseInt(padding) * 2) + (parseInt(border) * 2);
+            const totalHeight = parseInt(height) + (parseInt(padding) * 2) + (parseInt(border) * 2);
+            
+            document.getElementById('calc-content').textContent = `${width}px × ${height}px`;
+            document.getElementById('calc-padding').textContent = `+${parseInt(padding) * 2}px (${padding}px × 2)`;
+            document.getElementById('calc-border').textContent = `+${parseInt(border) * 2}px (${border}px × 2)`;
+            document.getElementById('calc-total').textContent = `${totalWidth}px × ${totalHeight}px`;
+        }
+        
+        // Box Sizing Toggle
+        let borderBoxMode = false;
+        document.getElementById('sizing-toggle').addEventListener('click', function() {
+            const boxes = document.querySelectorAll('.box-example');
+            borderBoxMode = !borderBoxMode;
+            
+            boxes.forEach(box => {
+                if (borderBoxMode) {
+                    box.style.boxSizing = 'border-box';
+                } else {
+                    box.style.boxSizing = 'content-box';
+                }
+            });
+            
+            this.textContent = borderBoxMode ? 'Show Default Sizing' : 'Show Border-Box Sizing';
+        });
+        
+        // Margin Collapsing Demo
+        function updateMarginDemo() {
+            const margin1 = document.getElementById('margin1').value;
+            const margin2 = document.getElementById('margin2').value;
+            
+            document.querySelector('.first-box').style.marginBottom = margin1 + 'px';
+            document.querySelector('.second-box').style.marginTop = margin2 + 'px';
+            
+            document.getElementById('margin1-display').textContent = margin1 + 'px';
+            document.getElementById('margin2-display').textContent = margin2 + 'px';
+            
+            const actualMargin = Math.max(parseInt(margin1), parseInt(margin2));
+            document.querySelector('.actual-margin strong').textContent = actualMargin + 'px';
+        }
+        
+        // Border Customizer
+        function updateBorderPreview() {
+            const style = document.getElementById('border-style').value;
+            const width = document.getElementById('custom-border-width').value;
+            const color = document.getElementById('border-color').value;
+            
+            const preview = document.getElementById('border-preview');
+            preview.style.border = `${width}px ${style} ${color}`;
+            
+            document.getElementById('border-width-display').textContent = width + 'px';
+        }
+        
+        // Padding vs Margin Click Demo
+        document.querySelector('.padding-demo-element').addEventListener('click', function() {
+            document.getElementById('click-feedback').textContent = 
+                '✅ Clicked padding area! The entire padded area is clickable.';
+            document.getElementById('click-feedback').className = 'feedback-message success';
+        });
+        
+        document.querySelector('.margin-demo-element').addEventListener('click', function() {
+            document.getElementById('click-feedback').textContent = 
+                '❌ Only the content area is clickable, not the margin space.';
+            document.getElementById('click-feedback').className = 'feedback-message warning';
+        });
+        
+        // Practice Exercise
+        function checkExercise() {
+            const padding = document.getElementById('practice-padding').value;
+            const border = document.getElementById('practice-border').value;
+            const margin = document.getElementById('practice-margin').value;
+            
+            const card = document.getElementById('practice-card');
+            card.style.padding = padding + 'px';
+            card.style.borderWidth = border + 'px';
+            card.style.margin = margin + 'px';
+            
+            document.getElementById('practice-padding-value').textContent = padding + 'px';
+            document.getElementById('practice-border-value').textContent = border + 'px';
+            document.getElementById('practice-margin-value').textContent = margin + 'px';
+            
+            // Check if values match target (20px padding, 2px border, 15px margin)
+            const feedback = document.getElementById('exercise-feedback');
+            if (padding == 20 && border == 2 && margin == 15) {
+                feedback.textContent = '🎉 Perfect! You matched the target design!';
+                feedback.className = 'exercise-feedback success';
+            } else {
+                feedback.textContent = 'Keep adjusting! Target: 20px padding, 2px border, 15px margin';
+                feedback.className = 'exercise-feedback';
+            }
+        }
+        
+        // Event Listeners
+        document.getElementById('content-width').addEventListener('input', updateBoxModel);
+        document.getElementById('content-height').addEventListener('input', updateBoxModel);
+        document.getElementById('padding-control').addEventListener('input', updateBoxModel);
+        document.getElementById('border-control').addEventListener('input', updateBoxModel);
+        document.getElementById('margin-control').addEventListener('input', updateBoxModel);
+        
+        document.getElementById('margin1').addEventListener('input', updateMarginDemo);
+        document.getElementById('margin2').addEventListener('input', updateMarginDemo);
+        
+        document.getElementById('border-style').addEventListener('change', updateBorderPreview);
+        document.getElementById('custom-border-width').addEventListener('input', updateBorderPreview);
+        document.getElementById('border-color').addEventListener('input', updateBorderPreview);
+        
+        document.getElementById('practice-padding').addEventListener('input', checkExercise);
+        document.getElementById('practice-border').addEventListener('input', checkExercise);
+        document.getElementById('practice-margin').addEventListener('input', checkExercise);
+        
+        // Initialize
+        updateBoxModel();
+        updateMarginDemo();
+        updateBorderPreview();
+    </script>
+</body>
+</html>

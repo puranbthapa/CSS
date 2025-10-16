@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Professional CSS Tutorial - Class XI</title>
+    <link rel="stylesheet" href="assets/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1>CSS Mastery</h1>
+            <p class="subtitle">Professional CSS Tutorial for Class XI Students</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <nav class="nav-tabs">
+            <a href="#overview" class="nav-tab active" onclick="showTab('overview')">Course Overview</a>
+            <a href="#lessons" class="nav-tab" onclick="showTab('lessons')">Lessons</a>
+            <a href="#examples" class="nav-tab" onclick="showTab('examples')">Live Examples</a>
+            <a href="#resources" class="nav-tab" onclick="showTab('resources')">Resources</a>
+        </nav>
+
+        <div id="overview" class="tab-content active">
+            <div class="progress-section">
+                <h2>Your Learning Journey</h2>
+                <p>Master CSS from fundamentals to advanced techniques through 10 comprehensive lessons.</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 0%"></div>
+                </div>
+                <p><span id="progress-text">0/10 Lessons Completed</span></p>
+            </div>
+
+            <section>
+                <h2>Course Structure</h2>
+                <div class="lesson-grid">
+                    <div class="lesson-card fade-in">
+                        <div class="lesson-number">Module 1</div>
+                        <h3>Foundation (Lessons 1-3)</h3>
+                        <div class="lesson-meta">
+                            <span class="meta-item">⏱️ 4 hours</span>
+                            <span class="difficulty beginner">Beginner</span>
+                        </div>
+                        <p>Learn CSS basics, syntax, selectors, and styling fundamentals</p>
+                        <div class="lesson-actions">
+                            <a href="lessons/lesson1.html" class="btn btn-primary">Start Learning</a>
+                            <a href="examples/lesson1.html" class="btn btn-outline">View Examples</a>
+                        </div>
+                    </div>
+
+                    <div class="lesson-card fade-in">
+                        <div class="lesson-number">Module 2</div>
+                        <h3>Layout & Design (Lessons 4-7)</h3>
+                        <div class="lesson-meta">
+                            <span class="meta-item">⏱️ 6 hours</span>
+                            <span class="difficulty intermediate">Intermediate</span>
+                        </div>
+                        <p>Master box model, flexbox, positioning, and responsive design</p>
+                        <div class="lesson-actions">
+                            <a href="lessons/lesson4.html" class="btn btn-primary">Start Learning</a>
+                            <a href="examples/lesson4.html" class="btn btn-outline">View Examples</a>
+                        </div>
+                    </div>
+
+                    <div class="lesson-card fade-in">
+                        <div class="lesson-number">Module 3</div>
+                        <h3>Advanced Techniques (Lessons 8-10)</h3>
+                        <div class="lesson-meta">
+                            <span class="meta-item">⏱️ 4 hours</span>
+                            <span class="difficulty advanced">Advanced</span>
+                        </div>
+                        <p>Animations, forms, and complete project development</p>
+                        <div class="lesson-actions">
+                            <a href="lessons/lesson8.html" class="btn btn-primary">Start Learning</a>
+                            <a href="examples/lesson8.html" class="btn btn-outline">View Examples</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="lessons" class="tab-content">
+            <h2>Individual Lessons</h2>
+            <div class="lesson-grid">
+                <div class="lesson-card">
+                    <div class="lesson-number">01</div>
+                    <h3>Introduction to CSS</h3>
+                    <div class="lesson-meta">
+                        <span class="meta-item">⏱️ 45 min</span>
+                        <span class="difficulty beginner">Beginner</span>
+                    </div>
+                    <p>CSS fundamentals, syntax, and integration methods</p>
+                    <div class="lesson-actions">
+                        <a href="lessons/lesson1.html" class="btn btn-primary">Study</a>
+                        <a href="examples/lesson1.html" class="btn btn-outline">Practice</a>
+                    </div>
+                </div>
+
+                <div class="lesson-card">
+                    <div class="lesson-number">02</div>
+                    <h3>Selectors & Targeting</h3>
+                    <div class="lesson-meta">
+                        <span class="meta-item">⏱️ 60 min</span>
+                        <span class="difficulty beginner">Beginner</span>
+                    </div>
+                    <p>Element, class, ID, and advanced selector patterns</p>
+                    <div class="lesson-actions">
+                        <a href="lessons/lesson2.html" class="btn btn-primary">Study</a>
+                        <a href="examples/lesson2.html" class="btn btn-outline">Practice</a>
+                    </div>
+                </div>
+
+                <div class="lesson-card">
+                    <div class="lesson-number">03</div>
+                    <h3>Typography & Colors</h3>
+                    <div class="lesson-meta">
+                        <span class="meta-item">⏱️ 50 min</span>
+                        <span class="difficulty beginner">Beginner</span>
+                    </div>
+                    <p>Font properties, color systems, and text styling</p>
+                    <div class="lesson-actions">
+                        <a href="lessons/lesson3.html" class="btn btn-primary">Study</a>
+                        <a href="examples/lesson3.html" class="btn btn-outline">Practice</a>
+                    </div>
+                </div>
+
+                <div class="lesson-card">
+                    <div class="lesson-number">04</div>
+                    <h3>The CSS Box Model</h3>
+                    <div class="lesson-meta">
+                        <span class="meta-item">⏱️ 75 min</span>
+                        <span class="difficulty intermediate">Intermediate</span>
+                    </div>
+                    <p>Content, padding, border, margin, and box-sizing</p>
+                    <div class="lesson-actions">
+                        <a href="lessons/lesson4.html" class="btn btn-primary">Study</a>
+                        <a href="examples/lesson4.html" class="btn btn-outline">Practice</a>
+                    </div>
+                </div>
+
+                <div class="lesson-card">
+                    <div class="lesson-number">05</div>
+                    <h3>Flexbox Layout</h3>
+                    <div class="lesson-meta">
+                        <span class="meta-item">⏱️ 90 min</span>
+                        <span class="difficulty intermediate">Intermediate</span>
+                    </div>
+                    <p>Modern CSS layout with flexible box model</p>
+                    <div class="lesson-actions">
+                        <a href="lessons/lesson5.html" class="btn btn-primary">Study</a>
+                        <a href="examples/lesson5.html" class="btn btn-outline">Practice</a>
+                    </div>
+                </div>
+
+                <div class="lesson-card">
+                    <div class="lesson-number">06</div>
+                    <h3>Positioning Elements</h3>
+                    <div class="lesson-meta">
+                        <span class="meta-item">⏱️ 60 min</span>
+                        <span class="difficulty intermediate">Intermediate</span>
+                    </div>
+                    <p>Static, relative, absolute, fixed, and sticky positioning</p>
+                    <div class="lesson-actions">
+                        <a href="lessons/lesson6.html" class="btn btn-primary">Study</a>
+                        <a href="examples/lesson6.html" class="btn btn-outline">Practice</a>
+                    </div>
+                </div>
+
+                <div class="lesson-card">
+                    <div class="lesson-number">07</div>
+                    <h3>Flexbox Layout</h3>
+                    <div class="lesson-meta">
+                        <span class="meta-item">⏱️ 75 min</span>
+                        <span class="difficulty intermediate">Intermediate</span>
+                    </div>
+                    <p>Master flexible box layout with interactive flex playground</p>
+                    <div class="lesson-actions">
+                        <a href="lessons/lesson7.html" class="btn btn-primary">Study</a>
+                        <a href="examples/lesson7.html" class="btn btn-outline">Practice</a>
+                    </div>
+                </div>
+
+                <div class="lesson-card">
+                    <div class="lesson-number">08</div>
+                    <h3>CSS Grid Layout</h3>
+                    <div class="lesson-meta">
+                        <span class="meta-item">⏱️ 80 min</span>
+                        <span class="difficulty advanced">Advanced</span>
+                    </div>
+                    <p>Create complex layouts with CSS Grid and interactive grid builder</p>
+                    <div class="lesson-actions">
+                        <a href="lessons/lesson8.html" class="btn btn-primary">Study</a>
+                        <a href="examples/lesson8.html" class="btn btn-outline">Practice</a>
+                    </div>
+                </div>
+
+                <div class="lesson-card">
+                    <div class="lesson-number">09</div>
+                    <h3>Responsive Web Design</h3>
+                    <div class="lesson-meta">
+                        <span class="meta-item">⏱️ 90 min</span>
+                        <span class="difficulty advanced">Advanced</span>
+                    </div>
+                    <p>Media queries, responsive patterns, and mobile-first design</p>
+                    <div class="lesson-actions">
+                        <a href="lessons/lesson9.html" class="btn btn-primary">Study</a>
+                        <a href="examples/lesson9.html" class="btn btn-outline">Practice</a>
+                    </div>
+                </div>
+
+                <div class="lesson-card">
+                    <div class="lesson-number">10</div>
+                    <h3>Advanced CSS Techniques</h3>
+                    <div class="lesson-meta">
+                        <span class="meta-item">⏱️ 120 min</span>
+                        <span class="difficulty advanced">Advanced</span>
+                    </div>
+                    <p>Animations, transforms, custom properties, and modern CSS features</p>
+                    <div class="lesson-actions">
+                        <a href="lessons/lesson10.html" class="btn btn-primary">Study</a>
+                        <a href="examples/lesson10.html" class="btn btn-outline">Practice</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="examples" class="tab-content">
+            <h2>Interactive Examples</h2>
+            <p>Live code examples that demonstrate each concept in action. These pages are fully editable - you can modify the CSS to see real-time changes.</p>
+            
+            <div class="lesson-grid">
+                <div class="lesson-card">
+                    <h3>Foundation Examples</h3>
+                    <p>Basic CSS concepts and selectors</p>
+                    <div class="lesson-actions">
+                        <a href="examples/lesson1.html" class="btn btn-outline">CSS Basics</a>
+                        <a href="examples/lesson2.html" class="btn btn-outline">Selectors</a>
+                        <a href="examples/lesson3.html" class="btn btn-outline">Typography</a>
+                    </div>
+                </div>
+
+                <div class="lesson-card">
+                    <h3>Layout Examples</h3>
+                    <p>Box model, flexbox, and positioning</p>
+                    <div class="lesson-actions">
+                        <a href="examples/lesson4.html" class="btn btn-outline">Box Model</a>
+                        <a href="examples/lesson5.html" class="btn btn-outline">Positioning</a>
+                        <a href="examples/lesson6.html" class="btn btn-outline">Colors</a>
+                        <a href="examples/lesson7.html" class="btn btn-outline">Flexbox</a>
+                    </div>
+                </div>
+
+                <div class="lesson-card">
+                    <h3>Advanced Examples</h3>
+                    <p>Grid, responsive design, and advanced techniques</p>
+                    <div class="lesson-actions">
+                        <a href="examples/lesson8.html" class="btn btn-outline">CSS Grid</a>
+                        <a href="examples/lesson9.html" class="btn btn-outline">Responsive</a>
+                        <a href="examples/lesson10.html" class="btn btn-outline">Advanced CSS</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="resources" class="tab-content">
+            <h2>Learning Resources</h2>
+            <div class="lesson-grid">
+                <div class="lesson-card">
+                    <h3>📚 Study Materials</h3>
+                    <div class="lesson-actions">
+                        <a href="resources/cheatsheet.html" class="btn btn-outline">CSS Cheat Sheet</a>
+                        <a href="resources/glossary.html" class="btn btn-outline">Glossary</a>
+                    </div>
+                </div>
+
+                <div class="lesson-card">
+                    <h3>🎯 Assessment</h3>
+                    <div class="lesson-actions">
+                        <a href="assessment/quiz.html" class="btn btn-outline">Practice Quizzes</a>
+                        <a href="assessment/rubrics.html" class="btn btn-outline">Grading Rubrics</a>
+                    </div>
+                </div>
+
+                <div class="lesson-card">
+                    <h3>👨‍🏫 For Teachers</h3>
+                    <div class="lesson-actions">
+                        <a href="teachers/guide.html" class="btn btn-outline">Teaching Guide</a>
+                        <a href="solutions/answers.html" class="btn btn-outline">Answer Keys</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2025 CSS Mastery Tutorial - Class XI Professional Development</p>
+        </div>
+    </footer>
+
+    <script src="assets/main.js"></script>
+</body>
+</html>

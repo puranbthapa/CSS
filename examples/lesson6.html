@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Layout Basics - Interactive Examples | Class XI</title>
+    <link rel="stylesheet" href="../assets/styles.css">
+    <link rel="stylesheet" href="styles_lesson6.css">
+</head>
+<body>
+    <div class="example-container">
+        <!-- Header -->
+        <header class="example-header">
+            <h1>CSS Layout Basics</h1>
+            <p class="lesson-subtitle">Master Positioning, Display, and Layout Fundamentals</p>
+            <nav class="example-nav">
+                <a href="../index.html" class="nav-link">← Back to Course</a>
+                <a href="lesson5.html" class="nav-link">← Previous: Typography</a>
+                <a href="lesson7.html" class="nav-link">Next: Flexbox →</a>
+                <a href="../lessons/lesson6.md" class="nav-link">📖 Read Lesson</a>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="example-content">
+            
+            <!-- Display Properties Explorer -->
+            <section class="demo-section">
+                <h3>📦 Display Properties Explorer</h3>
+                <p>Experiment with different display values and see their behavior:</p>
+                
+                <div class="display-explorer">
+                    <div class="display-controls">
+                        <label for="display-selector">Choose Display Property:</label>
+                        <select id="display-selector">
+                            <option value="block">block</option>
+                            <option value="inline">inline</option>
+                            <option value="inline-block" selected>inline-block</option>
+                            <option value="flex">flex</option>
+                            <option value="grid">grid</option>
+                            <option value="none">none</option>
+                        </select>
+                    </div>
+
+                    <div class="display-demo-area" id="display-demo">
+                        <div class="demo-element" id="demo-element-1">Element 1</div>
+                        <div class="demo-element" id="demo-element-2">Element 2</div>
+                        <div class="demo-element" id="demo-element-3">Element 3</div>
+                    </div>
+
+                    <div class="display-info">
+                        <div class="info-card" id="display-info">
+                            <h4>inline-block</h4>
+                            <p>Elements sit inline but can have width/height set. Great for navigation items and buttons.</p>
+                            <ul>
+                                <li>✓ Respects width and height</li>
+                                <li>✓ Sits on same line as other inline elements</li>
+                                <li>✓ Respects top/bottom margins and padding</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Position Properties Playground -->
+            <section class="demo-section">
+                <h3>🎯 Position Properties Playground</h3>
+                <p>Learn how different position values affect element placement:</p>
+                
+                <div class="position-playground">
+                    <div class="position-controls">
+                        <div class="control-group">
+                            <label for="position-selector">Position:</label>
+                            <select id="position-selector">
+                                <option value="static">static</option>
+                                <option value="relative" selected>relative</option>
+                                <option value="absolute">absolute</option>
+                                <option value="fixed">fixed</option>
+                                <option value="sticky">sticky</option>
+                            </select>
+                        </div>
+
+                        <div class="offset-controls" id="offset-controls">
+                            <div class="control-group">
+                                <label for="top-offset">Top:</label>
+                                <input type="range" id="top-offset" min="-100" max="100" value="0">
+                                <span id="top-value">0px</span>
+                            </div>
+
+                            <div class="control-group">
+                                <label for="left-offset">Left:</label>
+                                <input type="range" id="left-offset" min="-100" max="100" value="0">
+                                <span id="left-value">0px</span>
+                            </div>
+
+                            <div class="control-group">
+                                <label for="z-index-control">Z-index:</label>
+                                <input type="range" id="z-index-control" min="1" max="10" value="1">
+                                <span id="z-index-value">1</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="position-demo-area">
+                        <div class="position-container" id="position-container">
+                            <div class="background-element">Background Content</div>
+                            <div class="positioned-element" id="positioned-element">
+                                Positioned Element
+                            </div>
+                            <div class="background-element">More Background Content</div>
+                        </div>
+
+                        <div class="position-info" id="position-info">
+                            <h4>Relative Positioning</h4>
+                            <p>Element is positioned relative to its normal position. Original space is preserved.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Float and Clear Demo -->
+            <section class="demo-section">
+                <h3>🌊 Float and Clear Demonstration</h3>
+                <p>Understand how floating elements affect document flow:</p>
+                
+                <div class="float-demo">
+                    <div class="float-controls">
+                        <div class="control-group">
+                            <label for="float-selector">Float Value:</label>
+                            <select id="float-selector">
+                                <option value="none" selected>none</option>
+                                <option value="left">left</option>
+                                <option value="right">right</option>
+                            </select>
+                        </div>
+
+                        <div class="control-group">
+                            <label for="clear-selector">Clear Value:</label>
+                            <select id="clear-selector">
+                                <option value="none" selected>none</option>
+                                <option value="left">left</option>
+                                <option value="right">right</option>
+                                <option value="both">both</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="float-demo-area">
+                        <div class="float-container">
+                            <div class="floated-element" id="floated-element">
+                                Floated Box
+                            </div>
+                            <p class="text-content">
+                                This is text content that flows around the floated element. When an element is floated, 
+                                it's removed from the normal document flow and positioned to the left or right of its 
+                                containing element. The text content will wrap around the floated element.
+                            </p>
+                            <p class="text-content" id="cleared-content">
+                                This paragraph can be cleared to prevent it from wrapping around the floated element. 
+                                The clear property specifies which sides of an element floating elements are not allowed.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Box Model in Layout Context -->
+            <section class="demo-section">
+                <h3>📐 Box Model in Layout Context</h3>
+                <p>See how box model properties affect layout and spacing:</p>
+                
+                <div class="layout-box-model">
+                    <div class="box-model-controls">
+                        <h4>Adjust Box Properties:</h4>
+                        <div class="controls-grid">
+                            <div class="control-item">
+                                <label>Margin:</label>
+                                <input type="range" id="margin-control" min="0" max="50" value="10">
+                                <span id="margin-display">10px</span>
+                            </div>
+                            
+                            <div class="control-item">
+                                <label>Padding:</label>
+                                <input type="range" id="padding-control" min="0" max="50" value="20">
+                                <span id="padding-display">20px</span>
+                            </div>
+                            
+                            <div class="control-item">
+                                <label>Border:</label>
+                                <input type="range" id="border-control" min="0" max="20" value="5">
+                                <span id="border-display">5px</span>
+                            </div>
+                            
+                            <div class="control-item">
+                                <label>Box Sizing:</label>
+                                <select id="box-sizing-control">
+                                    <option value="content-box">content-box</option>
+                                    <option value="border-box" selected>border-box</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="layout-demo-area">
+                        <div class="layout-boxes">
+                            <div class="layout-box" id="box-1">Box 1</div>
+                            <div class="layout-box" id="box-2">Box 2</div>
+                            <div class="layout-box" id="box-3">Box 3</div>
+                        </div>
+                        
+                        <div class="layout-measurements" id="layout-measurements">
+                            <div class="measurement">
+                                <strong>Total Width:</strong> <span id="total-width">200px</span>
+                            </div>
+                            <div class="measurement">
+                                <strong>Content Width:</strong> <span id="content-width">150px</span>
+                            </div>
+                            <div class="measurement">
+                                <strong>Space Between:</strong> <span id="space-between">20px</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Overflow Behavior -->
+            <section class="demo-section">
+                <h3>💧 Overflow Behavior</h3>
+                <p>Control what happens when content exceeds its container:</p>
+                
+                <div class="overflow-demo">
+                    <div class="overflow-controls">
+                        <div class="control-group">
+                            <label for="overflow-x">Overflow-X:</label>
+                            <select id="overflow-x">
+                                <option value="visible" selected>visible</option>
+                                <option value="hidden">hidden</option>
+                                <option value="scroll">scroll</option>
+                                <option value="auto">auto</option>
+                            </select>
+                        </div>
+
+                        <div class="control-group">
+                            <label for="overflow-y">Overflow-Y:</label>
+                            <select id="overflow-y">
+                                <option value="visible" selected>visible</option>
+                                <option value="hidden">hidden</option>
+                                <option value="scroll">scroll</option>
+                                <option value="auto">auto</option>
+                            </select>
+                        </div>
+
+                        <div class="control-group">
+                            <label for="content-amount">Content Amount:</label>
+                            <input type="range" id="content-amount" min="1" max="20" value="10">
+                            <span id="content-count">10 lines</span>
+                        </div>
+                    </div>
+
+                    <div class="overflow-examples">
+                        <div class="overflow-container" id="overflow-container">
+                            <div class="overflow-content" id="overflow-content">
+                                <p>This is line 1 of content that may overflow the container.</p>
+                                <p>This is line 2 of content that may overflow the container.</p>
+                                <p>This is line 3 of content that may overflow the container.</p>
+                                <p>This is line 4 of content that may overflow the container.</p>
+                                <p>This is line 5 of content that may overflow the container.</p>
+                                <p>This is line 6 of content that may overflow the container.</p>
+                                <p>This is line 7 of content that may overflow the container.</p>
+                                <p>This is line 8 of content that may overflow the container.</p>
+                                <p>This is line 9 of content that may overflow the container.</p>
+                                <p>This is line 10 of content that may overflow the container.</p>
+                            </div>
+                        </div>
+
+                        <div class="overflow-explanation" id="overflow-explanation">
+                            <h4>Current Behavior:</h4>
+                            <p>With <code>overflow-x: visible</code> and <code>overflow-y: visible</code>, content extends beyond the container boundaries.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stacking Context Demo -->
+            <section class="demo-section">
+                <h3>🏗️ Stacking Context & Z-Index</h3>
+                <p>Learn how elements stack and how to control layering:</p>
+                
+                <div class="stacking-demo">
+                    <div class="stacking-controls">
+                        <h4>Control Element Layers:</h4>
+                        <div class="layer-controls">
+                            <div class="layer-control">
+                                <label>Red Box Z-Index:</label>
+                                <input type="range" id="red-z" min="1" max="10" value="1">
+                                <span id="red-z-value">1</span>
+                            </div>
+                            
+                            <div class="layer-control">
+                                <label>Blue Box Z-Index:</label>
+                                <input type="range" id="blue-z" min="1" max="10" value="2">
+                                <span id="blue-z-value">2</span>
+                            </div>
+                            
+                            <div class="layer-control">
+                                <label>Green Box Z-Index:</label>
+                                <input type="range" id="green-z" min="1" max="10" value="3">
+                                <span id="green-z-value">3</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stacking-area">
+                        <div class="stacking-container">
+                            <div class="stacking-box red-box" id="red-box">
+                                Red Box<br>Z-Index: <span class="z-display">1</span>
+                            </div>
+                            <div class="stacking-box blue-box" id="blue-box">
+                                Blue Box<br>Z-Index: <span class="z-display">2</span>
+                            </div>
+                            <div class="stacking-box green-box" id="green-box">
+                                Green Box<br>Z-Index: <span class="z-display">3</span>
+                            </div>
+                        </div>
+
+                        <div class="stacking-explanation">
+                            <h4>Stacking Order Rules:</h4>
+                            <ul>
+                                <li>Higher z-index values appear on top</li>
+                                <li>Elements must have position other than static</li>
+                                <li>Parent stacking context affects child elements</li>
+                                <li>Elements in the same stacking context use source order</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Layout Challenge -->
+            <section class="demo-section practice-section">
+                <h3>💪 Layout Challenge</h3>
+                <p>Create a classic webpage layout using the positioning techniques you've learned:</p>
+                
+                <div class="layout-challenge">
+                    <div class="challenge-instructions">
+                        <h4>Your Task:</h4>
+                        <p>Arrange the elements below to create a traditional webpage layout:</p>
+                        <ul>
+                            <li>Header at the top (full width)</li>
+                            <li>Navigation below header</li>
+                            <li>Main content area on the left</li>
+                            <li>Sidebar on the right</li>
+                            <li>Footer at the bottom (full width)</li>
+                        </ul>
+                    </div>
+
+                    <div class="layout-workspace">
+                        <div class="layout-elements" id="layout-elements">
+                            <div class="draggable-element header-elem" draggable="true" data-type="header">
+                                📄 Header
+                            </div>
+                            <div class="draggable-element nav-elem" draggable="true" data-type="nav">
+                                🧭 Navigation
+                            </div>
+                            <div class="draggable-element main-elem" draggable="true" data-type="main">
+                                📝 Main Content
+                            </div>
+                            <div class="draggable-element sidebar-elem" draggable="true" data-type="sidebar">
+                                📋 Sidebar
+                            </div>
+                            <div class="draggable-element footer-elem" draggable="true" data-type="footer">
+                                🔗 Footer
+                            </div>
+                        </div>
+
+                        <div class="layout-canvas" id="layout-canvas">
+                            <div class="drop-zone top-zone" data-target="header">Drop Header Here</div>
+                            <div class="drop-zone nav-zone" data-target="nav">Drop Navigation Here</div>
+                            <div class="content-row">
+                                <div class="drop-zone main-zone" data-target="main">Drop Main Content Here</div>
+                                <div class="drop-zone sidebar-zone" data-target="sidebar">Drop Sidebar Here</div>
+                            </div>
+                            <div class="drop-zone footer-zone" data-target="footer">Drop Footer Here</div>
+                        </div>
+                    </div>
+
+                    <div class="challenge-feedback" id="challenge-feedback">
+                        <div class="feedback-message">Drag and drop elements to create the layout!</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Reference -->
+            <section class="demo-section reference-section">
+                <h3>📚 Layout Quick Reference</h3>
+                
+                <div class="reference-grid">
+                    <div class="reference-card">
+                        <h4>Display Properties</h4>
+                        <ul>
+                            <li><code>block</code> - Full width, new line</li>
+                            <li><code>inline</code> - Flows with text</li>
+                            <li><code>inline-block</code> - Inline but accepts dimensions</li>
+                            <li><code>flex</code> - Flexible box layout</li>
+                            <li><code>grid</code> - Grid container</li>
+                            <li><code>none</code> - Removes from layout</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="reference-card">
+                        <h4>Position Values</h4>
+                        <ul>
+                            <li><code>static</code> - Normal document flow</li>
+                            <li><code>relative</code> - Relative to normal position</li>
+                            <li><code>absolute</code> - Relative to positioned ancestor</li>
+                            <li><code>fixed</code> - Relative to viewport</li>
+                            <li><code>sticky</code> - Toggles between relative and fixed</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="reference-card">
+                        <h4>Float & Clear</h4>
+                        <ul>
+                            <li><code>float: left/right</code> - Float element</li>
+                            <li><code>clear: left/right/both</code> - Clear floats</li>
+                            <li>Use clearfix for container height</li>
+                            <li>Modern layouts prefer Flexbox/Grid</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="reference-card">
+                        <h4>Common Layout Patterns</h4>
+                        <ul>
+                            <li><strong>Header-Content-Footer:</strong> Basic page structure</li>
+                            <li><strong>Sidebar Layout:</strong> Content + aside</li>
+                            <li><strong>Card Grid:</strong> Repeating content blocks</li>
+                            <li><strong>Sticky Navigation:</strong> Fixed header</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="example-footer">
+            <p>🎓 Class XI CSS Tutorial | Lesson 6: Layout Basics</p>
+            <p>Master the fundamentals of CSS layout and positioning!</p>
+        </footer>
+    </div>
+
+    <script src="../assets/main.js"></script>
+    <script>
+        // Display property demo
+        const displayInfos = {
+            'block': {
+                title: 'block',
+                description: 'Takes full width and starts on a new line. Height and width can be set.',
+                features: ['✓ Takes full available width', '✓ Forces line break before and after', '✓ Respects all box model properties']
+            },
+            'inline': {
+                title: 'inline', 
+                description: 'Flows with text content. Width and height cannot be set.',
+                features: ['✓ Flows with surrounding text', '✗ Width and height ignored', '✗ Vertical margins/padding may overlap']
+            },
+            'inline-block': {
+                title: 'inline-block',
+                description: 'Elements sit inline but can have width/height set.',
+                features: ['✓ Respects width and height', '✓ Sits on same line as other inline elements', '✓ Respects all margins and padding']
+            },
+            'flex': {
+                title: 'flex',
+                description: 'Creates a flexible container for modern layouts.',
+                features: ['✓ Flexible sizing and alignment', '✓ Easy vertical/horizontal centering', '✓ Modern layout solution']
+            },
+            'grid': {
+                title: 'grid',
+                description: 'Creates a grid container for two-dimensional layouts.',
+                features: ['✓ Two-dimensional layout control', '✓ Precise positioning', '✓ Most powerful layout method']
+            },
+            'none': {
+                title: 'none',
+                description: 'Removes element from the document flow entirely.',
+                features: ['✗ Element not rendered', '✗ Takes no space', '✓ Can be toggled with JavaScript']
+            }
+        };
+
+        document.getElementById('display-selector').addEventListener('change', function() {
+            const value = this.value;
+            const demoArea = document.getElementById('display-demo');
+            const infoCard = document.getElementById('display-info');
+            
+            // Apply display property to demo elements
+            const elements = demoArea.querySelectorAll('.demo-element');
+            elements.forEach(el => {
+                el.style.display = value;
+            });
+            
+            // Update info card
+            const info = displayInfos[value];
+            infoCard.innerHTML = `
+                <h4>${info.title}</h4>
+                <p>${info.description}</p>
+                <ul>
+                    ${info.features.map(feature => `<li>${feature}</li>`).join('')}
+                </ul>
+            `;
+        });
+
+        // Position property demo
+        const positionInfos = {
+            'static': 'Normal document flow. Top, right, bottom, left have no effect.',
+            'relative': 'Positioned relative to its normal position. Original space is preserved.',
+            'absolute': 'Positioned relative to nearest positioned ancestor. Removed from normal flow.',
+            'fixed': 'Positioned relative to the viewport. Stays in place when scrolling.',
+            'sticky': 'Toggles between relative and fixed based on scroll position.'
+        };
+
+        document.getElementById('position-selector').addEventListener('change', function() {
+            const value = this.value;
+            const element = document.getElementById('positioned-element');
+            const infoDiv = document.getElementById('position-info');
+            
+            element.style.position = value;
+            
+            // Reset offsets for static positioning
+            if (value === 'static') {
+                element.style.top = 'auto';
+                element.style.left = 'auto';
+                document.getElementById('top-offset').value = 0;
+                document.getElementById('left-offset').value = 0;
+                document.getElementById('top-value').textContent = '0px';
+                document.getElementById('left-value').textContent = '0px';
+            }
+            
+            // Update info
+            infoDiv.innerHTML = `
+                <h4>${value.charAt(0).toUpperCase() + value.slice(1)} Positioning</h4>
+                <p>${positionInfos[value]}</p>
+            `;
+        });
+
+        // Position offset controls
+        ['top-offset', 'left-offset'].forEach(id => {
+            document.getElementById(id).addEventListener('input', function() {
+                const value = this.value;
+                const property = id.split('-')[0];
+                const element = document.getElementById('positioned-element');
+                const display = document.getElementById(property + '-value');
+                
+                element.style[property] = value + 'px';
+                display.textContent = value + 'px';
+            });
+        });
+
+        // Z-index control
+        document.getElementById('z-index-control').addEventListener('input', function() {
+            const value = this.value;
+            const element = document.getElementById('positioned-element');
+            element.style.zIndex = value;
+            document.getElementById('z-index-value').textContent = value;
+        });
+
+        // Float demo
+        document.getElementById('float-selector').addEventListener('change', function() {
+            const element = document.getElementById('floated-element');
+            element.style.float = this.value;
+        });
+
+        document.getElementById('clear-selector').addEventListener('change', function() {
+            const element = document.getElementById('cleared-content');
+            element.style.clear = this.value;
+        });
+
+        // Box model layout demo
+        function updateBoxModel() {
+            const margin = document.getElementById('margin-control').value;
+            const padding = document.getElementById('padding-control').value;
+            const border = document.getElementById('border-control').value;
+            const boxSizing = document.getElementById('box-sizing-control').value;
+            
+            const boxes = document.querySelectorAll('.layout-box');
+            boxes.forEach(box => {
+                box.style.margin = margin + 'px';
+                box.style.padding = padding + 'px';
+                box.style.borderWidth = border + 'px';
+                box.style.boxSizing = boxSizing;
+            });
+            
+            // Update displays
+            document.getElementById('margin-display').textContent = margin + 'px';
+            document.getElementById('padding-display').textContent = padding + 'px';
+            document.getElementById('border-display').textContent = border + 'px';
+            
+            // Calculate measurements
+            const baseWidth = 150;
+            const totalWidth = boxSizing === 'border-box' ? 
+                baseWidth : 
+                baseWidth + (parseInt(padding) * 2) + (parseInt(border) * 2);
+            const contentWidth = boxSizing === 'border-box' ? 
+                baseWidth - (parseInt(padding) * 2) - (parseInt(border) * 2) : 
+                baseWidth;
+            
+            document.getElementById('total-width').textContent = totalWidth + 'px';
+            document.getElementById('content-width').textContent = contentWidth + 'px';
+            document.getElementById('space-between').textContent = (parseInt(margin) * 2) + 'px';
+        }
+
+        ['margin-control', 'padding-control', 'border-control', 'box-sizing-control'].forEach(id => {
+            document.getElementById(id).addEventListener('input', updateBoxModel);
+            document.getElementById(id).addEventListener('change', updateBoxModel);
+        });
+
+        // Overflow demo
+        ['overflow-x', 'overflow-y'].forEach(id => {
+            document.getElementById(id).addEventListener('change', function() {
+                const container = document.getElementById('overflow-container');
+                const property = id.replace('-', '');
+                container.style[property] = this.value;
+                updateOverflowExplanation();
+            });
+        });
+
+        document.getElementById('content-amount').addEventListener('input', function() {
+            const count = parseInt(this.value);
+            const content = document.getElementById('overflow-content');
+            const lines = content.querySelectorAll('p');
+            
+            lines.forEach((line, index) => {
+                line.style.display = index < count ? 'block' : 'none';
+            });
+            
+            document.getElementById('content-count').textContent = count + ' lines';
+        });
+
+        function updateOverflowExplanation() {
+            const overflowX = document.getElementById('overflow-x').value;
+            const overflowY = document.getElementById('overflow-y').value;
+            const explanation = document.getElementById('overflow-explanation');
+            
+            explanation.innerHTML = `
+                <h4>Current Behavior:</h4>
+                <p>With <code>overflow-x: ${overflowX}</code> and <code>overflow-y: ${overflowY}</code>, 
+                content behavior is controlled when it exceeds container boundaries.</p>
+            `;
+        }
+
+        // Stacking demo
+        ['red-z', 'blue-z', 'green-z'].forEach(id => {
+            document.getElementById(id).addEventListener('input', function() {
+                const value = this.value;
+                const color = id.split('-')[0];
+                const element = document.getElementById(color + '-box');
+                const display = document.getElementById(id + '-value');
+                const zDisplay = element.querySelector('.z-display');
+                
+                element.style.zIndex = value;
+                display.textContent = value;
+                zDisplay.textContent = value;
+            });
+        });
+
+        // Layout challenge drag and drop
+        let draggedElement = null;
+        let completedPlacements = 0;
+
+        document.querySelectorAll('.draggable-element').forEach(element => {
+            element.addEventListener('dragstart', function(e) {
+                draggedElement = this;
+                this.style.opacity = '0.5';
+            });
+            
+            element.addEventListener('dragend', function() {
+                this.style.opacity = '1';
+            });
+        });
+
+        document.querySelectorAll('.drop-zone').forEach(zone => {
+            zone.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                this.classList.add('drag-over');
+            });
+            
+            zone.addEventListener('dragleave', function() {
+                this.classList.remove('drag-over');
+            });
+            
+            zone.addEventListener('drop', function(e) {
+                e.preventDefault();
+                this.classList.remove('drag-over');
+                
+                if (draggedElement && draggedElement.dataset.type === this.dataset.target) {
+                    this.appendChild(draggedElement);
+                    this.classList.add('filled');
+                    completedPlacements++;
+                    updateChallengeProgress();
+                }
+            });
+        });
+
+        function updateChallengeProgress() {
+            const progress = (completedPlacements / 5) * 100;
+            document.getElementById('progress-fill').style.width = progress + '%';
+            
+            const feedback = document.getElementById('challenge-feedback');
+            const message = feedback.querySelector('.feedback-message');
+            
+            if (completedPlacements === 5) {
+                message.textContent = '🎉 Excellent! You\'ve created a perfect webpage layout!';
+                message.style.color = '#059669';
+            } else {
+                message.textContent = `Great progress! ${completedPlacements}/5 elements placed correctly.`;
+            }
+        }
+
+        // Initialize
+        updateBoxModel();
+        updateOverflowExplanation();
+    </script>
+</body>
+</html>

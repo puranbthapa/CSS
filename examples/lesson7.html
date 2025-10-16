@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Flexbox - Interactive Examples | Class XI</title>
+    <link rel="stylesheet" href="../assets/styles.css">
+    <link rel="stylesheet" href="styles_lesson7.css">
+</head>
+<body>
+    <div class="example-container">
+        <!-- Header -->
+        <header class="example-header">
+            <h1>CSS Flexbox</h1>
+            <p class="lesson-subtitle">Master Modern Flexible Layout System</p>
+            <nav class="example-nav">
+                <a href="../index.html" class="nav-link">← Back to Course</a>
+                <a href="lesson6.html" class="nav-link">← Previous: Layout Basics</a>
+                <a href="lesson8.html" class="nav-link">Next: CSS Grid →</a>
+                <a href="../lessons/lesson7.md" class="nav-link">📖 Read Lesson</a>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="example-content">
+            
+            <!-- Flexbox Playground -->
+            <section class="demo-section">
+                <h3>🎛️ Interactive Flexbox Playground</h3>
+                <p>Experiment with flexbox properties and see their effects in real-time:</p>
+                
+                <div class="flexbox-playground">
+                    <div class="flex-controls">
+                        <h4>Container Properties:</h4>
+                        <div class="controls-grid">
+                            <div class="control-group">
+                                <label for="flex-direction">flex-direction:</label>
+                                <select id="flex-direction">
+                                    <option value="row" selected>row</option>
+                                    <option value="row-reverse">row-reverse</option>
+                                    <option value="column">column</option>
+                                    <option value="column-reverse">column-reverse</option>
+                                </select>
+                            </div>
+
+                            <div class="control-group">
+                                <label for="justify-content">justify-content:</label>
+                                <select id="justify-content">
+                                    <option value="flex-start" selected>flex-start</option>
+                                    <option value="flex-end">flex-end</option>
+                                    <option value="center">center</option>
+                                    <option value="space-between">space-between</option>
+                                    <option value="space-around">space-around</option>
+                                    <option value="space-evenly">space-evenly</option>
+                                </select>
+                            </div>
+
+                            <div class="control-group">
+                                <label for="align-items">align-items:</label>
+                                <select id="align-items">
+                                    <option value="stretch" selected>stretch</option>
+                                    <option value="flex-start">flex-start</option>
+                                    <option value="flex-end">flex-end</option>
+                                    <option value="center">center</option>
+                                    <option value="baseline">baseline</option>
+                                </select>
+                            </div>
+
+                            <div class="control-group">
+                                <label for="flex-wrap">flex-wrap:</label>
+                                <select id="flex-wrap">
+                                    <option value="nowrap" selected>nowrap</option>
+                                    <option value="wrap">wrap</option>
+                                    <option value="wrap-reverse">wrap-reverse</option>
+                                </select>
+                            </div>
+
+                            <div class="control-group">
+                                <label for="align-content">align-content:</label>
+                                <select id="align-content">
+                                    <option value="stretch" selected>stretch</option>
+                                    <option value="flex-start">flex-start</option>
+                                    <option value="flex-end">flex-end</option>
+                                    <option value="center">center</option>
+                                    <option value="space-between">space-between</option>
+                                    <option value="space-around">space-around</option>
+                                </select>
+                            </div>
+
+                            <div class="control-group">
+                                <label for="gap-control">gap:</label>
+                                <input type="range" id="gap-control" min="0" max="30" value="10">
+                                <span id="gap-value">10px</span>
+                            </div>
+                        </div>
+
+                        <div class="item-controls">
+                            <h4>Selected Item Properties:</h4>
+                            <div class="item-controls-grid">
+                                <div class="control-group">
+                                    <label for="flex-grow">flex-grow:</label>
+                                    <input type="range" id="flex-grow" min="0" max="5" value="0">
+                                    <span id="grow-value">0</span>
+                                </div>
+
+                                <div class="control-group">
+                                    <label for="flex-shrink">flex-shrink:</label>
+                                    <input type="range" id="flex-shrink" min="0" max="5" value="1">
+                                    <span id="shrink-value">1</span>
+                                </div>
+
+                                <div class="control-group">
+                                    <label for="align-self">align-self:</label>
+                                    <select id="align-self">
+                                        <option value="auto" selected>auto</option>
+                                        <option value="flex-start">flex-start</option>
+                                        <option value="flex-end">flex-end</option>
+                                        <option value="center">center</option>
+                                        <option value="stretch">stretch</option>
+                                        <option value="baseline">baseline</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <p class="item-hint">Click on a flex item to select and modify it</p>
+                        </div>
+                    </div>
+
+                    <div class="flex-demo-area">
+                        <div class="flex-container" id="flex-container">
+                            <div class="flex-item" data-item="1">Item 1</div>
+                            <div class="flex-item" data-item="2">Item 2</div>
+                            <div class="flex-item" data-item="3">Item 3</div>
+                            <div class="flex-item" data-item="4">Item 4</div>
+                            <div class="flex-item" data-item="5">Item 5</div>
+                        </div>
+
+                        <div class="css-output">
+                            <h4>Generated CSS:</h4>
+                            <div class="css-code">
+                                <div class="css-section">
+                                    <strong>.flex-container {</strong>
+                                    <div class="css-rules" id="container-css">
+                                        display: flex;<br>
+                                        flex-direction: row;<br>
+                                        justify-content: flex-start;<br>
+                                        align-items: stretch;<br>
+                                        flex-wrap: nowrap;<br>
+                                        gap: 10px;
+                                    </div>
+                                    <strong>}</strong>
+                                </div>
+                                
+                                <div class="css-section">
+                                    <strong>.selected-item {</strong>
+                                    <div class="css-rules" id="item-css">
+                                        flex-grow: 0;<br>
+                                        flex-shrink: 1;<br>
+                                        align-self: auto;
+                                    </div>
+                                    <strong>}</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Common Flexbox Patterns -->
+            <section class="demo-section">
+                <h3>📐 Common Flexbox Patterns</h3>
+                <p>Learn practical layouts you can create with flexbox:</p>
+                
+                <div class="patterns-showcase">
+                    <div class="pattern-tabs">
+                        <button class="pattern-tab active" data-pattern="center">Perfect Centering</button>
+                        <button class="pattern-tab" data-pattern="navbar">Navigation Bar</button>
+                        <button class="pattern-tab" data-pattern="cards">Card Layout</button>
+                        <button class="pattern-tab" data-pattern="sidebar">Sidebar Layout</button>
+                        <button class="pattern-tab" data-pattern="footer">Sticky Footer</button>
+                    </div>
+
+                    <div class="pattern-demos">
+                        <!-- Perfect Centering -->
+                        <div class="pattern-demo center active">
+                            <div class="demo-container">
+                                <div class="center-container">
+                                    <div class="centered-content">
+                                        <h4>Perfectly Centered</h4>
+                                        <p>Both horizontally and vertically!</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="pattern-code">
+                                <code>
+.center-container {<br>
+&nbsp;&nbsp;display: flex;<br>
+&nbsp;&nbsp;justify-content: center;<br>
+&nbsp;&nbsp;align-items: center;<br>
+&nbsp;&nbsp;height: 100vh;<br>
+}
+                                </code>
+                            </div>
+                        </div>
+
+                        <!-- Navigation Bar -->
+                        <div class="pattern-demo navbar">
+                            <div class="demo-container">
+                                <nav class="flex-navbar">
+                                    <div class="nav-brand">Logo</div>
+                                    <div class="nav-links">
+                                        <a href="#">Home</a>
+                                        <a href="#">About</a>
+                                        <a href="#">Services</a>
+                                        <a href="#">Contact</a>
+                                    </div>
+                                    <div class="nav-actions">
+                                        <button>Login</button>
+                                        <button>Sign Up</button>
+                                    </div>
+                                </nav>
+                            </div>
+                            <div class="pattern-code">
+                                <code>
+.flex-navbar {<br>
+&nbsp;&nbsp;display: flex;<br>
+&nbsp;&nbsp;justify-content: space-between;<br>
+&nbsp;&nbsp;align-items: center;<br>
+&nbsp;&nbsp;padding: 1rem;<br>
+}
+                                </code>
+                            </div>
+                        </div>
+
+                        <!-- Card Layout -->
+                        <div class="pattern-demo cards">
+                            <div class="demo-container">
+                                <div class="cards-container">
+                                    <div class="card">
+                                        <h5>Card 1</h5>
+                                        <p>Flexible card content that adapts to available space.</p>
+                                    </div>
+                                    <div class="card">
+                                        <h5>Card 2</h5>
+                                        <p>Cards grow and shrink uniformly.</p>
+                                    </div>
+                                    <div class="card">
+                                        <h5>Card 3</h5>
+                                        <p>Perfect for responsive designs.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="pattern-code">
+                                <code>
+.cards-container {<br>
+&nbsp;&nbsp;display: flex;<br>
+&nbsp;&nbsp;gap: 1rem;<br>
+&nbsp;&nbsp;flex-wrap: wrap;<br>
+}<br><br>
+.card {<br>
+&nbsp;&nbsp;flex: 1 1 300px;<br>
+}
+                                </code>
+                            </div>
+                        </div>
+
+                        <!-- Sidebar Layout -->
+                        <div class="pattern-demo sidebar">
+                            <div class="demo-container">
+                                <div class="sidebar-layout">
+                                    <aside class="sidebar-nav">
+                                        <h5>Sidebar</h5>
+                                        <ul>
+                                            <li>Menu Item 1</li>
+                                            <li>Menu Item 2</li>
+                                            <li>Menu Item 3</li>
+                                        </ul>
+                                    </aside>
+                                    <main class="main-content">
+                                        <h5>Main Content</h5>
+                                        <p>This main content area expands to fill available space while the sidebar maintains its fixed width.</p>
+                                    </main>
+                                </div>
+                            </div>
+                            <div class="pattern-code">
+                                <code>
+.sidebar-layout {<br>
+&nbsp;&nbsp;display: flex;<br>
+&nbsp;&nbsp;gap: 1rem;<br>
+}<br><br>
+.sidebar-nav {<br>
+&nbsp;&nbsp;flex: 0 0 200px;<br>
+}<br><br>
+.main-content {<br>
+&nbsp;&nbsp;flex: 1;<br>
+}
+                                </code>
+                            </div>
+                        </div>
+
+                        <!-- Sticky Footer -->
+                        <div class="pattern-demo footer">
+                            <div class="demo-container">
+                                <div class="sticky-footer-layout">
+                                    <header class="page-header">Header</header>
+                                    <main class="page-main">
+                                        <p>Content area that grows to push footer to bottom</p>
+                                    </main>
+                                    <footer class="page-footer">Footer always at bottom</footer>
+                                </div>
+                            </div>
+                            <div class="pattern-code">
+                                <code>
+.sticky-footer-layout {<br>
+&nbsp;&nbsp;display: flex;<br>
+&nbsp;&nbsp;flex-direction: column;<br>
+&nbsp;&nbsp;min-height: 100vh;<br>
+}<br><br>
+.page-main {<br>
+&nbsp;&nbsp;flex: 1;<br>
+}
+                                </code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Flexbox vs Other Methods -->
+            <section class="demo-section">
+                <h3>⚖️ Flexbox vs Other Layout Methods</h3>
+                <p>Compare flexbox with traditional layout techniques:</p>
+                
+                <div class="comparison-demo">
+                    <div class="comparison-tabs">
+                        <button class="comparison-tab active" data-method="flexbox">Flexbox</button>
+                        <button class="comparison-tab" data-method="float">Float</button>
+                        <button class="comparison-tab" data-method="inline-block">Inline-block</button>
+                        <button class="comparison-tab" data-method="table">Table Display</button>
+                    </div>
+
+                    <div class="comparison-content">
+                        <div class="comparison-demo-area">
+                            <div class="layout-method flexbox active" id="flexbox-demo">
+                                <div class="method-container flex-method">
+                                    <div class="method-item">1</div>
+                                    <div class="method-item">2</div>
+                                    <div class="method-item">3</div>
+                                </div>
+                            </div>
+
+                            <div class="layout-method float" id="float-demo">
+                                <div class="method-container float-method clearfix">
+                                    <div class="method-item float-item">1</div>
+                                    <div class="method-item float-item">2</div>
+                                    <div class="method-item float-item">3</div>
+                                </div>
+                            </div>
+
+                            <div class="layout-method inline-block" id="inline-block-demo">
+                                <div class="method-container inline-block-method">
+                                    <div class="method-item inline-block-item">1</div>
+                                    <div class="method-item inline-block-item">2</div>
+                                    <div class="method-item inline-block-item">3</div>
+                                </div>
+                            </div>
+
+                            <div class="layout-method table" id="table-demo">
+                                <div class="method-container table-method">
+                                    <div class="method-item table-item">1</div>
+                                    <div class="method-item table-item">2</div>
+                                    <div class="method-item table-item">3</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="method-info" id="method-info">
+                            <h4>Flexbox Advantages:</h4>
+                            <ul>
+                                <li>✅ Easy vertical centering</li>
+                                <li>✅ Flexible item sizing</li>
+                                <li>✅ Easy reordering</li>
+                                <li>✅ Automatic spacing</li>
+                                <li>✅ Direction control</li>
+                                <li>✅ Modern browser support</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Flex Item Challenge -->
+            <section class="demo-section practice-section">
+                <h3>💪 Flexbox Layout Challenge</h3>
+                <p>Test your flexbox skills by recreating these layouts:</p>
+                
+                <div class="flex-challenge">
+                    <div class="challenge-selector">
+                        <button class="challenge-btn active" data-challenge="1">Challenge 1: Holy Grail</button>
+                        <button class="challenge-btn" data-challenge="2">Challenge 2: Media Object</button>
+                        <button class="challenge-btn" data-challenge="3">Challenge 3: Equal Columns</button>
+                    </div>
+
+                    <div class="challenge-content">
+                        <!-- Challenge 1: Holy Grail Layout -->
+                        <div class="challenge-item challenge-1 active">
+                            <div class="challenge-split">
+                                <div class="target-layout">
+                                    <h4>Target Layout:</h4>
+                                    <div class="target-holy-grail">
+                                        <header class="target-header">Header</header>
+                                        <div class="target-body">
+                                            <nav class="target-nav">Nav</nav>
+                                            <main class="target-main">Main Content</main>
+                                            <aside class="target-aside">Aside</aside>
+                                        </div>
+                                        <footer class="target-footer">Footer</footer>
+                                    </div>
+                                </div>
+
+                                <div class="user-workspace">
+                                    <h4>Your Layout:</h4>
+                                    <div class="workspace-container">
+                                        <div class="editable-area" contenteditable="true" id="challenge-1-css">
+.container {
+  display: flex;
+  /* Add your flexbox properties here */
+}
+
+.body {
+  /* Style the middle section */
+}
+
+.main {
+  /* Make main content flexible */
+}</div>
+                                    </div>
+                                    <button class="apply-css-btn" data-target="challenge-1">Apply CSS</button>
+                                </div>
+                            </div>
+
+                            <div class="challenge-result" id="challenge-1-result">
+                                <div class="user-holy-grail">
+                                    <header class="user-header">Header</header>
+                                    <div class="user-body">
+                                        <nav class="user-nav">Nav</nav>
+                                        <main class="user-main">Main Content</main>
+                                        <aside class="user-aside">Aside</aside>
+                                    </div>
+                                    <footer class="user-footer">Footer</footer>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Additional challenges would follow similar pattern -->
+                    </div>
+
+                    <div class="challenge-feedback" id="challenge-feedback">
+                        <div class="feedback-score">Challenge Progress: <span id="score">0</span>/3</div>
+                        <div class="feedback-message">Complete the flexbox challenges to master layout techniques!</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Reference -->
+            <section class="demo-section reference-section">
+                <h3>📚 Flexbox Quick Reference</h3>
+                
+                <div class="reference-grid">
+                    <div class="reference-card">
+                        <h4>Container Properties</h4>
+                        <ul>
+                            <li><code>display: flex</code> - Creates flex container</li>
+                            <li><code>flex-direction</code> - Main axis direction</li>
+                            <li><code>justify-content</code> - Main axis alignment</li>
+                            <li><code>align-items</code> - Cross axis alignment</li>
+                            <li><code>flex-wrap</code> - Wrapping behavior</li>
+                            <li><code>gap</code> - Space between items</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="reference-card">
+                        <h4>Item Properties</h4>
+                        <ul>
+                            <li><code>flex-grow</code> - Growth factor</li>
+                            <li><code>flex-shrink</code> - Shrink factor</li>
+                            <li><code>flex-basis</code> - Initial size</li>
+                            <li><code>flex</code> - Shorthand property</li>
+                            <li><code>align-self</code> - Individual alignment</li>
+                            <li><code>order</code> - Visual order</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="reference-card">
+                        <h4>Common Values</h4>
+                        <ul>
+                            <li><code>flex: 1</code> - Equal flexible items</li>
+                            <li><code>flex: 0 0 auto</code> - Fixed size item</li>
+                            <li><code>justify-content: center</code> - Center items</li>
+                            <li><code>align-items: center</code> - Vertical center</li>
+                            <li><code>flex-direction: column</code> - Vertical layout</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="reference-card">
+                        <h4>Best Practices</h4>
+                        <ul>
+                            <li>Use flexbox for 1D layouts</li>
+                            <li>Perfect for navigation bars</li>
+                            <li>Great for card layouts</li>
+                            <li>Excellent browser support</li>
+                            <li>Combine with CSS Grid when needed</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="example-footer">
+            <p>🎓 Class XI CSS Tutorial | Lesson 7: Flexbox</p>
+            <p>Master modern flexible layouts with CSS Flexbox!</p>
+        </footer>
+    </div>
+
+    <script src="../assets/main.js"></script>
+    <script>
+        let selectedItem = null;
+
+        // Flexbox playground controls
+        const flexProperties = ['flex-direction', 'justify-content', 'align-items', 'flex-wrap', 'align-content'];
+        
+        flexProperties.forEach(prop => {
+            document.getElementById(prop).addEventListener('change', function() {
+                const container = document.getElementById('flex-container');
+                container.style[prop.replace('-', '')] = this.value;
+                updateContainerCSS();
+            });
+        });
+
+        // Gap control
+        document.getElementById('gap-control').addEventListener('input', function() {
+            const container = document.getElementById('flex-container');
+            container.style.gap = this.value + 'px';
+            document.getElementById('gap-value').textContent = this.value + 'px';
+            updateContainerCSS();
+        });
+
+        // Item selection
+        document.querySelectorAll('.flex-item').forEach(item => {
+            item.addEventListener('click', function() {
+                // Remove previous selection
+                document.querySelectorAll('.flex-item').forEach(i => i.classList.remove('selected'));
+                
+                // Select current item
+                this.classList.add('selected');
+                selectedItem = this;
+                
+                // Reset item controls to current values
+                resetItemControls();
+            });
+        });
+
+        // Item controls
+        ['flex-grow', 'flex-shrink'].forEach(prop => {
+            document.getElementById(prop).addEventListener('input', function() {
+                if (selectedItem) {
+                    selectedItem.style[prop.replace('-', '')] = this.value;
+                    document.getElementById(prop.replace('flex-', '') + '-value').textContent = this.value;
+                    updateItemCSS();
+                }
+            });
+        });
+
+        document.getElementById('align-self').addEventListener('change', function() {
+            if (selectedItem) {
+                selectedItem.style.alignSelf = this.value;
+                updateItemCSS();
+            }
+        });
+
+        function resetItemControls() {
+            if (selectedItem) {
+                const computedStyle = window.getComputedStyle(selectedItem);
+                document.getElementById('flex-grow').value = computedStyle.flexGrow || 0;
+                document.getElementById('flex-shrink').value = computedStyle.flexShrink || 1;
+                document.getElementById('align-self').value = computedStyle.alignSelf || 'auto';
+                
+                document.getElementById('grow-value').textContent = computedStyle.flexGrow || 0;
+                document.getElementById('shrink-value').textContent = computedStyle.flexShrink || 1;
+                updateItemCSS();
+            }
+        }
+
+        function updateContainerCSS() {
+            const container = document.getElementById('flex-container');
+            const style = window.getComputedStyle(container);
+            
+            document.getElementById('container-css').innerHTML = `
+display: flex;<br>
+flex-direction: ${style.flexDirection};<br>
+justify-content: ${style.justifyContent};<br>
+align-items: ${style.alignItems};<br>
+flex-wrap: ${style.flexWrap};<br>
+gap: ${style.gap || '10px'};
+            `;
+        }
+
+        function updateItemCSS() {
+            if (selectedItem) {
+                const style = window.getComputedStyle(selectedItem);
+                document.getElementById('item-css').innerHTML = `
+flex-grow: ${style.flexGrow};<br>
+flex-shrink: ${style.flexShrink};<br>
+align-self: ${style.alignSelf};
+                `;
+            }
+        }
+
+        // Pattern showcase
+        document.querySelectorAll('.pattern-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Update active tab
+                document.querySelectorAll('.pattern-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Show corresponding pattern
+                const pattern = this.dataset.pattern;
+                document.querySelectorAll('.pattern-demo').forEach(demo => demo.classList.remove('active'));
+                document.querySelector(`.pattern-demo.${pattern}`).classList.add('active');
+            });
+        });
+
+        // Comparison demo
+        const methodInfo = {
+            flexbox: {
+                title: 'Flexbox Advantages:',
+                points: [
+                    '✅ Easy vertical centering',
+                    '✅ Flexible item sizing', 
+                    '✅ Easy reordering',
+                    '✅ Automatic spacing',
+                    '✅ Direction control',
+                    '✅ Modern browser support'
+                ]
+            },
+            float: {
+                title: 'Float Limitations:',
+                points: [
+                    '❌ Difficult vertical centering',
+                    '❌ Requires clearfix',
+                    '❌ Items don\'t share height',
+                    '❌ Limited alignment options',
+                    '❌ Source order dependency',
+                    '⚠️ Legacy technique'
+                ]
+            },
+            'inline-block': {
+                title: 'Inline-block Issues:',
+                points: [
+                    '❌ Whitespace problems',
+                    '❌ Limited vertical alignment',
+                    '❌ No flex sizing',
+                    '❌ Baseline alignment quirks',
+                    '⚠️ Font-size dependency',
+                    '⚠️ Old-school approach'
+                ]
+            },
+            table: {
+                title: 'Table Display:',
+                points: [
+                    '✅ Easy vertical centering',
+                    '✅ Equal height columns',
+                    '❌ Limited flexibility',
+                    '❌ Semantic confusion',
+                    '❌ No wrapping',
+                    '⚠️ Outdated for layouts'
+                ]
+            }
+        };
+
+        document.querySelectorAll('.comparison-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Update active tab
+                document.querySelectorAll('.comparison-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Show corresponding method
+                const method = this.dataset.method;
+                document.querySelectorAll('.layout-method').forEach(demo => demo.classList.remove('active'));
+                document.getElementById(method + '-demo').classList.add('active');
+                
+                // Update info
+                const info = methodInfo[method];
+                document.getElementById('method-info').innerHTML = `
+                    <h4>${info.title}</h4>
+                    <ul>
+                        ${info.points.map(point => `<li>${point}</li>`).join('')}
+                    </ul>
+                `;
+            });
+        });
+
+        // Challenge system
+        document.querySelectorAll('.challenge-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.challenge-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                const challenge = this.dataset.challenge;
+                document.querySelectorAll('.challenge-item').forEach(item => item.classList.remove('active'));
+                document.querySelector(`.challenge-${challenge}`).classList.add('active');
+            });
+        });
+
+        // Apply CSS functionality
+        document.querySelectorAll('.apply-css-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const target = this.dataset.target;
+                const cssText = document.getElementById(target + '-css').textContent;
+                
+                // This would apply the CSS to the result area
+                // Simplified implementation for demo purposes
+                console.log('Applying CSS:', cssText);
+            });
+        });
+
+        // Initialize
+        updateContainerCSS();
+        updateItemCSS();
+
+        // Select first item by default
+        document.querySelector('.flex-item').click();
+    </script>
+</body>
+</html>

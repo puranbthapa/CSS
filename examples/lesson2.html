@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 2: CSS Selectors - Interactive Example</title>
+    <link rel="stylesheet" href="styles_lesson2.css">
+    <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+    <div class="example-container">
+        <header class="example-header">
+            <h1>Lesson 2: CSS Selectors</h1>
+            <p class="lesson-subtitle">Master different ways to target HTML elements</p>
+            <nav class="example-nav">
+                <a href="../index.html" class="nav-link">← Back to Course</a>
+                <a href="../lessons/lesson2.md" class="nav-link">📖 Lesson Notes</a>
+                <a href="lesson3.html" class="nav-link">Next Example →</a>
+            </nav>
+        </header>
+
+        <main class="example-content">
+            <section class="selector-demo">
+                <h2>Selector Types in Action</h2>
+                
+                <!-- Element Selector Demo -->
+                <div class="demo-section">
+                    <h3>1. Element Selectors</h3>
+                    <p>This paragraph is styled with an element selector: <code>p { color: #374151; }</code></p>
+                    <h4>This heading uses element selector styling</h4>
+                </div>
+
+                <!-- Class Selector Demo -->
+                <div class="demo-section">
+                    <h3>2. Class Selectors</h3>
+                    <p class="highlight">This paragraph has class="highlight" and is styled with <code>.highlight { }</code></p>
+                    <div class="card">
+                        <h4>Card Component</h4>
+                        <p>This is a card styled with class selectors</p>
+                    </div>
+                    <div class="card featured">
+                        <h4>Featured Card</h4>
+                        <p>This card has both "card" and "featured" classes</p>
+                    </div>
+                </div>
+
+                <!-- ID Selector Demo -->
+                <div class="demo-section">
+                    <h3>3. ID Selectors</h3>
+                    <div id="unique-element">
+                        <p>This element has id="unique-element" and is styled with <code>#unique-element { }</code></p>
+                    </div>
+                </div>
+
+                <!-- Descendant Selector Demo -->
+                <div class="demo-section">
+                    <h3>4. Descendant Selectors</h3>
+                    <nav class="navigation">
+                        <ul>
+                            <li><a href="#">Home</a></li>
+                            <li><a href="#">About</a></li>
+                            <li><a href="#">Contact</a></li>
+                        </ul>
+                        <p>Links inside navigation are styled with <code>nav a { }</code></p>
+                    </nav>
+                </div>
+
+                <!-- Child Selector Demo -->
+                <div class="demo-section">
+                    <h3>5. Child Selectors</h3>
+                    <div class="parent">
+                        <p>This is a direct child paragraph</p>
+                        <div>
+                            <p>This paragraph is nested deeper (grandchild)</p>
+                        </div>
+                    </div>
+                    <p>Using <code>.parent > p</code> only affects direct children</p>
+                </div>
+
+                <!-- Pseudo-class Demo -->
+                <div class="demo-section">
+                    <h3>6. Pseudo-classes</h3>
+                    <div class="pseudo-examples">
+                        <button class="interactive-btn">Hover over me!</button>
+                        <a href="#" class="demo-link">This link changes on hover</a>
+                        <input type="text" placeholder="Focus on this input">
+                    </div>
+                </div>
+
+                <!-- Attribute Selector Demo -->
+                <div class="demo-section">
+                    <h3>7. Attribute Selectors</h3>
+                    <form class="attribute-demo">
+                        <input type="text" placeholder="Text input">
+                        <input type="email" placeholder="Email input (special styling)">
+                        <input type="password" placeholder="Password input">
+                        <button type="submit">Submit Button</button>
+                    </form>
+                    <p>Email input styled with <code>input[type="email"]</code></p>
+                </div>
+            </section>
+
+            <section class="selector-playground">
+                <h2>🎮 Selector Playground</h2>
+                <div class="playground-grid">
+                    <div class="playground-item alpha first">Alpha (first)</div>
+                    <div class="playground-item beta">Beta</div>
+                    <div class="playground-item gamma special">Gamma (special)</div>
+                    <div class="playground-item delta">Delta</div>
+                    <div class="playground-item epsilon last">Epsilon (last)</div>
+                </div>
+                <div class="selector-controls">
+                    <button onclick="highlightSelector('.playground-item')">All items</button>
+                    <button onclick="highlightSelector('.special')">Special class</button>
+                    <button onclick="highlightSelector('.first, .last')">First & Last</button>
+                    <button onclick="highlightSelector('.playground-item:nth-child(odd)')">Odd children</button>
+                    <button onclick="resetHighlight()">Reset</button>
+                </div>
+            </section>
+
+            <section class="specificity-demo">
+                <h2>🎯 CSS Specificity</h2>
+                <div class="specificity-example">
+                    <p class="text" id="special-text">This text demonstrates CSS specificity rules</p>
+                    <div class="specificity-rules">
+                        <div class="rule">
+                            <code>p { color: black; }</code>
+                            <span class="score">Specificity: 1</span>
+                        </div>
+                        <div class="rule">
+                            <code>.text { color: blue; }</code>
+                            <span class="score">Specificity: 10</span>
+                        </div>
+                        <div class="rule winner">
+                            <code>#special-text { color: red; }</code>
+                            <span class="score">Specificity: 100 (Winner!)</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="example-footer">
+            <p>💡 <strong>Tip:</strong> Use browser dev tools to see which selectors are applied to each element!</p>
+            <button onclick="markLessonComplete(2)" class="btn btn-primary">Mark Lesson 2 Complete ✓</button>
+        </footer>
+    </div>
+
+    <script src="../assets/main.js"></script>
+    <script>
+        // Selector playground functionality
+        function highlightSelector(selector) {
+            resetHighlight();
+            try {
+                const elements = document.querySelectorAll(selector);
+                elements.forEach(el => {
+                    el.classList.add('highlighted');
+                });
+            } catch (e) {
+                console.error('Invalid selector:', selector);
+            }
+        }
+
+        function resetHighlight() {
+            document.querySelectorAll('.highlighted').forEach(el => {
+                el.classList.remove('highlighted');
+            });
+        }
+
+        // Add some interactive feedback
+        document.querySelectorAll('.playground-item').forEach(item => {
+            item.addEventListener('click', function() {
+                this.style.transform = 'scale(1.1) rotate(5deg)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 300);
+            });
+        });
+    </script>
+</body>
+</html>

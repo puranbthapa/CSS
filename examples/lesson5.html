@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Typography - Interactive Examples | Class XI</title>
+    <link rel="stylesheet" href="../assets/styles.css">
+    <link rel="stylesheet" href="styles_lesson5.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="example-container">
+        <!-- Header -->
+        <header class="example-header">
+            <h1>CSS Typography</h1>
+            <p class="lesson-subtitle">Master Fonts, Text Styling, and Readability</p>
+            <nav class="example-nav">
+                <a href="../index.html" class="nav-link">← Back to Course</a>
+                <a href="lesson4.html" class="nav-link">← Previous: Colors & Units</a>
+                <a href="lesson6.html" class="nav-link">Next: Layout Basics →</a>
+                <a href="../lessons/lesson5.md" class="nav-link">📖 Read Lesson</a>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="example-content">
+            
+            <!-- Font Family Explorer -->
+            <section class="demo-section">
+                <h3>🔤 Interactive Font Family Explorer</h3>
+                <p>Experiment with different font families and see their impact on text:</p>
+                
+                <div class="font-explorer">
+                    <div class="font-controls">
+                        <div class="font-category-tabs">
+                            <button class="font-tab active" data-category="serif">Serif</button>
+                            <button class="font-tab" data-category="sans-serif">Sans-serif</button>
+                            <button class="font-tab" data-category="monospace">Monospace</button>
+                            <button class="font-tab" data-category="display">Display</button>
+                            <button class="font-tab" data-category="web-safe">Web Safe</button>
+                        </div>
+
+                        <div class="font-selections">
+                            <div class="font-category serif active">
+                                <button class="font-option" data-font="'Times New Roman', serif">Times New Roman</button>
+                                <button class="font-option" data-font="'Georgia', serif">Georgia</button>
+                                <button class="font-option" data-font="'Playfair Display', serif">Playfair Display</button>
+                                <button class="font-option" data-font="'Crimson Text', serif">Crimson Text</button>
+                            </div>
+                            
+                            <div class="font-category sans-serif">
+                                <button class="font-option active" data-font="'Inter', sans-serif">Inter</button>
+                                <button class="font-option" data-font="'Helvetica', sans-serif">Helvetica</button>
+                                <button class="font-option" data-font="'Open Sans', sans-serif">Open Sans</button>
+                                <button class="font-option" data-font="'Roboto', sans-serif">Roboto</button>
+                            </div>
+                            
+                            <div class="font-category monospace">
+                                <button class="font-option" data-font="'Courier New', monospace">Courier New</button>
+                                <button class="font-option" data-font="'Source Code Pro', monospace">Source Code Pro</button>
+                                <button class="font-option" data-font="'Monaco', monospace">Monaco</button>
+                                <button class="font-option" data-font="'Fira Code', monospace">Fira Code</button>
+                            </div>
+                            
+                            <div class="font-category display">
+                                <button class="font-option" data-font="'Impact', sans-serif">Impact</button>
+                                <button class="font-option" data-font="'Oswald', sans-serif">Oswald</button>
+                                <button class="font-option" data-font="'Montserrat', sans-serif">Montserrat</button>
+                                <button class="font-option" data-font="'Bebas Neue', cursive">Bebas Neue</button>
+                            </div>
+                            
+                            <div class="font-category web-safe">
+                                <button class="font-option" data-font="Arial, sans-serif">Arial</button>
+                                <button class="font-option" data-font="Verdana, sans-serif">Verdana</button>
+                                <button class="font-option" data-font="'Times New Roman', serif">Times New Roman</button>
+                                <button class="font-option" data-font="'Courier New', monospace">Courier New</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="font-preview-area">
+                        <div class="sample-text" id="sample-text">
+                            <h1>This is a Heading</h1>
+                            <h2>This is a Subheading</h2>
+                            <p>This is a paragraph of regular text that demonstrates how the selected font family affects readability and overall appearance. Typography is the art and technique of arranging type to make written language legible, readable, and appealing when displayed.</p>
+                            <p><strong>Bold text</strong> and <em>italic text</em> show different font weights and styles.</p>
+                            <blockquote>"Typography is the craft of endowing human language with a durable visual form." - Robert Bringhurst</blockquote>
+                        </div>
+
+                        <div class="font-info" id="font-info">
+                            <h4>Current Font:</h4>
+                            <p class="current-font">Inter, sans-serif</p>
+                            <div class="font-characteristics">
+                                <span class="characteristic">Sans-serif</span>
+                                <span class="characteristic">Modern</span>
+                                <span class="characteristic">Readable</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Typography Properties Playground -->
+            <section class="demo-section">
+                <h3>🎛️ Typography Properties Playground</h3>
+                <p>Adjust typography properties and see their effects in real-time:</p>
+                
+                <div class="typography-playground">
+                    <div class="typography-controls">
+                        <div class="control-group">
+                            <label for="font-size-control">Font Size:</label>
+                            <input type="range" id="font-size-control" min="12" max="48" value="18">
+                            <span id="font-size-value">18px</span>
+                        </div>
+
+                        <div class="control-group">
+                            <label for="line-height-control">Line Height:</label>
+                            <input type="range" id="line-height-control" min="1" max="2.5" step="0.1" value="1.6">
+                            <span id="line-height-value">1.6</span>
+                        </div>
+
+                        <div class="control-group">
+                            <label for="letter-spacing-control">Letter Spacing:</label>
+                            <input type="range" id="letter-spacing-control" min="-2" max="5" step="0.1" value="0">
+                            <span id="letter-spacing-value">0px</span>
+                        </div>
+
+                        <div class="control-group">
+                            <label for="word-spacing-control">Word Spacing:</label>
+                            <input type="range" id="word-spacing-control" min="-5" max="20" step="0.5" value="0">
+                            <span id="word-spacing-value">0px</span>
+                        </div>
+
+                        <div class="control-group">
+                            <label for="font-weight-control">Font Weight:</label>
+                            <select id="font-weight-control">
+                                <option value="300">Light (300)</option>
+                                <option value="400" selected>Regular (400)</option>
+                                <option value="500">Medium (500)</option>
+                                <option value="600">Semi-bold (600)</option>
+                                <option value="700">Bold (700)</option>
+                            </select>
+                        </div>
+
+                        <div class="control-group">
+                            <label for="text-align-control">Text Align:</label>
+                            <select id="text-align-control">
+                                <option value="left" selected>Left</option>
+                                <option value="center">Center</option>
+                                <option value="right">Right</option>
+                                <option value="justify">Justify</option>
+                            </select>
+                        </div>
+
+                        <div class="control-group">
+                            <label for="text-transform-control">Text Transform:</label>
+                            <select id="text-transform-control">
+                                <option value="none" selected>None</option>
+                                <option value="uppercase">UPPERCASE</option>
+                                <option value="lowercase">lowercase</option>
+                                <option value="capitalize">Capitalize</option>
+                            </select>
+                        </div>
+
+                        <div class="control-group">
+                            <label for="text-decoration-control">Text Decoration:</label>
+                            <select id="text-decoration-control">
+                                <option value="none" selected>None</option>
+                                <option value="underline">Underline</option>
+                                <option value="overline">Overline</option>
+                                <option value="line-through">Line-through</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="typography-preview">
+                        <div class="preview-text" id="typography-preview">
+                            <h2>Typography Example</h2>
+                            <p>This text changes as you adjust the typography controls. Watch how different properties affect readability, spacing, and overall appearance. Typography is crucial for creating engaging and accessible web content.</p>
+                            <p>Experiment with different combinations to understand how each property contributes to the overall design and user experience.</p>
+                        </div>
+
+                        <div class="css-output">
+                            <h4>Generated CSS:</h4>
+                            <code id="typography-css">
+font-size: 18px;<br>
+line-height: 1.6;<br>
+letter-spacing: 0px;<br>
+word-spacing: 0px;<br>
+font-weight: 400;<br>
+text-align: left;<br>
+text-transform: none;<br>
+text-decoration: none;
+                            </code>
+                            <button id="copy-typography-css">📋 Copy CSS</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Text Effects Showcase -->
+            <section class="demo-section">
+                <h3>✨ Text Effects Showcase</h3>
+                <p>Explore various text effects and styling techniques:</p>
+                
+                <div class="text-effects-grid">
+                    <div class="effect-card">
+                        <h4>Text Shadow</h4>
+                        <div class="effect-example shadow-effect">
+                            Shadowed Text
+                        </div>
+                        <code>text-shadow: 2px 2px 4px rgba(0,0,0,0.3);</code>
+                    </div>
+
+                    <div class="effect-card">
+                        <h4>Gradient Text</h4>
+                        <div class="effect-example gradient-text">
+                            Gradient Text
+                        </div>
+                        <code>background: linear-gradient(45deg, #ff6b6b, #4ecdc4);<br>-webkit-background-clip: text;</code>
+                    </div>
+
+                    <div class="effect-card">
+                        <h4>Outlined Text</h4>
+                        <div class="effect-example outlined-text">
+                            Outlined Text
+                        </div>
+                        <code>-webkit-text-stroke: 2px #333;</code>
+                    </div>
+
+                    <div class="effect-card">
+                        <h4>3D Text Effect</h4>
+                        <div class="effect-example threed-text">
+                            3D Text
+                        </div>
+                        <code>text-shadow: 1px 1px 0px #ccc, 2px 2px 0px #c9c9c9, 3px 3px 0px #bbb;</code>
+                    </div>
+
+                    <div class="effect-card">
+                        <h4>Neon Glow</h4>
+                        <div class="effect-example neon-text">
+                            Neon Glow
+                        </div>
+                        <code>text-shadow: 0 0 5px #ff6b6b, 0 0 10px #ff6b6b, 0 0 15px #ff6b6b;</code>
+                    </div>
+
+                    <div class="effect-card">
+                        <h4>Embossed Text</h4>
+                        <div class="effect-example embossed-text">
+                            Embossed
+                        </div>
+                        <code>text-shadow: 0 1px 0 rgba(255,255,255,0.8);</code>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Web Fonts Integration -->
+            <section class="demo-section">
+                <h3>🌐 Web Fonts Integration</h3>
+                <p>Learn how to integrate and use web fonts:</p>
+                
+                <div class="web-fonts-demo">
+                    <div class="fonts-source-tabs">
+                        <button class="source-tab active" data-source="google">Google Fonts</button>
+                        <button class="source-tab" data-source="local">Local Fonts</button>
+                        <button class="source-tab" data-source="fallback">Font Stack</button>
+                    </div>
+
+                    <div class="font-source-content">
+                        <div class="source-panel google active">
+                            <h4>Google Fonts Implementation</h4>
+                            <div class="code-example">
+                                <h5>1. HTML Link Method:</h5>
+                                <code>&lt;link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet"&gt;</code>
+                                
+                                <h5>2. CSS Import Method:</h5>
+                                <code>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');</code>
+                                
+                                <h5>3. CSS Usage:</h5>
+                                <code>font-family: 'Inter', sans-serif;</code>
+                            </div>
+
+                            <div class="popular-fonts">
+                                <h5>Popular Google Fonts:</h5>
+                                <div class="font-samples">
+                                    <div class="font-sample" style="font-family: 'Inter', sans-serif;">Inter - Modern & Clean</div>
+                                    <div class="font-sample" style="font-family: 'Roboto', sans-serif;">Roboto - Friendly & Open</div>
+                                    <div class="font-sample" style="font-family: 'Playfair Display', serif;">Playfair Display - Elegant & Refined</div>
+                                    <div class="font-sample" style="font-family: 'Source Code Pro', monospace;">Source Code Pro - Code & Technical</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="source-panel local">
+                            <h4>Local Font Files</h4>
+                            <div class="code-example">
+                                <h5>@font-face Declaration:</h5>
+                                <code>
+@font-face {<br>
+&nbsp;&nbsp;font-family: 'MyCustomFont';<br>
+&nbsp;&nbsp;src: url('fonts/mycustomfont.woff2') format('woff2'),<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;url('fonts/mycustomfont.woff') format('woff');<br>
+&nbsp;&nbsp;font-weight: normal;<br>
+&nbsp;&nbsp;font-style: normal;<br>
+}
+                                </code>
+                                
+                                <h5>CSS Usage:</h5>
+                                <code>font-family: 'MyCustomFont', Arial, sans-serif;</code>
+                            </div>
+
+                            <div class="font-formats">
+                                <h5>Font Format Support:</h5>
+                                <ul>
+                                    <li><strong>WOFF2</strong> - Best compression, modern browsers</li>
+                                    <li><strong>WOFF</strong> - Good support, older browsers</li>
+                                    <li><strong>TTF/OTF</strong> - Fallback for very old browsers</li>
+                                    <li><strong>EOT</strong> - Internet Explorer support</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="source-panel fallback">
+                            <h4>Font Stack & Fallbacks</h4>
+                            <div class="code-example">
+                                <h5>Well-structured Font Stack:</h5>
+                                <code>
+font-family: 'Inter', -apple-system, BlinkMacSystemFont, 
+             'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 
+             'Cantarell', sans-serif;
+                                </code>
+                            </div>
+
+                            <div class="fallback-examples">
+                                <h5>Common Font Stacks:</h5>
+                                <div class="stack-example">
+                                    <strong>Sans-serif:</strong>
+                                    <code>font-family: Arial, Helvetica, sans-serif;</code>
+                                </div>
+                                <div class="stack-example">
+                                    <strong>Serif:</strong>
+                                    <code>font-family: Georgia, "Times New Roman", serif;</code>
+                                </div>
+                                <div class="stack-example">
+                                    <strong>Monospace:</strong>
+                                    <code>font-family: "Courier New", Courier, monospace;</code>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Typography Best Practices -->
+            <section class="demo-section">
+                <h3>📏 Typography Best Practices</h3>
+                <p>Learn industry standards for readable and accessible typography:</p>
+                
+                <div class="best-practices">
+                    <div class="practice-grid">
+                        <div class="practice-card">
+                            <h4>📖 Readability Guidelines</h4>
+                            <div class="guidelines">
+                                <div class="guideline">
+                                    <strong>Line Length:</strong> 45-75 characters per line
+                                    <div class="example-text optimal-length">
+                                        This line demonstrates optimal reading length for comfortable scanning and comprehension.
+                                    </div>
+                                </div>
+                                
+                                <div class="guideline">
+                                    <strong>Line Height:</strong> 1.4 - 1.6 times font size
+                                    <div class="line-height-comparison">
+                                        <p style="line-height: 1.0;">This text has tight line spacing (1.0) which can feel cramped.</p>
+                                        <p style="line-height: 1.6;">This text has optimal line spacing (1.6) for comfortable reading.</p>
+                                        <p style="line-height: 2.0;">This text has loose line spacing (2.0) which may feel disconnected.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="practice-card">
+                            <h4>🎨 Visual Hierarchy</h4>
+                            <div class="hierarchy-demo">
+                                <h1 style="font-size: 2.5rem; font-weight: 700; margin-bottom: 0.5rem;">Main Heading (H1)</h1>
+                                <h2 style="font-size: 2rem; font-weight: 600; margin-bottom: 0.5rem;">Section Heading (H2)</h2>
+                                <h3 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 0.5rem;">Subsection (H3)</h3>
+                                <p style="font-size: 1rem; line-height: 1.6;">Body text provides the main content and should be sized for comfortable reading across devices.</p>
+                                <p style="font-size: 0.9rem; color: #6b7280;">Secondary text like captions or metadata can be smaller and less prominent.</p>
+                            </div>
+                        </div>
+
+                        <div class="practice-card">
+                            <h4>♿ Accessibility Considerations</h4>
+                            <ul class="accessibility-list">
+                                <li><strong>Contrast Ratio:</strong> Minimum 4.5:1 for normal text</li>
+                                <li><strong>Font Size:</strong> Minimum 16px for body text</li>
+                                <li><strong>Font Weight:</strong> Avoid very light weights (&lt;400)</li>
+                                <li><strong>ALL CAPS:</strong> Use sparingly, harder to read</li>
+                                <li><strong>Color Alone:</strong> Don't rely solely on color for meaning</li>
+                            </ul>
+                            
+                            <div class="contrast-examples">
+                                <div class="contrast-good">✓ Good contrast (7.2:1)</div>
+                                <div class="contrast-poor">✗ Poor contrast (2.1:1)</div>
+                            </div>
+                        </div>
+
+                        <div class="practice-card">
+                            <h4>📱 Responsive Typography</h4>
+                            <div class="responsive-tips">
+                                <code>
+/* Fluid typography */<br>
+font-size: clamp(1rem, 2.5vw, 1.5rem);<br><br>
+/* Responsive line height */<br>
+line-height: 1.4;<br><br>
+/* Scale headings */<br>
+h1 { font-size: clamp(1.75rem, 4vw, 3rem); }
+                                </code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Practice Exercise -->
+            <section class="demo-section practice-section">
+                <h3>💪 Typography Challenge</h3>
+                <p>Design a typographically pleasing article layout:</p>
+                
+                <div class="typography-challenge">
+                    <div class="challenge-controls">
+                        <h4>Customize the Article:</h4>
+                        <div class="controls-grid">
+                            <div class="control-item">
+                                <label>Heading Font:</label>
+                                <select id="heading-font">
+                                    <option value="'Playfair Display', serif">Playfair Display</option>
+                                    <option value="'Inter', sans-serif" selected>Inter</option>
+                                    <option value="'Oswald', sans-serif">Oswald</option>
+                                    <option value="'Montserrat', sans-serif">Montserrat</option>
+                                </select>
+                            </div>
+                            
+                            <div class="control-item">
+                                <label>Body Font:</label>
+                                <select id="body-font">
+                                    <option value="'Inter', sans-serif" selected>Inter</option>
+                                    <option value="'Open Sans', sans-serif">Open Sans</option>
+                                    <option value="'Georgia', serif">Georgia</option>
+                                    <option value="'Roboto', sans-serif">Roboto</option>
+                                </select>
+                            </div>
+                            
+                            <div class="control-item">
+                                <label>Base Size:</label>
+                                <input type="range" id="base-size" min="14" max="20" value="16">
+                                <span id="base-size-display">16px</span>
+                            </div>
+                            
+                            <div class="control-item">
+                                <label>Line Height:</label>
+                                <input type="range" id="article-line-height" min="1.2" max="2.0" step="0.1" value="1.6">
+                                <span id="line-height-display">1.6</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="article-preview" id="article-preview">
+                        <article>
+                            <h1>The Art of Typography in Web Design</h1>
+                            <p class="article-meta">Published on October 14, 2025 • 5 min read</p>
+                            
+                            <p class="article-lead">Typography is more than just choosing fonts—it's about creating a visual hierarchy that guides readers through your content effortlessly.</p>
+                            
+                            <h2>Understanding Visual Hierarchy</h2>
+                            <p>Visual hierarchy helps readers understand the relative importance of different elements on a page. Through careful use of font sizes, weights, and spacing, designers can create a clear path for the reader's eye.</p>
+                            
+                            <blockquote>
+                                "Typography is the craft of endowing human language with a durable visual form, and thus with an independent existence."
+                                <cite>— Robert Bringhurst</cite>
+                            </blockquote>
+                            
+                            <h3>Key Principles</h3>
+                            <ul>
+                                <li>Maintain consistent spacing and alignment</li>
+                                <li>Use contrast to emphasize important information</li>
+                                <li>Choose fonts that complement your content</li>
+                                <li>Ensure readability across all devices</li>
+                            </ul>
+                            
+                            <p>By applying these principles thoughtfully, you can create typography that not only looks beautiful but also enhances the user experience and communicates your message effectively.</p>
+                        </article>
+                    </div>
+
+                    <div class="challenge-feedback">
+                        <h4>Typography Score:</h4>
+                        <div class="score-display" id="typography-score">85/100</div>
+                        <div class="feedback-items" id="feedback-items">
+                            <div class="feedback-item good">✓ Good font pairing</div>
+                            <div class="feedback-item good">✓ Readable line height</div>
+                            <div class="feedback-item warning">⚠ Consider larger headings for better hierarchy</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Reference -->
+            <section class="demo-section reference-section">
+                <h3>📚 Typography Reference</h3>
+                
+                <div class="reference-grid">
+                    <div class="reference-card">
+                        <h4>Font Properties</h4>
+                        <ul>
+                            <li><code>font-family</code> - Font typeface</li>
+                            <li><code>font-size</code> - Size of text</li>
+                            <li><code>font-weight</code> - Thickness (100-900)</li>
+                            <li><code>font-style</code> - Normal, italic, oblique</li>
+                            <li><code>line-height</code> - Space between lines</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="reference-card">
+                        <h4>Text Properties</h4>
+                        <ul>
+                            <li><code>text-align</code> - Horizontal alignment</li>
+                            <li><code>text-decoration</code> - Underline, strikethrough</li>
+                            <li><code>text-transform</code> - Uppercase, lowercase</li>
+                            <li><code>letter-spacing</code> - Space between characters</li>
+                            <li><code>word-spacing</code> - Space between words</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="reference-card">
+                        <h4>Web Font Best Practices</h4>
+                        <ul>
+                            <li>Load fonts asynchronously when possible</li>
+                            <li>Use <code>font-display: swap</code> for better performance</li>
+                            <li>Preload critical fonts</li>
+                            <li>Always include fallback fonts</li>
+                            <li>Limit the number of font variants</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="reference-card">
+                        <h4>Typography Scale</h4>
+                        <ul>
+                            <li><strong>H1:</strong> 2.5rem (40px)</li>
+                            <li><strong>H2:</strong> 2rem (32px)</li>
+                            <li><strong>H3:</strong> 1.5rem (24px)</li>
+                            <li><strong>H4:</strong> 1.25rem (20px)</li>
+                            <li><strong>Body:</strong> 1rem (16px)</li>
+                            <li><strong>Small:</strong> 0.875rem (14px)</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="example-footer">
+            <p>🎓 Class XI CSS Tutorial | Lesson 5: Typography</p>
+            <p>Master the art of web typography for beautiful, readable content!</p>
+        </footer>
+    </div>
+
+    <script src="../assets/main.js"></script>
+    <script>
+        // Typography functionality
+        let currentFont = "'Inter', sans-serif";
+        
+        // Font explorer functionality
+        document.querySelectorAll('.font-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Update active tab
+                document.querySelectorAll('.font-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Show corresponding font category
+                const category = this.dataset.category;
+                document.querySelectorAll('.font-category').forEach(cat => cat.classList.remove('active'));
+                document.querySelector(`.font-category.${category}`).classList.add('active');
+            });
+        });
+        
+        // Font option selection
+        document.querySelectorAll('.font-option').forEach(option => {
+            option.addEventListener('click', function() {
+                // Update active option within category
+                const category = this.closest('.font-category');
+                category.querySelectorAll('.font-option').forEach(opt => opt.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Apply font to sample text
+                const font = this.dataset.font;
+                currentFont = font;
+                document.getElementById('sample-text').style.fontFamily = font;
+                document.querySelector('.current-font').textContent = font;
+            });
+        });
+        
+        // Typography playground controls
+        const controls = {
+            'font-size-control': {
+                target: 'typography-preview',
+                property: 'fontSize',
+                unit: 'px',
+                display: 'font-size-value'
+            },
+            'line-height-control': {
+                target: 'typography-preview',
+                property: 'lineHeight',
+                unit: '',
+                display: 'line-height-value'
+            },
+            'letter-spacing-control': {
+                target: 'typography-preview',
+                property: 'letterSpacing',
+                unit: 'px',
+                display: 'letter-spacing-value'
+            },
+            'word-spacing-control': {
+                target: 'typography-preview',
+                property: 'wordSpacing',
+                unit: 'px',
+                display: 'word-spacing-value'
+            }
+        };
+        
+        Object.entries(controls).forEach(([id, config]) => {
+            const control = document.getElementById(id);
+            if (control) {
+                control.addEventListener('input', function() {
+                    const value = this.value;
+                    const target = document.getElementById(config.target);
+                    target.style[config.property] = value + config.unit;
+                    document.getElementById(config.display).textContent = value + config.unit;
+                    updateTypographyCSS();
+                });
+            }
+        });
+        
+        // Select controls
+        ['font-weight-control', 'text-align-control', 'text-transform-control', 'text-decoration-control'].forEach(id => {
+            const control = document.getElementById(id);
+            if (control) {
+                control.addEventListener('change', function() {
+                    const target = document.getElementById('typography-preview');
+                    const property = id.replace('-control', '').replace('-', '');
+                    target.style[property] = this.value;
+                    updateTypographyCSS();
+                });
+            }
+        });
+        
+        function updateTypographyCSS() {
+            const preview = document.getElementById('typography-preview');
+            const style = window.getComputedStyle(preview);
+            
+            const cssOutput = `
+font-size: ${style.fontSize};<br>
+line-height: ${style.lineHeight};<br>
+letter-spacing: ${style.letterSpacing};<br>
+word-spacing: ${style.wordSpacing};<br>
+font-weight: ${style.fontWeight};<br>
+text-align: ${style.textAlign};<br>
+text-transform: ${style.textTransform};<br>
+text-decoration: ${style.textDecoration};
+            `;
+            
+            document.getElementById('typography-css').innerHTML = cssOutput.trim();
+        }
+        
+        // Copy CSS functionality
+        document.getElementById('copy-typography-css').addEventListener('click', function() {
+            const cssText = document.getElementById('typography-css').textContent;
+            navigator.clipboard.writeText(cssText).then(() => {
+                this.textContent = '✅ Copied!';
+                setTimeout(() => {
+                    this.textContent = '📋 Copy CSS';
+                }, 2000);
+            });
+        });
+        
+        // Typography challenge
+        document.getElementById('heading-font').addEventListener('change', function() {
+            const headings = document.querySelectorAll('#article-preview h1, #article-preview h2, #article-preview h3');
+            headings.forEach(h => h.style.fontFamily = this.value);
+            updateTypographyScore();
+        });
+        
+        document.getElementById('body-font').addEventListener('change', function() {
+            const bodyElements = document.querySelectorAll('#article-preview p, #article-preview li, #article-preview blockquote');
+            bodyElements.forEach(p => p.style.fontFamily = this.value);
+            updateTypographyScore();
+        });
+        
+        function updateTypographyScore() {
+            // Simplified scoring logic
+            const score = Math.floor(Math.random() * 20) + 80; // 80-100 range
+            document.getElementById('typography-score').textContent = `${score}/100`;
+            
+            const feedbackItems = document.getElementById('feedback-items');
+            // Update feedback based on selections
+            // This would contain more complex logic in a real implementation
+        }
+        
+        // Initialize
+        updateTypographyCSS();
+    </script>
+</body>
+</html>

@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Web Design - Interactive Examples | Class XI</title>
+    <link rel="stylesheet" href="../assets/styles.css">
+    <link rel="stylesheet" href="styles_lesson9.css">
+</head>
+<body>
+    <div class="example-container">
+        <!-- Header -->
+        <header class="example-header">
+            <h1>Responsive Web Design</h1>
+            <p class="lesson-subtitle">Create Adaptive Layouts for All Device Sizes</p>
+            <nav class="example-nav">
+                <a href="../index.html" class="nav-link">← Back to Course</a>
+                <a href="lesson8.html" class="nav-link">← Previous: CSS Grid</a>
+                <a href="lesson10.html" class="nav-link">Next: Advanced Techniques →</a>
+                <a href="../lessons/lesson9.md" class="nav-link">📖 Read Lesson</a>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="example-content">
+            
+            <!-- Viewport and Meta Tags -->
+            <section class="demo-section">
+                <h3>📱 Viewport and Meta Tags</h3>
+                <p>Understanding the foundation of responsive design:</p>
+                
+                <div class="viewport-demo">
+                    <div class="viewport-comparison">
+                        <div class="viewport-example">
+                            <h4>Without Viewport Meta Tag</h4>
+                            <div class="device-mockup without-viewport">
+                                <div class="mockup-screen">
+                                    <div class="mock-content zoomed-out">
+                                        <div class="mock-header">Header</div>
+                                        <div class="mock-nav">Navigation Menu</div>
+                                        <div class="mock-main">Main Content Area</div>
+                                        <div class="mock-sidebar">Sidebar</div>
+                                    </div>
+                                </div>
+                                <p class="device-label">📱 Mobile Device</p>
+                            </div>
+                            <div class="code-example">
+                                <code>
+&lt;!-- Missing viewport meta tag --&gt;<br>
+&lt;head&gt;<br>
+&nbsp;&nbsp;&lt;title&gt;Page Title&lt;/title&gt;<br>
+&lt;/head&gt;
+                                </code>
+                            </div>
+                        </div>
+
+                        <div class="viewport-example">
+                            <h4>With Proper Viewport Meta Tag</h4>
+                            <div class="device-mockup with-viewport">
+                                <div class="mockup-screen">
+                                    <div class="mock-content responsive">
+                                        <div class="mock-header">Header</div>
+                                        <div class="mock-nav">Nav</div>
+                                        <div class="mock-main">Main Content</div>
+                                        <div class="mock-sidebar">Sidebar</div>
+                                    </div>
+                                </div>
+                                <p class="device-label">📱 Mobile Device</p>
+                            </div>
+                            <div class="code-example">
+                                <code>
+&lt;meta name="viewport"<br>
+&nbsp;&nbsp;content="width=device-width,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;initial-scale=1.0"&gt;
+                                </code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Media Queries Playground -->
+            <section class="demo-section">
+                <h3>🎛️ Interactive Media Queries</h3>
+                <p>Experiment with different breakpoints and see how they affect layout:</p>
+                
+                <div class="media-queries-playground">
+                    <div class="viewport-simulator">
+                        <div class="device-selector">
+                            <button class="device-btn active" data-width="320">📱 Mobile (320px)</button>
+                            <button class="device-btn" data-width="768">📱 Tablet (768px)</button>
+                            <button class="device-btn" data-width="1024">💻 Desktop (1024px)</button>
+                            <button class="device-btn" data-width="1440">🖥️ Large (1440px)</button>
+                            <div class="custom-width">
+                                <label for="width-slider">Custom Width:</label>
+                                <input type="range" id="width-slider" min="320" max="1600" value="320" 
+                                       title="Adjust viewport width" aria-describedby="width-display">
+                                <span id="width-display">320px</span>
+                            </div>
+                        </div>
+
+                        <div class="responsive-iframe-container">
+                            <iframe id="responsive-frame" src="about:blank" 
+                                    title="Responsive design preview frame"
+                                    aria-label="Live preview of responsive behavior at different viewport sizes"></iframe>
+                        </div>
+
+                        <div class="breakpoint-indicator">
+                            <div class="breakpoint mobile active">
+                                <span class="bp-label">Mobile</span>
+                                <span class="bp-range">320px - 767px</span>
+                            </div>
+                            <div class="breakpoint tablet">
+                                <span class="bp-label">Tablet</span>
+                                <span class="bp-range">768px - 1023px</span>
+                            </div>
+                            <div class="breakpoint desktop">
+                                <span class="bp-label">Desktop</span>
+                                <span class="bp-range">1024px - 1439px</span>
+                            </div>
+                            <div class="breakpoint large">
+                                <span class="bp-label">Large</span>
+                                <span class="bp-range">1440px+</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="media-query-editor">
+                        <h4>Edit CSS Media Queries:</h4>
+                        <div class="css-editor">
+                            <label for="css-input" class="visually-hidden">CSS Media Queries Editor</label>
+                            <textarea id="css-input" rows="15" 
+                                      title="CSS editor for media queries"
+                                      placeholder="Write your CSS media queries here">/* Base styles (Mobile First) */
+.container {
+  padding: 1rem;
+  background: #e3f2fd;
+}
+
+.grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+
+/* Tablet styles */
+@media (min-width: 768px) {
+  .container {
+    padding: 2rem;
+    background: #f3e5f5;
+  }
+  
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Desktop styles */
+@media (min-width: 1024px) {
+  .container {
+    padding: 3rem;
+    background: #e8f5e8;
+  }
+  
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Large screen styles */
+@media (min-width: 1440px) {
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: #fff3e0;
+  }
+  
+  .grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}</textarea>
+                            <button id="apply-css" class="apply-btn">Apply CSS</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Responsive Design Patterns -->
+            <section class="demo-section">
+                <h3>📐 Common Responsive Patterns</h3>
+                <p>Learn proven responsive design patterns and when to use them:</p>
+                
+                <div class="patterns-showcase">
+                    <div class="pattern-tabs">
+                        <button class="pattern-tab active" data-pattern="column-drop">Column Drop</button>
+                        <button class="pattern-tab" data-pattern="mostly-fluid">Mostly Fluid</button>
+                        <button class="pattern-tab" data-pattern="layout-shifter">Layout Shifter</button>
+                        <button class="pattern-tab" data-pattern="tiny-tweaks">Tiny Tweaks</button>
+                        <button class="pattern-tab" data-pattern="off-canvas">Off Canvas</button>
+                    </div>
+
+                    <div class="pattern-demos">
+                        <!-- Column Drop Pattern -->
+                        <div class="pattern-demo column-drop active">
+                            <div class="pattern-description">
+                                <h4>📱 Column Drop Pattern</h4>
+                                <p>Columns stack vertically as the viewport narrows. Most common and simple pattern.</p>
+                            </div>
+                            
+                            <div class="pattern-visualization">
+                                <div class="responsive-stages">
+                                    <div class="stage">
+                                        <div class="stage-label">Desktop</div>
+                                        <div class="layout-preview desktop-layout">
+                                            <div class="col col-1">1</div>
+                                            <div class="col col-2">2</div>
+                                            <div class="col col-3">3</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="stage">
+                                        <div class="stage-label">Tablet</div>
+                                        <div class="layout-preview tablet-layout">
+                                            <div class="col col-1">1</div>
+                                            <div class="col col-2">2</div>
+                                            <div class="col col-3 dropped">3</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="stage">
+                                        <div class="stage-label">Mobile</div>
+                                        <div class="layout-preview mobile-layout">
+                                            <div class="col col-1">1</div>
+                                            <div class="col col-2">2</div>
+                                            <div class="col col-3">3</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="pattern-code">
+                                <code>
+.container {<br>
+&nbsp;&nbsp;display: flex;<br>
+&nbsp;&nbsp;flex-wrap: wrap;<br>
+&nbsp;&nbsp;gap: 1rem;<br>
+}<br><br>
+.column {<br>
+&nbsp;&nbsp;flex: 1;<br>
+&nbsp;&nbsp;min-width: 300px;<br>
+}<br><br>
+@media (max-width: 768px) {<br>
+&nbsp;&nbsp;.column {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;flex: 100%;<br>
+&nbsp;&nbsp;}<br>
+}
+                                </code>
+                            </div>
+                        </div>
+
+                        <!-- Mostly Fluid Pattern -->
+                        <div class="pattern-demo mostly-fluid">
+                            <div class="pattern-description">
+                                <h4>🌊 Mostly Fluid Pattern</h4>
+                                <p>Layout remains mostly the same, just adjusting margins and sizing at larger screens.</p>
+                            </div>
+                            
+                            <div class="pattern-visualization">
+                                <div class="responsive-stages">
+                                    <div class="stage">
+                                        <div class="stage-label">Desktop</div>
+                                        <div class="layout-preview desktop-layout fluid">
+                                            <div class="fluid-container">
+                                                <div class="fluid-col f1">1</div>
+                                                <div class="fluid-col f2">2</div>
+                                                <div class="fluid-col f3">3</div>
+                                                <div class="fluid-col f4">4</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="stage">
+                                        <div class="stage-label">Tablet</div>
+                                        <div class="layout-preview tablet-layout fluid">
+                                            <div class="fluid-container tablet">
+                                                <div class="fluid-col f1">1</div>
+                                                <div class="fluid-col f2">2</div>
+                                                <div class="fluid-col f3">3</div>
+                                                <div class="fluid-col f4">4</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="stage">
+                                        <div class="stage-label">Mobile</div>
+                                        <div class="layout-preview mobile-layout fluid">
+                                            <div class="fluid-container mobile">
+                                                <div class="fluid-col f1">1</div>
+                                                <div class="fluid-col f2">2</div>
+                                                <div class="fluid-col f3">3</div>
+                                                <div class="fluid-col f4">4</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="pattern-code">
+                                <code>
+.container {<br>
+&nbsp;&nbsp;display: grid;<br>
+&nbsp;&nbsp;grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));<br>
+&nbsp;&nbsp;gap: 1rem;<br>
+&nbsp;&nbsp;margin: 0 auto;<br>
+}<br><br>
+@media (min-width: 768px) {<br>
+&nbsp;&nbsp;.container { padding: 0 2rem; }<br>
+}<br><br>
+@media (min-width: 1200px) {<br>
+&nbsp;&nbsp;.container { max-width: 1200px; }<br>
+}
+                                </code>
+                            </div>
+                        </div>
+
+                        <!-- Layout Shifter Pattern -->
+                        <div class="pattern-demo layout-shifter">
+                            <div class="pattern-description">
+                                <h4>🔀 Layout Shifter Pattern</h4>
+                                <p>Most responsive pattern with different layouts for each breakpoint.</p>
+                            </div>
+                            
+                            <div class="pattern-visualization">
+                                <div class="responsive-stages">
+                                    <div class="stage">
+                                        <div class="stage-label">Desktop</div>
+                                        <div class="layout-preview desktop-layout shifter">
+                                            <div class="shifter-container desktop">
+                                                <div class="shifter-item s1">1</div>
+                                                <div class="shifter-item s2">2</div>
+                                                <div class="shifter-item s3">3</div>
+                                                <div class="shifter-item s4">4</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="stage">
+                                        <div class="stage-label">Tablet</div>
+                                        <div class="layout-preview tablet-layout shifter">
+                                            <div class="shifter-container tablet">
+                                                <div class="shifter-item s1">1</div>
+                                                <div class="shifter-item s2">2</div>
+                                                <div class="shifter-item s3">3</div>
+                                                <div class="shifter-item s4">4</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="stage">
+                                        <div class="stage-label">Mobile</div>
+                                        <div class="layout-preview mobile-layout shifter">
+                                            <div class="shifter-container mobile">
+                                                <div class="shifter-item s1">1</div>
+                                                <div class="shifter-item s2">2</div>
+                                                <div class="shifter-item s3">3</div>
+                                                <div class="shifter-item s4">4</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="pattern-code">
+                                <code>
+/* Mobile: Stack vertically */
+.container { display: flex; flex-direction: column; }<br><br>
+/* Tablet: 2x2 grid */
+@media (min-width: 768px) {<br>
+&nbsp;&nbsp;.container {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;display: grid;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;grid-template-columns: 1fr 1fr;<br>
+&nbsp;&nbsp;}<br>
+}<br><br>
+/* Desktop: Complex layout */
+@media (min-width: 1024px) {<br>
+&nbsp;&nbsp;.container {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;grid-template-columns: 1fr 2fr 1fr;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;grid-template-rows: auto auto;<br>
+&nbsp;&nbsp;}<br>
+}
+                                </code>
+                            </div>
+                        </div>
+
+                        <!-- Tiny Tweaks Pattern -->
+                        <div class="pattern-demo tiny-tweaks">
+                            <div class="pattern-description">
+                                <h4>🔧 Tiny Tweaks Pattern</h4>
+                                <p>Makes small changes like adjusting font sizes, spacing, and minor layout tweaks.</p>
+                            </div>
+                            
+                            <div class="pattern-visualization">
+                                <div class="responsive-stages">
+                                    <div class="stage">
+                                        <div class="stage-label">Desktop</div>
+                                        <div class="layout-preview desktop-layout tweaks">
+                                            <div class="tweaks-container desktop">
+                                                <h3>Large Heading</h3>
+                                                <p class="large-text">This is larger text with more spacing between elements for comfortable desktop reading.</p>
+                                                <button class="btn-large">Large Button</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="stage">
+                                        <div class="stage-label">Tablet</div>
+                                        <div class="layout-preview tablet-layout tweaks">
+                                            <div class="tweaks-container tablet">
+                                                <h3>Medium Heading</h3>
+                                                <p class="medium-text">Medium text with adjusted spacing for tablet screens.</p>
+                                                <button class="btn-medium">Medium Button</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="stage">
+                                        <div class="stage-label">Mobile</div>
+                                        <div class="layout-preview mobile-layout tweaks">
+                                            <div class="tweaks-container mobile">
+                                                <h3>Small Heading</h3>
+                                                <p class="small-text">Smaller text with tighter spacing for mobile screens.</p>
+                                                <button class="btn-small">Small Button</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="pattern-code">
+                                <code>
+/* Base mobile styles */
+h1 { font-size: 1.5rem; margin: 1rem 0; }<br>
+p { font-size: 1rem; line-height: 1.4; }<br>
+button { padding: 0.75rem 1rem; }<br><br>
+/* Tablet adjustments */
+@media (min-width: 768px) {<br>
+&nbsp;&nbsp;h1 { font-size: 2rem; margin: 1.5rem 0; }<br>
+&nbsp;&nbsp;p { line-height: 1.5; }<br>
+}<br><br>
+/* Desktop refinements */
+@media (min-width: 1024px) {<br>
+&nbsp;&nbsp;h1 { font-size: 2.5rem; margin: 2rem 0; }<br>
+&nbsp;&nbsp;p { font-size: 1.125rem; line-height: 1.6; }<br>
+&nbsp;&nbsp;button { padding: 1rem 2rem; }<br>
+}
+                                </code>
+                            </div>
+                        </div>
+
+                        <!-- Off Canvas Pattern -->
+                        <div class="pattern-demo off-canvas">
+                            <div class="pattern-description">
+                                <h4>📄 Off Canvas Pattern</h4>
+                                <p>Navigation and content slide in from off-screen, great for mobile navigation.</p>
+                            </div>
+                            
+                            <div class="pattern-visualization">
+                                <div class="off-canvas-demo">
+                                    <button class="menu-toggle" id="menu-toggle">☰ Menu</button>
+                                    <div class="off-canvas-nav" id="off-canvas-nav">
+                                        <div class="nav-header">
+                                            <span>Navigation</span>
+                                            <button class="close-nav" id="close-nav">✕</button>
+                                        </div>
+                                        <nav class="nav-menu">
+                                            <a href="#">Home</a>
+                                            <a href="#">About</a>
+                                            <a href="#">Services</a>
+                                            <a href="#">Portfolio</a>
+                                            <a href="#">Contact</a>
+                                        </nav>
+                                    </div>
+                                    <div class="main-content" id="main-content">
+                                        <h4>Main Content</h4>
+                                        <p>This is the main content area. The navigation slides in from the left when the menu button is clicked.</p>
+                                        <p>Try clicking the menu button to see the off-canvas navigation in action!</p>
+                                    </div>
+                                    <div class="overlay" id="overlay"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="pattern-code">
+                                <code>
+.off-canvas-nav {<br>
+&nbsp;&nbsp;position: fixed;<br>
+&nbsp;&nbsp;top: 0;<br>
+&nbsp;&nbsp;left: -300px;<br>
+&nbsp;&nbsp;width: 300px;<br>
+&nbsp;&nbsp;height: 100vh;<br>
+&nbsp;&nbsp;background: #333;<br>
+&nbsp;&nbsp;transition: left 0.3s ease;<br>
+&nbsp;&nbsp;z-index: 1000;<br>
+}<br><br>
+.off-canvas-nav.active {<br>
+&nbsp;&nbsp;left: 0;<br>
+}<br><br>
+@media (min-width: 768px) {<br>
+&nbsp;&nbsp;.off-canvas-nav {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;position: static;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;left: auto;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;width: auto;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;display: flex;<br>
+&nbsp;&nbsp;}<br>
+}
+                                </code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Responsive Images -->
+            <section class="demo-section">
+                <h3>🖼️ Responsive Images</h3>
+                <p>Learn techniques for serving optimal images across different devices:</p>
+                
+                <div class="responsive-images-demo">
+                    <div class="image-techniques">
+                        <div class="technique-tabs">
+                            <button class="technique-tab active" data-technique="fluid">Fluid Images</button>
+                            <button class="technique-tab" data-technique="srcset">Srcset & Sizes</button>
+                            <button class="technique-tab" data-technique="picture">Picture Element</button>
+                            <button class="technique-tab" data-technique="art-direction">Art Direction</button>
+                        </div>
+
+                        <div class="technique-content">
+                            <!-- Fluid Images -->
+                            <div class="technique-demo fluid active">
+                                <div class="demo-area">
+                                    <div class="image-container fluid-container">
+                                        <div class="demo-image fluid-image">
+                                            <div class="image-placeholder">
+                                                <span>📷 Responsive Image</span>
+                                                <small>Scales with container</small>
+                                            </div>
+                                        </div>
+                                        <div class="resize-handle">Resize me!</div>
+                                    </div>
+                                </div>
+                                <div class="technique-code">
+                                    <code>
+img {<br>
+&nbsp;&nbsp;max-width: 100%;<br>
+&nbsp;&nbsp;height: auto;<br>
+}<br><br>
+/* Or for more control */
+.responsive-img {<br>
+&nbsp;&nbsp;width: 100%;<br>
+&nbsp;&nbsp;height: auto;<br>
+&nbsp;&nbsp;object-fit: cover;<br>
+}
+                                    </code>
+                                </div>
+                            </div>
+
+                            <!-- Srcset & Sizes -->
+                            <div class="technique-demo srcset">
+                                <div class="demo-area">
+                                    <div class="srcset-example">
+                                        <div class="device-comparison">
+                                            <div class="device mobile">
+                                                <div class="device-screen">
+                                                    <div class="demo-image small">
+                                                        <span>📱 400w</span>
+                                                    </div>
+                                                </div>
+                                                <p>Mobile: 400px image</p>
+                                            </div>
+                                            <div class="device tablet">
+                                                <div class="device-screen">
+                                                    <div class="demo-image medium">
+                                                        <span>📱 800w</span>
+                                                    </div>
+                                                </div>
+                                                <p>Tablet: 800px image</p>
+                                            </div>
+                                            <div class="device desktop">
+                                                <div class="device-screen">
+                                                    <div class="demo-image large">
+                                                        <span>🖥️ 1200w</span>
+                                                    </div>
+                                                </div>
+                                                <p>Desktop: 1200px image</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="technique-code">
+                                    <code>
+&lt;img src="image-400.jpg"<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;srcset="image-400.jpg 400w,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;image-800.jpg 800w,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;image-1200.jpg 1200w"<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sizes="(max-width: 600px) 400px,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(max-width: 900px) 800px,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1200px"<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;alt="Responsive image"&gt;
+                                    </code>
+                                </div>
+                            </div>
+
+                            <!-- Picture Element -->
+                            <div class="technique-demo picture">
+                                <div class="demo-area">
+                                    <div class="picture-example">
+                                        <div class="format-comparison">
+                                            <div class="format-demo webp">
+                                                <div class="format-image">
+                                                    <span>WebP</span>
+                                                    <small>Modern browsers</small>
+                                                </div>
+                                            </div>
+                                            <div class="format-demo jpg">
+                                                <div class="format-image">
+                                                    <span>JPEG</span>
+                                                    <small>Fallback</small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="technique-code">
+                                    <code>
+&lt;picture&gt;<br>
+&nbsp;&nbsp;&lt;source srcset="image.webp" type="image/webp"&gt;<br>
+&nbsp;&nbsp;&lt;source srcset="image.avif" type="image/avif"&gt;<br>
+&nbsp;&nbsp;&lt;img src="image.jpg" alt="Description"&gt;<br>
+&lt;/picture&gt;<br><br>
+/* With media queries */
+&lt;picture&gt;<br>
+&nbsp;&nbsp;&lt;source media="(min-width: 800px)"<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;srcset="large.jpg"&gt;<br>
+&nbsp;&nbsp;&lt;source media="(min-width: 400px)"<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;srcset="medium.jpg"&gt;<br>
+&nbsp;&nbsp;&lt;img src="small.jpg" alt="Description"&gt;<br>
+&lt;/picture&gt;
+                                    </code>
+                                </div>
+                            </div>
+
+                            <!-- Art Direction -->
+                            <div class="technique-demo art-direction">
+                                <div class="demo-area">
+                                    <div class="art-direction-example">
+                                        <div class="viewport-images">
+                                            <div class="viewport-image desktop-art">
+                                                <div class="art-image landscape">
+                                                    <span>🏔️ Landscape</span>
+                                                    <small>Desktop: Wide crop</small>
+                                                </div>
+                                                <p>Desktop View</p>
+                                            </div>
+                                            <div class="viewport-image mobile-art">
+                                                <div class="art-image portrait">
+                                                    <span>🏔️ Portrait</span>
+                                                    <small>Mobile: Tall crop</small>
+                                                </div>
+                                                <p>Mobile View</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="technique-code">
+                                    <code>
+&lt;picture&gt;<br>
+&nbsp;&nbsp;&lt;!-- Desktop: Landscape crop --&gt;<br>
+&nbsp;&nbsp;&lt;source media="(min-width: 800px)"<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;srcset="hero-landscape.jpg"&gt;<br><br>
+&nbsp;&nbsp;&lt;!-- Mobile: Portrait crop --&gt;<br>
+&nbsp;&nbsp;&lt;source media="(max-width: 799px)"<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;srcset="hero-portrait.jpg"&gt;<br><br>
+&nbsp;&nbsp;&lt;!-- Fallback --&gt;<br>
+&nbsp;&nbsp;&lt;img src="hero-landscape.jpg"<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;alt="Hero image"&gt;<br>
+&lt;/picture&gt;
+                                    </code>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Responsive Design Challenge -->
+            <section class="demo-section practice-section">
+                <h3>💪 Responsive Design Challenge</h3>
+                <p>Test your responsive design skills by creating adaptive layouts:</p>
+                
+                <div class="responsive-challenge">
+                    <div class="challenge-description">
+                        <h4>🎯 Challenge: Create a Responsive Card Layout</h4>
+                        <p>Build a card layout that adapts from single column on mobile to multiple columns on larger screens.</p>
+                        
+                        <div class="requirements">
+                            <h5>Requirements:</h5>
+                            <ul>
+                                <li>📱 Mobile (320px+): Single column, full width cards</li>
+                                <li>📱 Tablet (768px+): Two columns with gap</li>
+                                <li>💻 Desktop (1024px+): Three columns with larger gap</li>
+                                <li>🖥️ Large (1200px+): Max-width container, centered</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="challenge-workspace">
+                        <div class="challenge-editor">
+                            <h5>Your CSS:</h5>
+                            <label for="challenge-css" class="visually-hidden">Responsive Challenge CSS Editor</label>
+                            <textarea id="challenge-css" rows="12" 
+                                      title="CSS editor for responsive challenge"
+                                      placeholder="Write your responsive CSS solution here">/* Add your responsive CSS here */
+.card-container {
+  /* Base mobile styles */
+}
+
+.card {
+  /* Card styling */
+}
+
+/* Add media queries for tablet, desktop, and large screens */</textarea>
+                            <button id="test-responsive" class="test-btn">Test Responsive Design</button>
+                        </div>
+                        
+                        <div class="challenge-preview">
+                            <h5>Live Preview:</h5>
+                            <div class="preview-controls">
+                                <button class="preview-btn active" data-size="mobile">📱 Mobile</button>
+                                <button class="preview-btn" data-size="tablet">📱 Tablet</button>
+                                <button class="preview-btn" data-size="desktop">💻 Desktop</button>
+                                <button class="preview-btn" data-size="large">🖥️ Large</button>
+                            </div>
+                            <div class="challenge-preview-frame" id="challenge-preview">
+                                <div class="card-container" id="test-container">
+                                    <div class="card">Card 1</div>
+                                    <div class="card">Card 2</div>
+                                    <div class="card">Card 3</div>
+                                    <div class="card">Card 4</div>
+                                    <div class="card">Card 5</div>
+                                    <div class="card">Card 6</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="challenge-feedback" id="responsive-feedback">
+                        <p>💡 <strong>Tip:</strong> Start with mobile-first approach using <code>min-width</code> media queries!</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Best Practices -->
+            <section class="demo-section reference-section">
+                <h3>📚 Responsive Design Best Practices</h3>
+                
+                <div class="best-practices-grid">
+                    <div class="practice-card">
+                        <h4>📱 Mobile-First Approach</h4>
+                        <ul>
+                            <li>Start with mobile styles as base</li>
+                            <li>Use <code>min-width</code> media queries</li>
+                            <li>Progressive enhancement for larger screens</li>
+                            <li>Better performance on mobile devices</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="practice-card">
+                        <h4>🎯 Common Breakpoints</h4>
+                        <ul>
+                            <li><code>480px</code> - Large mobile</li>
+                            <li><code>768px</code> - Tablet portrait</li>
+                            <li><code>1024px</code> - Tablet landscape / Small desktop</li>
+                            <li><code>1200px</code> - Desktop</li>
+                            <li><code>1440px</code> - Large desktop</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="practice-card">
+                        <h4>🖼️ Images & Media</h4>
+                        <ul>
+                            <li>Always use <code>max-width: 100%</code></li>
+                            <li>Implement <code>srcset</code> for different densities</li>
+                            <li>Use <code>picture</code> element for art direction</li>
+                            <li>Optimize images for different screen sizes</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="practice-card">
+                        <h4>⚡ Performance</h4>
+                        <ul>
+                            <li>Minimize HTTP requests</li>
+                            <li>Use efficient CSS selectors</li>
+                            <li>Optimize critical rendering path</li>
+                            <li>Consider using CSS Grid and Flexbox</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="practice-card">
+                        <h4>🎨 Design Principles</h4>
+                        <ul>
+                            <li>Maintain visual hierarchy across devices</li>
+                            <li>Ensure touch targets are at least 44px</li>
+                            <li>Use relative units (rem, em, %)</li>
+                            <li>Test on real devices, not just browser tools</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="practice-card">
+                        <h4>🔧 Testing & Tools</h4>
+                        <ul>
+                            <li>Use browser developer tools</li>
+                            <li>Test on multiple devices and browsers</li>
+                            <li>Validate HTML and CSS</li>
+                            <li>Use accessibility testing tools</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="example-footer">
+            <p>🎓 Class XI CSS Tutorial | Lesson 9: Responsive Web Design</p>
+            <p>Create websites that work beautifully on every device!</p>
+        </footer>
+    </div>
+
+    <script src="../assets/main.js"></script>
+    <script>
+        // Device selector functionality
+        document.querySelectorAll('.device-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const width = this.dataset.width;
+                updateViewportWidth(width);
+                updateActiveDevice(width);
+            });
+        });
+
+        // Width slider
+        const widthSlider = document.getElementById('width-slider');
+        const widthDisplay = document.getElementById('width-display');
+        
+        widthSlider.addEventListener('input', function() {
+            const width = this.value;
+            updateViewportWidth(width);
+            updateActiveDevice(width);
+            widthDisplay.textContent = width + 'px';
+        });
+
+        function updateViewportWidth(width) {
+            const frame = document.getElementById('responsive-frame');
+            frame.style.width = width + 'px';
+            
+            // Update breakpoint indicators
+            updateBreakpointIndicators(width);
+        }
+
+        function updateActiveDevice(width) {
+            document.querySelectorAll('.device-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Find closest device button
+            const deviceWidths = [320, 768, 1024, 1440];
+            const closest = deviceWidths.reduce((prev, curr) => 
+                Math.abs(curr - width) < Math.abs(prev - width) ? curr : prev
+            );
+            
+            document.querySelector(`[data-width="${closest}"]`)?.classList.add('active');
+        }
+
+        function updateBreakpointIndicators(width) {
+            document.querySelectorAll('.breakpoint').forEach(bp => bp.classList.remove('active'));
+            
+            if (width < 768) {
+                document.querySelector('.breakpoint.mobile').classList.add('active');
+            } else if (width < 1024) {
+                document.querySelector('.breakpoint.tablet').classList.add('active');
+            } else if (width < 1440) {
+                document.querySelector('.breakpoint.desktop').classList.add('active');
+            } else {
+                document.querySelector('.breakpoint.large').classList.add('active');
+            }
+        }
+
+        // CSS Editor functionality
+        document.getElementById('apply-css').addEventListener('click', function() {
+            const css = document.getElementById('css-input').value;
+            const frame = document.getElementById('responsive-frame');
+            
+            // Create HTML content with the CSS
+            const html = `
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                    <style>${css}</style>
+                </head>
+                <body>
+                    <div class="container">
+                        <div class="grid">
+                            <div class="item">Item 1</div>
+                            <div class="item">Item 2</div>
+                            <div class="item">Item 3</div>
+                            <div class="item">Item 4</div>
+                        </div>
+                    </div>
+                </body>
+                </html>
+            `;
+            
+            frame.src = 'data:text/html,' + encodeURIComponent(html);
+        });
+
+        // Pattern showcase
+        document.querySelectorAll('.pattern-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.pattern-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                const pattern = this.dataset.pattern;
+                document.querySelectorAll('.pattern-demo').forEach(demo => demo.classList.remove('active'));
+                document.querySelector(`.pattern-demo.${pattern}`).classList.add('active');
+            });
+        });
+
+        // Off-canvas navigation
+        const menuToggle = document.getElementById('menu-toggle');
+        const offCanvasNav = document.getElementById('off-canvas-nav');
+        const closeNav = document.getElementById('close-nav');
+        const overlay = document.getElementById('overlay');
+        const mainContent = document.getElementById('main-content');
+
+        function openNav() {
+            offCanvasNav.classList.add('active');
+            overlay.classList.add('active');
+            mainContent.classList.add('shifted');
+        }
+
+        function closeNav() {
+            offCanvasNav.classList.remove('active');
+            overlay.classList.remove('active');
+            mainContent.classList.remove('shifted');
+        }
+
+        menuToggle.addEventListener('click', openNav);
+        closeNav.addEventListener('click', closeNav);
+        overlay.addEventListener('click', closeNav);
+
+        // Image techniques
+        document.querySelectorAll('.technique-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.technique-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                const technique = this.dataset.technique;
+                document.querySelectorAll('.technique-demo').forEach(demo => demo.classList.remove('active'));
+                document.querySelector(`.technique-demo.${technique}`).classList.add('active');
+            });
+        });
+
+        // Responsive challenge
+        document.getElementById('test-responsive').addEventListener('click', function() {
+            const css = document.getElementById('challenge-css').value;
+            const style = document.createElement('style');
+            style.id = 'challenge-styles';
+            
+            // Remove existing styles
+            const existingStyle = document.getElementById('challenge-styles');
+            if (existingStyle) {
+                existingStyle.remove();
+            }
+            
+            style.textContent = css;
+            document.head.appendChild(style);
+            
+            // Provide feedback
+            const feedback = document.getElementById('responsive-feedback');
+            if (css.includes('@media') && css.includes('min-width')) {
+                feedback.innerHTML = '<p>🎉 <strong>Great!</strong> You\'re using media queries with min-width. Check how it looks on different screen sizes!</p>';
+                feedback.className = 'challenge-feedback success';
+            } else {
+                feedback.innerHTML = '<p>💡 <strong>Tip:</strong> Add media queries with min-width breakpoints for responsive behavior!</p>';
+                feedback.className = 'challenge-feedback';
+            }
+        });
+
+        // Preview controls
+        document.querySelectorAll('.preview-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.preview-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                const size = this.dataset.size;
+                const preview = document.getElementById('challenge-preview');
+                
+                // Reset classes
+                preview.className = 'challenge-preview-frame';
+                preview.classList.add(size);
+            });
+        });
+
+        // Initialize
+        updateViewportWidth(320);
+        updateBreakpointIndicators(320);
+        
+        // Apply initial CSS
+        document.getElementById('apply-css').click();
+    </script>
+</body>
+</html>

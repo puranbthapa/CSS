@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Grid - Interactive Examples | Class XI</title>
+    <link rel="stylesheet" href="../assets/styles.css">
+    <link rel="stylesheet" href="styles_lesson8.css">
+</head>
+<body>
+    <div class="example-container">
+        <!-- Header -->
+        <header class="example-header">
+            <h1>CSS Grid Layout</h1>
+            <p class="lesson-subtitle">Master 2D Layout System for Complex Designs</p>
+            <nav class="example-nav">
+                <a href="../index.html" class="nav-link">← Back to Course</a>
+                <a href="lesson7.html" class="nav-link">← Previous: Flexbox</a>
+                <a href="lesson9.html" class="nav-link">Next: Responsive Design →</a>
+                <a href="../lessons/lesson8.md" class="nav-link">📖 Read Lesson</a>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="example-content">
+            
+            <!-- Grid Playground -->
+            <section class="demo-section">
+                <h3>🎛️ Interactive Grid Playground</h3>
+                <p>Experiment with CSS Grid properties and see their effects in real-time:</p>
+                
+                <div class="grid-playground">
+                    <div class="grid-controls">
+                        <h4>Container Properties:</h4>
+                        <div class="controls-grid">
+                            <div class="control-group">
+                                <label for="grid-template-columns">grid-template-columns:</label>
+                                <select id="grid-template-columns">
+                                    <option value="1fr 1fr 1fr" selected>1fr 1fr 1fr</option>
+                                    <option value="repeat(3, 1fr)">repeat(3, 1fr)</option>
+                                    <option value="100px 1fr 100px">100px 1fr 100px</option>
+                                    <option value="repeat(auto-fit, minmax(200px, 1fr))">auto-fit minmax(200px, 1fr)</option>
+                                    <option value="1fr 2fr 1fr">1fr 2fr 1fr</option>
+                                </select>
+                            </div>
+
+                            <div class="control-group">
+                                <label for="grid-template-rows">grid-template-rows:</label>
+                                <select id="grid-template-rows">
+                                    <option value="auto auto auto" selected>auto auto auto</option>
+                                    <option value="1fr 1fr 1fr">1fr 1fr 1fr</option>
+                                    <option value="100px 200px 100px">100px 200px 100px</option>
+                                    <option value="repeat(3, minmax(100px, auto))">repeat(3, minmax(100px, auto))</option>
+                                </select>
+                            </div>
+
+                            <div class="control-group">
+                                <label for="gap-control">gap:</label>
+                                <input type="range" id="gap-control" min="0" max="30" value="15">
+                                <span id="gap-value">15px</span>
+                            </div>
+
+                            <div class="control-group">
+                                <label for="justify-items">justify-items:</label>
+                                <select id="justify-items">
+                                    <option value="stretch" selected>stretch</option>
+                                    <option value="start">start</option>
+                                    <option value="end">end</option>
+                                    <option value="center">center</option>
+                                </select>
+                            </div>
+
+                            <div class="control-group">
+                                <label for="align-items">align-items:</label>
+                                <select id="align-items">
+                                    <option value="stretch" selected>stretch</option>
+                                    <option value="start">start</option>
+                                    <option value="end">end</option>
+                                    <option value="center">center</option>
+                                </select>
+                            </div>
+
+                            <div class="control-group">
+                                <label for="justify-content">justify-content:</label>
+                                <select id="justify-content">
+                                    <option value="start" selected>start</option>
+                                    <option value="end">end</option>
+                                    <option value="center">center</option>
+                                    <option value="space-between">space-between</option>
+                                    <option value="space-around">space-around</option>
+                                    <option value="space-evenly">space-evenly</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="item-controls">
+                            <h4>Selected Item Properties:</h4>
+                            <div class="item-controls-grid">
+                                <div class="control-group">
+                                    <label for="grid-column">grid-column:</label>
+                                    <select id="grid-column">
+                                        <option value="auto" selected>auto</option>
+                                        <option value="1 / 3">1 / 3 (span 2)</option>
+                                        <option value="2 / -1">2 / -1 (to end)</option>
+                                        <option value="1 / -1">1 / -1 (full width)</option>
+                                    </select>
+                                </div>
+
+                                <div class="control-group">
+                                    <label for="grid-row">grid-row:</label>
+                                    <select id="grid-row">
+                                        <option value="auto" selected>auto</option>
+                                        <option value="1 / 3">1 / 3 (span 2)</option>
+                                        <option value="2 / 4">2 / 4</option>
+                                        <option value="1 / -1">1 / -1 (full height)</option>
+                                    </select>
+                                </div>
+
+                                <div class="control-group">
+                                    <label for="justify-self">justify-self:</label>
+                                    <select id="justify-self">
+                                        <option value="auto" selected>auto</option>
+                                        <option value="stretch">stretch</option>
+                                        <option value="start">start</option>
+                                        <option value="end">end</option>
+                                        <option value="center">center</option>
+                                    </select>
+                                </div>
+
+                                <div class="control-group">
+                                    <label for="align-self">align-self:</label>
+                                    <select id="align-self">
+                                        <option value="auto" selected>auto</option>
+                                        <option value="stretch">stretch</option>
+                                        <option value="start">start</option>
+                                        <option value="end">end</option>
+                                        <option value="center">center</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <p class="item-hint">Click on a grid item to select and modify it</p>
+                        </div>
+                    </div>
+
+                    <div class="grid-demo-area">
+                        <div class="grid-container" id="grid-container">
+                            <div class="grid-item" data-item="1">1</div>
+                            <div class="grid-item" data-item="2">2</div>
+                            <div class="grid-item" data-item="3">3</div>
+                            <div class="grid-item" data-item="4">4</div>
+                            <div class="grid-item" data-item="5">5</div>
+                            <div class="grid-item" data-item="6">6</div>
+                            <div class="grid-item" data-item="7">7</div>
+                            <div class="grid-item" data-item="8">8</div>
+                            <div class="grid-item" data-item="9">9</div>
+                        </div>
+
+                        <div class="css-output">
+                            <h4>Generated CSS:</h4>
+                            <div class="css-code">
+                                <div class="css-section">
+                                    <strong>.grid-container {</strong>
+                                    <div class="css-rules" id="container-css">
+                                        display: grid;<br>
+                                        grid-template-columns: 1fr 1fr 1fr;<br>
+                                        grid-template-rows: auto auto auto;<br>
+                                        gap: 15px;<br>
+                                        justify-items: stretch;<br>
+                                        align-items: stretch;
+                                    </div>
+                                    <strong>}</strong>
+                                </div>
+                                
+                                <div class="css-section">
+                                    <strong>.selected-item {</strong>
+                                    <div class="css-rules" id="item-css">
+                                        grid-column: auto;<br>
+                                        grid-row: auto;<br>
+                                        justify-self: auto;<br>
+                                        align-self: auto;
+                                    </div>
+                                    <strong>}</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Grid Template Areas -->
+            <section class="demo-section">
+                <h3>📐 Grid Template Areas</h3>
+                <p>Learn to create complex layouts using named grid areas:</p>
+                
+                <div class="template-areas-demo">
+                    <div class="template-selector">
+                        <button class="template-btn active" data-template="basic">Basic Layout</button>
+                        <button class="template-btn" data-template="holy-grail">Holy Grail</button>
+                        <button class="template-btn" data-template="dashboard">Dashboard</button>
+                        <button class="template-btn" data-template="magazine">Magazine</button>
+                    </div>
+
+                    <div class="template-content">
+                        <!-- Basic Layout -->
+                        <div class="template-demo basic active">
+                            <div class="template-visual">
+                                <div class="basic-grid">
+                                    <header class="area-header">Header</header>
+                                    <nav class="area-nav">Navigation</nav>
+                                    <main class="area-main">Main Content</main>
+                                    <aside class="area-sidebar">Sidebar</aside>
+                                    <footer class="area-footer">Footer</footer>
+                                </div>
+                            </div>
+                            <div class="template-code">
+                                <code>
+.container {<br>
+&nbsp;&nbsp;display: grid;<br>
+&nbsp;&nbsp;grid-template-areas:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;"header header header"<br>
+&nbsp;&nbsp;&nbsp;&nbsp;"nav main sidebar"<br>
+&nbsp;&nbsp;&nbsp;&nbsp;"footer footer footer";<br>
+&nbsp;&nbsp;grid-template-columns: 200px 1fr 250px;<br>
+&nbsp;&nbsp;gap: 1rem;<br>
+}<br><br>
+.header { grid-area: header; }<br>
+.nav { grid-area: nav; }<br>
+.main { grid-area: main; }<br>
+.sidebar { grid-area: sidebar; }<br>
+.footer { grid-area: footer; }
+                                </code>
+                            </div>
+                        </div>
+
+                        <!-- Holy Grail Layout -->
+                        <div class="template-demo holy-grail">
+                            <div class="template-visual">
+                                <div class="holy-grail-grid">
+                                    <header class="hg-header">Header</header>
+                                    <nav class="hg-nav">Nav</nav>
+                                    <main class="hg-main">Main</main>
+                                    <aside class="hg-aside">Aside</aside>
+                                    <footer class="hg-footer">Footer</footer>
+                                </div>
+                            </div>
+                            <div class="template-code">
+                                <code>
+.holy-grail {<br>
+&nbsp;&nbsp;display: grid;<br>
+&nbsp;&nbsp;grid-template-areas:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;"header header header"<br>
+&nbsp;&nbsp;&nbsp;&nbsp;"nav main aside"<br>
+&nbsp;&nbsp;&nbsp;&nbsp;"footer footer footer";<br>
+&nbsp;&nbsp;grid-template-rows: auto 1fr auto;<br>
+&nbsp;&nbsp;grid-template-columns: 150px 1fr 150px;<br>
+&nbsp;&nbsp;min-height: 100vh;<br>
+}
+                                </code>
+                            </div>
+                        </div>
+
+                        <!-- Dashboard Layout -->
+                        <div class="template-demo dashboard">
+                            <div class="template-visual">
+                                <div class="dashboard-grid">
+                                    <header class="dash-header">Dashboard Header</header>
+                                    <nav class="dash-sidebar">Sidebar</nav>
+                                    <div class="dash-stats">Stats</div>
+                                    <div class="dash-chart">Chart</div>
+                                    <div class="dash-table">Data Table</div>
+                                    <div class="dash-notifications">Notifications</div>
+                                </div>
+                            </div>
+                            <div class="template-code">
+                                <code>
+.dashboard {<br>
+&nbsp;&nbsp;display: grid;<br>
+&nbsp;&nbsp;grid-template-areas:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;"header header header"<br>
+&nbsp;&nbsp;&nbsp;&nbsp;"sidebar stats chart"<br>
+&nbsp;&nbsp;&nbsp;&nbsp;"sidebar table notifications";<br>
+&nbsp;&nbsp;grid-template-columns: 250px 1fr 300px;<br>
+&nbsp;&nbsp;grid-template-rows: 80px 200px 1fr;<br>
+}
+                                </code>
+                            </div>
+                        </div>
+
+                        <!-- Magazine Layout -->
+                        <div class="template-demo magazine">
+                            <div class="template-visual">
+                                <div class="magazine-grid">
+                                    <div class="mag-hero">Hero Article</div>
+                                    <div class="mag-article1">Article 1</div>
+                                    <div class="mag-article2">Article 2</div>
+                                    <div class="mag-article3">Article 3</div>
+                                    <div class="mag-ads">Ads</div>
+                                </div>
+                            </div>
+                            <div class="template-code">
+                                <code>
+.magazine {<br>
+&nbsp;&nbsp;display: grid;<br>
+&nbsp;&nbsp;grid-template-areas:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;"hero hero article1"<br>
+&nbsp;&nbsp;&nbsp;&nbsp;"hero hero article2"<br>
+&nbsp;&nbsp;&nbsp;&nbsp;"article3 article3 ads";<br>
+&nbsp;&nbsp;grid-template-columns: 2fr 1fr 1fr;<br>
+&nbsp;&nbsp;grid-template-rows: 1fr 1fr 200px;<br>
+}
+                                </code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Grid vs Flexbox -->
+            <section class="demo-section">
+                <h3>⚖️ Grid vs Flexbox Comparison</h3>
+                <p>Understand when to use Grid vs Flexbox for different layout scenarios:</p>
+                
+                <div class="comparison-showcase">
+                    <div class="comparison-tabs">
+                        <button class="comparison-tab active" data-comparison="2d-vs-1d">2D vs 1D Layouts</button>
+                        <button class="comparison-tab" data-comparison="content-vs-layout">Content vs Layout First</button>
+                        <button class="comparison-tab" data-comparison="alignment">Alignment Capabilities</button>
+                        <button class="comparison-tab" data-comparison="use-cases">Best Use Cases</button>
+                    </div>
+
+                    <div class="comparison-content">
+                        <!-- 2D vs 1D -->
+                        <div class="comparison-demo 2d-vs-1d active">
+                            <div class="comparison-split">
+                                <div class="demo-side">
+                                    <h4>CSS Grid (2D Layout)</h4>
+                                    <div class="grid-2d-demo">
+                                        <div class="grid-2d-container">
+                                            <div class="grid-2d-item">1</div>
+                                            <div class="grid-2d-item span-2">2 (spans 2 columns)</div>
+                                            <div class="grid-2d-item">3</div>
+                                            <div class="grid-2d-item">4</div>
+                                            <div class="grid-2d-item span-row">5 (spans 2 rows)</div>
+                                            <div class="grid-2d-item">6</div>
+                                        </div>
+                                    </div>
+                                    <p>✅ Controls both rows and columns simultaneously</p>
+                                </div>
+
+                                <div class="demo-side">
+                                    <h4>Flexbox (1D Layout)</h4>
+                                    <div class="flex-1d-demo">
+                                        <div class="flex-1d-container">
+                                            <div class="flex-1d-item">1</div>
+                                            <div class="flex-1d-item flex-grow">2 (flexible)</div>
+                                            <div class="flex-1d-item">3</div>
+                                            <div class="flex-1d-item">4</div>
+                                            <div class="flex-1d-item">5</div>
+                                            <div class="flex-1d-item">6</div>
+                                        </div>
+                                    </div>
+                                    <p>✅ Controls either row OR column direction</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Content vs Layout First -->
+                        <div class="comparison-demo content-vs-layout">
+                            <div class="comparison-split">
+                                <div class="demo-side">
+                                    <h4>Grid: Layout First</h4>
+                                    <div class="layout-first-demo">
+                                        <div class="layout-first-grid">
+                                            <div class="lf-item">Content adapts to predefined grid</div>
+                                            <div class="lf-item">Fixed structure</div>
+                                            <div class="lf-item">Position controlled by grid</div>
+                                        </div>
+                                    </div>
+                                    <p>🏗️ Define the layout structure first, then place content</p>
+                                </div>
+
+                                <div class="demo-side">
+                                    <h4>Flexbox: Content First</h4>
+                                    <div class="content-first-demo">
+                                        <div class="content-first-flex">
+                                            <div class="cf-item">Short</div>
+                                            <div class="cf-item">Medium length content</div>
+                                            <div class="cf-item">Very long content that determines the layout behavior and spacing</div>
+                                        </div>
+                                    </div>
+                                    <p>📄 Content size determines the layout behavior</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Alignment -->
+                        <div class="comparison-demo alignment">
+                            <div class="comparison-split">
+                                <div class="demo-side">
+                                    <h4>Grid Alignment</h4>
+                                    <div class="grid-align-demo">
+                                        <div class="grid-align-container">
+                                            <div class="grid-align-item ga1">justify-self: start</div>
+                                            <div class="grid-align-item ga2">justify-self: center</div>
+                                            <div class="grid-align-item ga3">justify-self: end</div>
+                                        </div>
+                                    </div>
+                                    <p>🎯 Individual item alignment within grid cells</p>
+                                </div>
+
+                                <div class="demo-side">
+                                    <h4>Flex Alignment</h4>
+                                    <div class="flex-align-demo">
+                                        <div class="flex-align-container">
+                                            <div class="flex-align-item fa1">align-self: flex-start</div>
+                                            <div class="flex-align-item fa2">align-self: center</div>
+                                            <div class="flex-align-item fa3">align-self: flex-end</div>
+                                        </div>
+                                    </div>
+                                    <p>↔️ Alignment along flex axis</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Use Cases -->
+                        <div class="comparison-demo use-cases">
+                            <div class="use-cases-grid">
+                                <div class="use-case-card grid-card">
+                                    <h4>🎯 Use CSS Grid When:</h4>
+                                    <ul>
+                                        <li>Creating complex 2D layouts</li>
+                                        <li>Building page-level layouts</li>
+                                        <li>You need precise positioning</li>
+                                        <li>Overlapping elements are needed</li>
+                                        <li>Layout structure is predetermined</li>
+                                        <li>Working with grid-like designs</li>
+                                    </ul>
+                                </div>
+
+                                <div class="use-case-card flex-card">
+                                    <h4>🔄 Use Flexbox When:</h4>
+                                    <ul>
+                                        <li>Creating 1D layouts (rows or columns)</li>
+                                        <li>Building component-level layouts</li>
+                                        <li>Content size should affect layout</li>
+                                        <li>You need flexible item sizing</li>
+                                        <li>Centering content easily</li>
+                                        <li>Navigation bars, card layouts</li>
+                                    </ul>
+                                </div>
+
+                                <div class="use-case-card combine-card">
+                                    <h4>🤝 Combine Both When:</h4>
+                                    <ul>
+                                        <li>Grid for overall page structure</li>
+                                        <li>Flexbox for components within grid areas</li>
+                                        <li>Complex responsive designs</li>
+                                        <li>Modern web applications</li>
+                                        <li>Best of both worlds approach</li>
+                                        <li>Maximum layout flexibility</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Grid Challenge -->
+            <section class="demo-section practice-section">
+                <h3>💪 Grid Layout Challenge</h3>
+                <p>Test your CSS Grid skills by creating responsive layouts:</p>
+                
+                <div class="grid-challenge">
+                    <div class="challenge-selector">
+                        <button class="challenge-btn active" data-challenge="1">Challenge 1: Photo Gallery</button>
+                        <button class="challenge-btn" data-challenge="2">Challenge 2: Card Layout</button>
+                        <button class="challenge-btn" data-challenge="3">Challenge 3: Responsive Grid</button>
+                    </div>
+
+                    <div class="challenge-content">
+                        <!-- Challenge 1: Photo Gallery -->
+                        <div class="challenge-item challenge-1 active">
+                            <div class="challenge-description">
+                                <h4>📸 Create a Responsive Photo Gallery</h4>
+                                <p>Build a photo gallery that adapts to different screen sizes using CSS Grid auto-fit and minmax.</p>
+                            </div>
+                            
+                            <div class="challenge-workspace">
+                                <div class="target-result">
+                                    <h5>Target Result:</h5>
+                                    <div class="photo-gallery-target">
+                                        <div class="photo-item">Photo 1</div>
+                                        <div class="photo-item">Photo 2</div>
+                                        <div class="photo-item">Photo 3</div>
+                                        <div class="photo-item">Photo 4</div>
+                                        <div class="photo-item">Photo 5</div>
+                                        <div class="photo-item">Photo 6</div>
+                                    </div>
+                                </div>
+
+                                <div class="challenge-editor">
+                                    <h5>Your CSS:</h5>
+                                    <div class="editable-css" contenteditable="true" id="challenge-1-css">
+.photo-gallery {
+  display: grid;
+  /* Add your grid properties here */
+  gap: 1rem;
+}
+
+.photo-item {
+  background: #ddd;
+  aspect-ratio: 1;
+  /* Add styling as needed */
+}</div>
+                                    <button class="test-css-btn" data-challenge="1">Test Your CSS</button>
+                                </div>
+                            </div>
+                            
+                            <div class="challenge-result" id="challenge-1-result">
+                                <h5>Your Result:</h5>
+                                <div class="photo-gallery-user">
+                                    <div class="photo-item">Photo 1</div>
+                                    <div class="photo-item">Photo 2</div>
+                                    <div class="photo-item">Photo 3</div>
+                                    <div class="photo-item">Photo 4</div>
+                                    <div class="photo-item">Photo 5</div>
+                                    <div class="photo-item">Photo 6</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="challenge-feedback">
+                        <div class="feedback-content" id="challenge-feedback">
+                            <p>💡 <strong>Hint:</strong> Use <code>repeat(auto-fit, minmax(200px, 1fr))</code> for responsive columns!</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Reference -->
+            <section class="demo-section reference-section">
+                <h3>📚 CSS Grid Quick Reference</h3>
+                
+                <div class="reference-grid">
+                    <div class="reference-card">
+                        <h4>Container Properties</h4>
+                        <ul>
+                            <li><code>display: grid</code> - Creates grid container</li>
+                            <li><code>grid-template-columns</code> - Define column tracks</li>
+                            <li><code>grid-template-rows</code> - Define row tracks</li>
+                            <li><code>grid-template-areas</code> - Named grid areas</li>
+                            <li><code>gap</code> - Space between tracks</li>
+                            <li><code>justify-items</code> - Horizontal item alignment</li>
+                            <li><code>align-items</code> - Vertical item alignment</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="reference-card">
+                        <h4>Item Properties</h4>
+                        <ul>
+                            <li><code>grid-column</code> - Column placement</li>
+                            <li><code>grid-row</code> - Row placement</li>
+                            <li><code>grid-area</code> - Area placement or shorthand</li>
+                            <li><code>justify-self</code> - Individual horizontal alignment</li>
+                            <li><code>align-self</code> - Individual vertical alignment</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="reference-card">
+                        <h4>Units & Functions</h4>
+                        <ul>
+                            <li><code>fr</code> - Fraction of available space</li>
+                            <li><code>repeat()</code> - Repeat track patterns</li>
+                            <li><code>minmax()</code> - Size range for tracks</li>
+                            <li><code>auto-fit</code> - Fit tracks to container</li>
+                            <li><code>auto-fill</code> - Fill container with tracks</li>
+                            <li><code>min-content</code> - Minimum content size</li>
+                            <li><code>max-content</code> - Maximum content size</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="reference-card">
+                        <h4>Common Patterns</h4>
+                        <ul>
+                            <li><code>repeat(auto-fit, minmax(250px, 1fr))</code> - Responsive columns</li>
+                            <li><code>1fr 1fr 1fr</code> - Equal columns</li>
+                            <li><code>grid-column: 1 / -1</code> - Full width</li>
+                            <li><code>place-items: center</code> - Center everything</li>
+                            <li><code>grid: repeat(3, 1fr) / repeat(3, 1fr)</code> - 3x3 grid shorthand</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="example-footer">
+            <p>🎓 Class XI CSS Tutorial | Lesson 8: CSS Grid</p>
+            <p>Master 2D layouts with the power of CSS Grid!</p>
+        </footer>
+    </div>
+
+    <script src="../assets/main.js"></script>
+    <script>
+        let selectedGridItem = null;
+
+        // Grid playground controls
+        const gridProperties = ['grid-template-columns', 'grid-template-rows', 'justify-items', 'align-items', 'justify-content'];
+        
+        gridProperties.forEach(prop => {
+            const element = document.getElementById(prop);
+            if (element) {
+                element.addEventListener('change', function() {
+                    const container = document.getElementById('grid-container');
+                    container.style[prop.replace(/-([a-z])/g, (g) => g[1].toUpperCase())] = this.value;
+                    updateContainerCSS();
+                });
+            }
+        });
+
+        // Gap control
+        document.getElementById('gap-control').addEventListener('input', function() {
+            const container = document.getElementById('grid-container');
+            container.style.gap = this.value + 'px';
+            document.getElementById('gap-value').textContent = this.value + 'px';
+            updateContainerCSS();
+        });
+
+        // Grid item selection
+        document.querySelectorAll('.grid-item').forEach(item => {
+            item.addEventListener('click', function() {
+                // Remove previous selection
+                document.querySelectorAll('.grid-item').forEach(i => i.classList.remove('selected'));
+                
+                // Select current item
+                this.classList.add('selected');
+                selectedGridItem = this;
+                
+                // Reset item controls
+                resetItemControls();
+            });
+        });
+
+        // Item controls
+        ['grid-column', 'grid-row', 'justify-self', 'align-self'].forEach(prop => {
+            const element = document.getElementById(prop);
+            if (element) {
+                element.addEventListener('change', function() {
+                    if (selectedGridItem) {
+                        selectedGridItem.style[prop.replace(/-([a-z])/g, (g) => g[1].toUpperCase())] = this.value;
+                        updateItemCSS();
+                    }
+                });
+            }
+        });
+
+        function resetItemControls() {
+            if (selectedGridItem) {
+                const computedStyle = window.getComputedStyle(selectedGridItem);
+                document.getElementById('grid-column').value = selectedGridItem.style.gridColumn || 'auto';
+                document.getElementById('grid-row').value = selectedGridItem.style.gridRow || 'auto';
+                document.getElementById('justify-self').value = selectedGridItem.style.justifySelf || 'auto';
+                document.getElementById('align-self').value = selectedGridItem.style.alignSelf || 'auto';
+                updateItemCSS();
+            }
+        }
+
+        function updateContainerCSS() {
+            const container = document.getElementById('grid-container');
+            const style = window.getComputedStyle(container);
+            
+            document.getElementById('container-css').innerHTML = `
+display: grid;<br>
+grid-template-columns: ${style.gridTemplateColumns};<br>
+grid-template-rows: ${style.gridTemplateRows};<br>
+gap: ${style.gap || '15px'};<br>
+justify-items: ${style.justifyItems};<br>
+align-items: ${style.alignItems};
+            `;
+        }
+
+        function updateItemCSS() {
+            if (selectedGridItem) {
+                const style = selectedGridItem.style;
+                document.getElementById('item-css').innerHTML = `
+grid-column: ${style.gridColumn || 'auto'};<br>
+grid-row: ${style.gridRow || 'auto'};<br>
+justify-self: ${style.justifySelf || 'auto'};<br>
+align-self: ${style.alignSelf || 'auto'};
+                `;
+            }
+        }
+
+        // Template areas demo
+        document.querySelectorAll('.template-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.template-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                const template = this.dataset.template;
+                document.querySelectorAll('.template-demo').forEach(demo => demo.classList.remove('active'));
+                document.querySelector(`.template-demo.${template}`).classList.add('active');
+            });
+        });
+
+        // Comparison showcase
+        document.querySelectorAll('.comparison-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.comparison-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                const comparison = this.dataset.comparison;
+                document.querySelectorAll('.comparison-demo').forEach(demo => demo.classList.remove('active'));
+                document.querySelector(`.comparison-demo.${comparison}`).classList.add('active');
+            });
+        });
+
+        // Challenge system
+        document.querySelectorAll('.challenge-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.challenge-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                const challenge = this.dataset.challenge;
+                document.querySelectorAll('.challenge-item').forEach(item => item.classList.remove('active'));
+                document.querySelector(`.challenge-${challenge}`).classList.add('active');
+            });
+        });
+
+        // Test CSS functionality
+        document.querySelectorAll('.test-css-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const challenge = this.dataset.challenge;
+                const cssText = document.getElementById(`challenge-${challenge}-css`).textContent;
+                
+                // Apply CSS to user result
+                const userGallery = document.querySelector('.photo-gallery-user');
+                const style = document.createElement('style');
+                style.textContent = `.photo-gallery-user { ${cssText.replace('.photo-gallery', '')} }`;
+                document.head.appendChild(style);
+                
+                // Update feedback
+                const feedback = document.getElementById('challenge-feedback');
+                if (cssText.includes('repeat(auto-fit') && cssText.includes('minmax(')) {
+                    feedback.innerHTML = '<p>🎉 <strong>Great job!</strong> You created a responsive grid layout!</p>';
+                    feedback.className = 'feedback-content success';
+                } else {
+                    feedback.innerHTML = '<p>💡 <strong>Try again:</strong> Use repeat(auto-fit, minmax(200px, 1fr)) for responsive columns!</p>';
+                    feedback.className = 'feedback-content';
+                }
+            });
+        });
+
+        // Initialize
+        updateContainerCSS();
+        updateItemCSS();
+
+        // Select first item by default
+        if (document.querySelector('.grid-item')) {
+            document.querySelector('.grid-item').click();
+        }
+    </script>
+</body>
+</html>

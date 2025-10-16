@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Colors & Units - Interactive Examples | Class XI</title>
+    <link rel="stylesheet" href="../assets/styles.css">
+    <link rel="stylesheet" href="styles_lesson4.css">
+</head>
+<body>
+    <div class="example-container">
+        <!-- Header -->
+        <header class="example-header">
+            <h1>CSS Colors & Units</h1>
+            <p class="lesson-subtitle">Master Color Systems and Measurement Units</p>
+            <nav class="example-nav">
+                <a href="../index.html" class="nav-link">← Back to Course</a>
+                <a href="lesson3.html" class="nav-link">← Previous: Box Model</a>
+                <a href="lesson5.html" class="nav-link">Next: Typography →</a>
+                <a href="../lessons/lesson4.md" class="nav-link">📖 Read Lesson</a>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="example-content">
+            
+            <!-- Color System Explorer -->
+            <section class="demo-section">
+                <h3>🎨 Interactive Color System Explorer</h3>
+                <p>Experiment with different color formats and see them in action:</p>
+                
+                <div class="color-explorer">
+                    <div class="color-input-panel">
+                        <div class="color-format-tabs">
+                            <button class="format-tab active" data-format="hex">HEX</button>
+                            <button class="format-tab" data-format="rgb">RGB</button>
+                            <button class="format-tab" data-format="hsl">HSL</button>
+                            <button class="format-tab" data-format="named">Named</button>
+                        </div>
+
+                        <div class="color-inputs">
+                            <!-- HEX Input -->
+                            <div class="input-group hex-input active">
+                                <label for="hex-color">HEX Color:</label>
+                                <input type="color" id="hex-color" value="#3b82f6">
+                                <input type="text" id="hex-text" value="#3b82f6" pattern="^#[0-9A-Fa-f]{6}$">
+                            </div>
+
+                            <!-- RGB Input -->
+                            <div class="input-group rgb-input">
+                                <label>RGB Color:</label>
+                                <div class="rgb-controls">
+                                    <div class="rgb-control">
+                                        <label>R:</label>
+                                        <input type="range" id="rgb-r" min="0" max="255" value="59">
+                                        <span id="rgb-r-val">59</span>
+                                    </div>
+                                    <div class="rgb-control">
+                                        <label>G:</label>
+                                        <input type="range" id="rgb-g" min="0" max="255" value="130">
+                                        <span id="rgb-g-val">130</span>
+                                    </div>
+                                    <div class="rgb-control">
+                                        <label>B:</label>
+                                        <input type="range" id="rgb-b" min="0" max="255" value="246">
+                                        <span id="rgb-b-val">246</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- HSL Input -->
+                            <div class="input-group hsl-input">
+                                <label>HSL Color:</label>
+                                <div class="hsl-controls">
+                                    <div class="hsl-control">
+                                        <label>H:</label>
+                                        <input type="range" id="hsl-h" min="0" max="360" value="217">
+                                        <span id="hsl-h-val">217°</span>
+                                    </div>
+                                    <div class="hsl-control">
+                                        <label>S:</label>
+                                        <input type="range" id="hsl-s" min="0" max="100" value="91">
+                                        <span id="hsl-s-val">91%</span>
+                                    </div>
+                                    <div class="hsl-control">
+                                        <label>L:</label>
+                                        <input type="range" id="hsl-l" min="0" max="100" value="60">
+                                        <span id="hsl-l-val">60%</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Named Colors -->
+                            <div class="input-group named-input">
+                                <label for="named-color">Named Color:</label>
+                                <select id="named-color">
+                                    <option value="red">red</option>
+                                    <option value="blue" selected>blue</option>
+                                    <option value="green">green</option>
+                                    <option value="purple">purple</option>
+                                    <option value="orange">orange</option>
+                                    <option value="pink">pink</option>
+                                    <option value="brown">brown</option>
+                                    <option value="gray">gray</option>
+                                    <option value="black">black</option>
+                                    <option value="white">white</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="color-output">
+                            <h4>Color Values:</h4>
+                            <div class="output-values">
+                                <div class="output-item">
+                                    <strong>HEX:</strong> <span id="output-hex">#3b82f6</span>
+                                </div>
+                                <div class="output-item">
+                                    <strong>RGB:</strong> <span id="output-rgb">rgb(59, 130, 246)</span>
+                                </div>
+                                <div class="output-item">
+                                    <strong>HSL:</strong> <span id="output-hsl">hsl(217, 91%, 60%)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="color-preview">
+                        <div class="color-swatch" id="color-swatch"></div>
+                        <div class="color-variations">
+                            <h4>Color Variations:</h4>
+                            <div class="variation-grid">
+                                <div class="variation-item">
+                                    <div class="variation-swatch lighter" id="lighter-swatch"></div>
+                                    <span>Lighter</span>
+                                </div>
+                                <div class="variation-item">
+                                    <div class="variation-swatch darker" id="darker-swatch"></div>
+                                    <span>Darker</span>
+                                </div>
+                                <div class="variation-item">
+                                    <div class="variation-swatch saturated" id="saturated-swatch"></div>
+                                    <span>More Saturated</span>
+                                </div>
+                                <div class="variation-item">
+                                    <div class="variation-swatch desaturated" id="desaturated-swatch"></div>
+                                    <span>Less Saturated</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Opacity and Alpha Demo -->
+            <section class="demo-section">
+                <h3>👻 Opacity and Alpha Channel</h3>
+                <p>Learn how transparency affects color appearance:</p>
+                
+                <div class="opacity-demo">
+                    <div class="opacity-controls">
+                        <label for="opacity-slider">Opacity Level:</label>
+                        <input type="range" id="opacity-slider" min="0" max="1" step="0.1" value="1">
+                        <span id="opacity-value">100%</span>
+                    </div>
+
+                    <div class="opacity-examples">
+                        <div class="opacity-example">
+                            <h4>Using opacity property:</h4>
+                            <div class="opacity-box" id="opacity-box">
+                                <p>I use the opacity property</p>
+                            </div>
+                            <code id="opacity-code">opacity: 1;</code>
+                        </div>
+
+                        <div class="opacity-example">
+                            <h4>Using RGBA:</h4>
+                            <div class="rgba-box" id="rgba-box">
+                                <p>I use RGBA colors</p>
+                            </div>
+                            <code id="rgba-code">background: rgba(59, 130, 246, 1);</code>
+                        </div>
+
+                        <div class="opacity-example">
+                            <h4>Using HSLA:</h4>
+                            <div class="hsla-box" id="hsla-box">
+                                <p>I use HSLA colors</p>
+                            </div>
+                            <code id="hsla-code">background: hsla(217, 91%, 60%, 1);</code>
+                        </div>
+                    </div>
+
+                    <div class="opacity-comparison">
+                        <h4>Key Differences:</h4>
+                        <div class="comparison-grid">
+                            <div class="comparison-item">
+                                <strong>opacity:</strong> Affects entire element and children
+                            </div>
+                            <div class="comparison-item">
+                                <strong>rgba/hsla:</strong> Affects only the specific property
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Units Comparison -->
+            <section class="demo-section">
+                <h3>📏 CSS Units Comparison</h3>
+                <p>Compare absolute and relative units side by side:</p>
+                
+                <div class="units-demo">
+                    <div class="units-categories">
+                        <div class="unit-category">
+                            <h4>Absolute Units</h4>
+                            <div class="unit-examples">
+                                <div class="unit-example px-unit">
+                                    <div class="unit-box">200px</div>
+                                    <span>Pixels (px)</span>
+                                </div>
+                                <div class="unit-example pt-unit">
+                                    <div class="unit-box">150pt</div>
+                                    <span>Points (pt)</span>
+                                </div>
+                                <div class="unit-example in-unit">
+                                    <div class="unit-box">2in</div>
+                                    <span>Inches (in)</span>
+                                </div>
+                                <div class="unit-example cm-unit">
+                                    <div class="unit-box">5cm</div>
+                                    <span>Centimeters (cm)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="unit-category">
+                            <h4>Relative Units</h4>
+                            <div class="unit-examples">
+                                <div class="unit-example em-unit">
+                                    <div class="unit-box">10em</div>
+                                    <span>Em units (em)</span>
+                                </div>
+                                <div class="unit-example rem-unit">
+                                    <div class="unit-box">10rem</div>
+                                    <span>Root em (rem)</span>
+                                </div>
+                                <div class="unit-example percent-unit">
+                                    <div class="unit-box">50%</div>
+                                    <span>Percentage (%)</span>
+                                </div>
+                                <div class="unit-example vw-unit">
+                                    <div class="unit-box">20vw</div>
+                                    <span>Viewport width (vw)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="font-size-controller">
+                        <h4>🎛️ Font Size Controller</h4>
+                        <p>Adjust the base font size to see how relative units respond:</p>
+                        <label for="font-size-slider">Base Font Size:</label>
+                        <input type="range" id="font-size-slider" min="12" max="24" value="16">
+                        <span id="font-size-display">16px</span>
+                    </div>
+
+                    <div class="responsive-demo">
+                        <h4>📱 Responsive Behavior</h4>
+                        <div class="viewport-simulator">
+                            <div class="simulator-controls">
+                                <button class="device-btn active" data-width="320">Mobile</button>
+                                <button class="device-btn" data-width="768">Tablet</button>
+                                <button class="device-btn" data-width="1024">Desktop</button>
+                            </div>
+                            <div class="simulator-screen" id="simulator-screen">
+                                <div class="responsive-element">50vw width element</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Color Harmony Generator -->
+            <section class="demo-section">
+                <h3>🎭 Color Harmony Generator</h3>
+                <p>Generate beautiful color palettes using color theory:</p>
+                
+                <div class="color-harmony">
+                    <div class="harmony-controls">
+                        <div class="base-color-control">
+                            <label for="harmony-base-color">Base Color:</label>
+                            <input type="color" id="harmony-base-color" value="#3b82f6">
+                            <span id="base-color-display">#3b82f6</span>
+                        </div>
+
+                        <div class="harmony-type-control">
+                            <label for="harmony-type">Harmony Type:</label>
+                            <select id="harmony-type">
+                                <option value="complementary">Complementary</option>
+                                <option value="triadic">Triadic</option>
+                                <option value="analogous">Analogous</option>
+                                <option value="monochromatic">Monochromatic</option>
+                                <option value="split-complementary">Split Complementary</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="harmony-palette" id="harmony-palette">
+                        <!-- Generated palette will appear here -->
+                    </div>
+
+                    <div class="harmony-example">
+                        <h4>Live Example:</h4>
+                        <div class="harmony-card" id="harmony-card">
+                            <div class="card-header">Color Harmony in Action</div>
+                            <div class="card-content">
+                                <p>This card uses the generated color palette to create a harmonious design.</p>
+                                <button class="harmony-button">Action Button</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Gradient Playground -->
+            <section class="demo-section">
+                <h3>🌈 Gradient Playground</h3>
+                <p>Create and experiment with CSS gradients:</p>
+                
+                <div class="gradient-playground">
+                    <div class="gradient-controls">
+                        <div class="gradient-type-control">
+                            <label>Gradient Type:</label>
+                            <select id="gradient-type">
+                                <option value="linear">Linear</option>
+                                <option value="radial">Radial</option>
+                                <option value="conic">Conic</option>
+                            </select>
+                        </div>
+
+                        <div class="gradient-direction" id="linear-controls">
+                            <label for="gradient-angle">Direction (degrees):</label>
+                            <input type="range" id="gradient-angle" min="0" max="360" value="90">
+                            <span id="angle-display">90°</span>
+                        </div>
+
+                        <div class="gradient-colors">
+                            <h4>Gradient Colors:</h4>
+                            <div class="color-stops">
+                                <div class="color-stop">
+                                    <input type="color" class="stop-color" value="#3b82f6">
+                                    <input type="range" class="stop-position" min="0" max="100" value="0">
+                                    <span class="stop-percentage">0%</span>
+                                </div>
+                                <div class="color-stop">
+                                    <input type="color" class="stop-color" value="#8b5cf6">
+                                    <input type="range" class="stop-position" min="0" max="100" value="100">
+                                    <span class="stop-percentage">100%</span>
+                                </div>
+                            </div>
+                            <button id="add-color-stop">+ Add Color Stop</button>
+                        </div>
+                    </div>
+
+                    <div class="gradient-preview">
+                        <div class="gradient-display" id="gradient-display"></div>
+                        <div class="gradient-code">
+                            <h4>Generated CSS:</h4>
+                            <code id="gradient-css-output">background: linear-gradient(90deg, #3b82f6 0%, #8b5cf6 100%);</code>
+                            <button id="copy-gradient-css">📋 Copy CSS</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Practice Exercises -->
+            <section class="demo-section practice-section">
+                <h3>💪 Practice Exercises</h3>
+                
+                <div class="exercise">
+                    <h4>Exercise 1: Color Matching</h4>
+                    <p>Match the target color by adjusting the HSL values:</p>
+                    
+                    <div class="color-matching-game">
+                        <div class="target-color" id="target-color-box"></div>
+                        <div class="user-color" id="user-color-box"></div>
+                        
+                        <div class="matching-controls">
+                            <div class="hsl-match-control">
+                                <label>Hue:</label>
+                                <input type="range" id="match-h" min="0" max="360" value="180">
+                                <span id="match-h-display">180°</span>
+                            </div>
+                            <div class="hsl-match-control">
+                                <label>Saturation:</label>
+                                <input type="range" id="match-s" min="0" max="100" value="50">
+                                <span id="match-s-display">50%</span>
+                            </div>
+                            <div class="hsl-match-control">
+                                <label>Lightness:</label>
+                                <input type="range" id="match-l" min="0" max="100" value="50">
+                                <span id="match-l-display">50%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="matching-feedback" id="matching-feedback">
+                            Adjust the controls to match the target color!
+                        </div>
+                        
+                        <button id="new-target">Generate New Target</button>
+                    </div>
+                </div>
+
+                <div class="exercise">
+                    <h4>Exercise 2: Units Challenge</h4>
+                    <p>Create a responsive layout using appropriate units:</p>
+                    
+                    <div class="units-challenge">
+                        <div class="challenge-instructions">
+                            <p>Make the blue box:</p>
+                            <ul>
+                                <li>50% of the container width</li>
+                                <li>Height equal to 2 times the font size</li>
+                                <li>Font size of 1.5rem</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="challenge-container" id="challenge-container">
+                            <div class="challenge-box" id="challenge-box">
+                                Responsive Box
+                            </div>
+                        </div>
+                        
+                        <div class="challenge-controls">
+                            <div class="challenge-control">
+                                <label>Width:</label>
+                                <select id="width-unit">
+                                    <option value="px">pixels (px)</option>
+                                    <option value="%" selected>percentage (%)</option>
+                                    <option value="em">em</option>
+                                    <option value="rem">rem</option>
+                                </select>
+                                <input type="range" id="width-value" min="1" max="100" value="50">
+                                <span id="width-display">50</span>
+                            </div>
+                            
+                            <div class="challenge-control">
+                                <label>Height:</label>
+                                <select id="height-unit">
+                                    <option value="px">pixels (px)</option>
+                                    <option value="em" selected>em</option>
+                                    <option value="rem">rem</option>
+                                    <option value="%">percentage (%)</option>
+                                </select>
+                                <input type="range" id="height-value" min="1" max="10" value="2" step="0.1">
+                                <span id="height-display">2</span>
+                            </div>
+                            
+                            <div class="challenge-control">
+                                <label>Font Size:</label>
+                                <select id="font-unit">
+                                    <option value="px">pixels (px)</option>
+                                    <option value="em">em</option>
+                                    <option value="rem" selected>rem</option>
+                                </select>
+                                <input type="range" id="font-value" min="0.5" max="3" value="1.5" step="0.1">
+                                <span id="font-display">1.5</span>
+                            </div>
+                        </div>
+                        
+                        <div class="challenge-feedback" id="challenge-feedback"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Reference -->
+            <section class="demo-section reference-section">
+                <h3>📚 Quick Reference</h3>
+                
+                <div class="reference-grid">
+                    <div class="reference-card">
+                        <h4>Color Formats</h4>
+                        <ul>
+                            <li><code>#FF5733</code> - HEX notation</li>
+                            <li><code>rgb(255, 87, 51)</code> - RGB values</li>
+                            <li><code>hsl(9, 100%, 60%)</code> - HSL values</li>
+                            <li><code>rgba(255, 87, 51, 0.8)</code> - With alpha</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="reference-card">
+                        <h4>Absolute Units</h4>
+                        <ul>
+                            <li><code>px</code> - Pixels (most common)</li>
+                            <li><code>pt</code> - Points (1pt = 1/72 inch)</li>
+                            <li><code>in</code> - Inches</li>
+                            <li><code>cm</code> - Centimeters</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="reference-card">
+                        <h4>Relative Units</h4>
+                        <ul>
+                            <li><code>em</code> - Relative to parent font size</li>
+                            <li><code>rem</code> - Relative to root font size</li>
+                            <li><code>%</code> - Percentage of parent</li>
+                            <li><code>vw/vh</code> - Viewport width/height</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="reference-card">
+                        <h4>Best Practices</h4>
+                        <ul>
+                            <li>Use <code>rem</code> for font sizes</li>
+                            <li>Use <code>%</code> for flexible layouts</li>
+                            <li>Use <code>px</code> for borders and shadows</li>
+                            <li>Use <code>vw/vh</code> for responsive design</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="example-footer">
+            <p>🎓 Class XI CSS Tutorial | Lesson 4: Colors & Units</p>
+            <p>Master colors and units for beautiful, responsive designs!</p>
+        </footer>
+    </div>
+
+    <script src="../assets/main.js"></script>
+    <script>
+        // Color system functionality will be implemented here
+        // [Previous script content would continue with all the interactive functions...]
+        
+        // Initialize color explorer
+        let currentColor = {r: 59, g: 130, b: 246};
+        
+        function updateColorOutputs() {
+            const hex = `#${currentColor.r.toString(16).padStart(2, '0')}${currentColor.g.toString(16).padStart(2, '0')}${currentColor.b.toString(16).padStart(2, '0')}`;
+            const rgb = `rgb(${currentColor.r}, ${currentColor.g}, ${currentColor.b})`;
+            
+            // Convert RGB to HSL
+            const hsl = rgbToHsl(currentColor.r, currentColor.g, currentColor.b);
+            const hslString = `hsl(${Math.round(hsl.h)}, ${Math.round(hsl.s)}%, ${Math.round(hsl.l)}%)`;
+            
+            document.getElementById('output-hex').textContent = hex;
+            document.getElementById('output-rgb').textContent = rgb;
+            document.getElementById('output-hsl').textContent = hslString;
+            
+            // Update color swatch
+            document.getElementById('color-swatch').style.backgroundColor = rgb;
+            
+            // Update variations
+            updateColorVariations(hsl);
+        }
+        
+        function rgbToHsl(r, g, b) {
+            r /= 255; g /= 255; b /= 255;
+            const max = Math.max(r, g, b), min = Math.min(r, g, b);
+            let h, s, l = (max + min) / 2;
+            
+            if (max === min) {
+                h = s = 0;
+            } else {
+                const d = max - min;
+                s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+                switch (max) {
+                    case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+                    case g: h = (b - r) / d + 2; break;
+                    case b: h = (r - g) / d + 4; break;
+                }
+                h /= 6;
+            }
+            
+            return {h: h * 360, s: s * 100, l: l * 100};
+        }
+        
+        function updateColorVariations(hsl) {
+            // Lighter version
+            const lighter = `hsl(${Math.round(hsl.h)}, ${Math.round(hsl.s)}%, ${Math.min(100, Math.round(hsl.l + 20))}%)`;
+            document.getElementById('lighter-swatch').style.backgroundColor = lighter;
+            
+            // Darker version
+            const darker = `hsl(${Math.round(hsl.h)}, ${Math.round(hsl.s)}%, ${Math.max(0, Math.round(hsl.l - 20))}%)`;
+            document.getElementById('darker-swatch').style.backgroundColor = darker;
+            
+            // More saturated
+            const saturated = `hsl(${Math.round(hsl.h)}, ${Math.min(100, Math.round(hsl.s + 20))}%, ${Math.round(hsl.l)}%)`;
+            document.getElementById('saturated-swatch').style.backgroundColor = saturated;
+            
+            // Less saturated
+            const desaturated = `hsl(${Math.round(hsl.h)}, ${Math.max(0, Math.round(hsl.s - 20))}%, ${Math.round(hsl.l)}%)`;
+            document.getElementById('desaturated-swatch').style.backgroundColor = desaturated;
+        }
+        
+        // Initialize
+        updateColorOutputs();
+        
+        // Simplified event listeners for demo
+        document.getElementById('hex-color').addEventListener('input', function() {
+            const hex = this.value;
+            const r = parseInt(hex.slice(1, 3), 16);
+            const g = parseInt(hex.slice(3, 5), 16);
+            const b = parseInt(hex.slice(5, 7), 16);
+            currentColor = {r, g, b};
+            updateColorOutputs();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 10: Advanced CSS Techniques - Interactive Examples</title>
+    <link rel="stylesheet" href="styles_lesson10.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <nav class="nav-container">
+            <a href="../index.html" class="nav-link">← Back to Course</a>
+            <h1>Lesson 10: Advanced CSS Techniques</h1>
+            <div class="lesson-meta">
+                <span class="lesson-number">10/10</span>
+                <span class="lesson-type">Advanced</span>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <!-- CSS Animations Playground -->
+        <section class="animations-playground">
+            <div class="section-header">
+                <h2>CSS Animations & Keyframes</h2>
+                <p>Create dynamic visual effects with CSS animations and keyframe sequences.</p>
+            </div>
+
+            <div class="animation-demos">
+                <div class="demo-tabs">
+                    <button class="demo-tab active" data-demo="basic">Basic Animations</button>
+                    <button class="demo-tab" data-demo="keyframes">Keyframe Sequences</button>
+                    <button class="demo-tab" data-demo="properties">Animation Properties</button>
+                    <button class="demo-tab" data-demo="interactive">Interactive Animations</button>
+                </div>
+
+                <div class="demo-content">
+                    <!-- Basic Animations -->
+                    <div class="animation-demo active" id="basic">
+                        <div class="demo-area">
+                            <h4>Basic Animation Examples</h4>
+                            <div class="basic-animations">
+                                <div class="animation-box fade-in">Fade In</div>
+                                <div class="animation-box slide-in">Slide In</div>
+                                <div class="animation-box scale-in">Scale In</div>
+                                <div class="animation-box rotate-in">Rotate In</div>
+                                <div class="animation-box bounce-in">Bounce In</div>
+                            </div>
+                            <button class="replay-btn" onclick="replayBasicAnimations()">Replay All</button>
+                        </div>
+
+                        <div class="code-panel">
+                            <h5>CSS Code Examples</h5>
+                            <div class="code-block">
+                                <code>
+/* Fade In Animation */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.fade-in {
+    animation: fadeIn 2s ease-in-out;
+}
+
+/* Slide In Animation */
+@keyframes slideIn {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(0); }
+}
+
+.slide-in {
+    animation: slideIn 1.5s ease-out;
+}
+
+/* Scale In Animation */
+@keyframes scaleIn {
+    from { 
+        transform: scale(0); 
+        opacity: 0;
+    }
+    to { 
+        transform: scale(1); 
+        opacity: 1;
+    }
+}
+
+.scale-in {
+    animation: scaleIn 1s ease-back;
+}
+                                </code>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Keyframe Sequences -->
+                    <div class="animation-demo" id="keyframes">
+                        <div class="demo-area">
+                            <h4>Complex Keyframe Sequences</h4>
+                            <div class="keyframe-stage">
+                                <div class="complex-animation floating-element">
+                                    <div class="element-core">Floating Element</div>
+                                </div>
+                                <div class="complex-animation pulsing-circle"></div>
+                                <div class="complex-animation morphing-shape"></div>
+                                <div class="complex-animation rainbow-text">Rainbow Text</div>
+                            </div>
+                            <div class="animation-controls">
+                                <button onclick="toggleAnimation('floating-element')">Toggle Float</button>
+                                <button onclick="toggleAnimation('pulsing-circle')">Toggle Pulse</button>
+                                <button onclick="toggleAnimation('morphing-shape')">Toggle Morph</button>
+                                <button onclick="toggleAnimation('rainbow-text')">Toggle Rainbow</button>
+                            </div>
+                        </div>
+
+                        <div class="code-panel">
+                            <h5>Advanced Keyframes</h5>
+                            <div class="code-block">
+                                <code>
+/* Floating Animation */
+@keyframes float {
+    0%, 100% { 
+        transform: translateY(0) rotate(0deg); 
+    }
+    25% { 
+        transform: translateY(-20px) rotate(5deg); 
+    }
+    50% { 
+        transform: translateY(-10px) rotate(0deg); 
+    }
+    75% { 
+        transform: translateY(-15px) rotate(-5deg); 
+    }
+}
+
+/* Pulsing Circle */
+@keyframes pulse {
+    0% { 
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(52, 152, 219, 0.7);
+    }
+    50% { 
+        transform: scale(1.1);
+        box-shadow: 0 0 0 20px rgba(52, 152, 219, 0);
+    }
+    100% { 
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(52, 152, 219, 0);
+    }
+}
+
+/* Morphing Shape */
+@keyframes morph {
+    0% { 
+        border-radius: 50%; 
+        transform: rotate(0deg);
+        background: #e74c3c;
+    }
+    25% { 
+        border-radius: 0; 
+        transform: rotate(90deg);
+        background: #f39c12;
+    }
+    50% { 
+        border-radius: 50% 0; 
+        transform: rotate(180deg);
+        background: #2ecc71;
+    }
+    75% { 
+        border-radius: 0 50%; 
+        transform: rotate(270deg);
+        background: #9b59b6;
+    }
+    100% { 
+        border-radius: 50%; 
+        transform: rotate(360deg);
+        background: #e74c3c;
+    }
+}
+                                </code>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Animation Properties -->
+                    <div class="animation-demo" id="properties">
+                        <div class="demo-area">
+                            <h4>Animation Property Controls</h4>
+                            <div class="properties-playground">
+                                <div class="animated-box" id="property-box">Test Element</div>
+                                <div class="property-controls">
+                                    <div class="control-group">
+                                        <label for="duration-slider">Duration: <span id="duration-value">2s</span></label>
+                                        <input type="range" id="duration-slider" min="0.1" max="5" step="0.1" value="2">
+                                    </div>
+                                    <div class="control-group">
+                                        <label for="delay-slider">Delay: <span id="delay-value">0s</span></label>
+                                        <input type="range" id="delay-slider" min="0" max="3" step="0.1" value="0">
+                                    </div>
+                                    <div class="control-group">
+                                        <label for="timing-function">Timing Function:</label>
+                                        <select id="timing-function">
+                                            <option value="ease">Ease</option>
+                                            <option value="ease-in">Ease In</option>
+                                            <option value="ease-out">Ease Out</option>
+                                            <option value="ease-in-out">Ease In Out</option>
+                                            <option value="linear">Linear</option>
+                                            <option value="cubic-bezier(0.68, -0.55, 0.265, 1.55)">Bounce</option>
+                                        </select>
+                                    </div>
+                                    <div class="control-group">
+                                        <label for="iteration-count">Iterations:</label>
+                                        <select id="iteration-count">
+                                            <option value="1">1</option>
+                                            <option value="2">2</option>
+                                            <option value="3">3</option>
+                                            <option value="infinite">Infinite</option>
+                                        </select>
+                                    </div>
+                                    <div class="control-group">
+                                        <label for="direction">Direction:</label>
+                                        <select id="direction">
+                                            <option value="normal">Normal</option>
+                                            <option value="reverse">Reverse</option>
+                                            <option value="alternate">Alternate</option>
+                                            <option value="alternate-reverse">Alternate Reverse</option>
+                                        </select>
+                                    </div>
+                                    <div class="control-group">
+                                        <label for="fill-mode">Fill Mode:</label>
+                                        <select id="fill-mode">
+                                            <option value="none">None</option>
+                                            <option value="forwards">Forwards</option>
+                                            <option value="backwards">Backwards</option>
+                                            <option value="both">Both</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <button class="apply-properties-btn" onclick="applyAnimationProperties()">Apply Properties</button>
+                                <div class="generated-css">
+                                    <h6>Generated CSS:</h6>
+                                    <code id="generated-animation-css">animation: slideScale 2s ease 0s 1 normal none;</code>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Animations -->
+                    <div class="animation-demo" id="interactive">
+                        <div class="demo-area">
+                            <h4>Interactive Animation Triggers</h4>
+                            <div class="interactive-elements">
+                                <div class="hover-animations">
+                                    <h5>Hover Animations</h5>
+                                    <div class="hover-cards">
+                                        <div class="hover-card lift">Lift</div>
+                                        <div class="hover-card flip">Flip</div>
+                                        <div class="hover-card glow">Glow</div>
+                                        <div class="hover-card shake">Shake</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="click-animations">
+                                    <h5>Click Animations</h5>
+                                    <div class="click-buttons">
+                                        <button class="click-btn" onclick="triggerClickAnimation(this, 'pulse')">Pulse</button>
+                                        <button class="click-btn" onclick="triggerClickAnimation(this, 'bounce')">Bounce</button>
+                                        <button class="click-btn" onclick="triggerClickAnimation(this, 'spin')">Spin</button>
+                                        <button class="click-btn" onclick="triggerClickAnimation(this, 'wobble')">Wobble</button>
+                                    </div>
+                                </div>
+
+                                <div class="scroll-animations">
+                                    <h5>Scroll-triggered Animations</h5>
+                                    <div class="scroll-container">
+                                        <div class="scroll-item" data-animation="slideUp">Slide Up</div>
+                                        <div class="scroll-item" data-animation="slideRight">Slide Right</div>
+                                        <div class="scroll-item" data-animation="fadeIn">Fade In</div>
+                                        <div class="scroll-item" data-animation="scaleIn">Scale In</div>
+                                        <div class="scroll-item" data-animation="rotateIn">Rotate In</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CSS Transforms -->
+        <section class="transforms-section">
+            <div class="section-header">
+                <h2>CSS Transforms & 3D Effects</h2>
+                <p>Master 2D and 3D transformations for advanced visual effects.</p>
+            </div>
+
+            <div class="transforms-demo">
+                <div class="transform-types">
+                    <div class="transform-category">
+                        <h4>2D Transforms</h4>
+                        <div class="transform-examples">
+                            <div class="transform-box" onclick="applyTransform(this, 'translate(50px, 20px)')">
+                                <span>Translate</span>
+                            </div>
+                            <div class="transform-box" onclick="applyTransform(this, 'rotate(45deg)')">
+                                <span>Rotate</span>
+                            </div>
+                            <div class="transform-box" onclick="applyTransform(this, 'scale(1.5)')">
+                                <span>Scale</span>
+                            </div>
+                            <div class="transform-box" onclick="applyTransform(this, 'skew(15deg, 5deg)')">
+                                <span>Skew</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="transform-category">
+                        <h4>3D Transforms</h4>
+                        <div class="transform-3d-examples">
+                            <div class="cube-container">
+                                <div class="cube">
+                                    <div class="face front">Front</div>
+                                    <div class="face back">Back</div>
+                                    <div class="face right">Right</div>
+                                    <div class="face left">Left</div>
+                                    <div class="face top">Top</div>
+                                    <div class="face bottom">Bottom</div>
+                                </div>
+                            </div>
+                            <div class="cube-controls">
+                                <button onclick="rotateCube('rotateX', 90)">Rotate X</button>
+                                <button onclick="rotateCube('rotateY', 90)">Rotate Y</button>
+                                <button onclick="rotateCube('rotateZ', 90)">Rotate Z</button>
+                                <button onclick="resetCube()">Reset</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="transform-playground">
+                    <h4>Transform Playground</h4>
+                    <div class="playground-area">
+                        <div class="transform-target" id="transform-target">Transform Me!</div>
+                        <div class="transform-controls">
+                            <div class="control-section">
+                                <h5>Translation</h5>
+                                <div class="control-row">
+                                    <label for="translateX">X: <span id="translateX-value">0px</span></label>
+                                    <input type="range" id="translateX" min="-100" max="100" value="0" 
+                                           title="Horizontal translation in pixels">
+                                </div>
+                                <div class="control-row">
+                                    <label for="translateY">Y: <span id="translateY-value">0px</span></label>
+                                    <input type="range" id="translateY" min="-100" max="100" value="0"
+                                           title="Vertical translation in pixels">
+                                </div>
+                            </div>
+
+                            <div class="control-section">
+                                <h5>Rotation</h5>
+                                <div class="control-row">
+                                    <label for="rotate">Angle: <span id="rotate-value">0deg</span></label>
+                                    <input type="range" id="rotate" min="-180" max="180" value="0"
+                                           title="Rotation angle in degrees">
+                                </div>
+                            </div>
+
+                            <div class="control-section">
+                                <h5>Scale</h5>
+                                <div class="control-row">
+                                    <label for="scale">Scale: <span id="scale-value">1</span></label>
+                                    <input type="range" id="scale" min="0.1" max="3" step="0.1" value="1"
+                                           title="Scale factor for element size">
+                                </div>
+                            </div>
+
+                            <div class="control-section">
+                                <h5>Skew</h5>
+                                <div class="control-row">
+                                    <label for="skewX">X: <span id="skewX-value">0deg</span></label>
+                                    <input type="range" id="skewX" min="-45" max="45" value="0"
+                                           title="Horizontal skew angle in degrees">
+                                </div>
+                                <div class="control-row">
+                                    <label for="skewY">Y: <span id="skewY-value">0deg</span></label>
+                                    <input type="range" id="skewY" min="-45" max="45" value="0"
+                                           title="Vertical skew angle in degrees">
+                                </div>
+                            </div>
+
+                            <button onclick="resetTransform()">Reset All</button>
+                            <div class="transform-output">
+                                <h6>Generated Transform:</h6>
+                                <code id="transform-css">transform: none;</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CSS Custom Properties (Variables) -->
+        <section class="custom-properties-section">
+            <div class="section-header">
+                <h2>CSS Custom Properties (Variables)</h2>
+                <p>Create dynamic, maintainable stylesheets with CSS custom properties.</p>
+            </div>
+
+            <div class="variables-demo">
+                <div class="theme-customizer">
+                    <h4>Live Theme Customizer</h4>
+                    <div class="customizer-content">
+                        <div class="theme-preview">
+                            <div class="preview-card">
+                                <h5>Preview Card</h5>
+                                <p>This card updates in real-time as you adjust the custom properties.</p>
+                                <button class="preview-btn">Action Button</button>
+                            </div>
+                        </div>
+
+                        <div class="customizer-controls">
+                            <div class="control-group">
+                                <label for="primary-color">Primary Color:</label>
+                                <input type="color" id="primary-color" value="#3498db">
+                            </div>
+                            <div class="control-group">
+                                <label for="secondary-color">Secondary Color:</label>
+                                <input type="color" id="secondary-color" value="#2ecc71">
+                            </div>
+                            <div class="control-group">
+                                <label for="accent-color">Accent Color:</label>
+                                <input type="color" id="accent-color" value="#e74c3c">
+                            </div>
+                            <div class="control-group">
+                                <label for="font-size">Font Size: <span id="font-size-value">16px</span></label>
+                                <input type="range" id="font-size" min="12" max="24" value="16">
+                            </div>
+                            <div class="control-group">
+                                <label for="border-radius">Border Radius: <span id="border-radius-value">8px</span></label>
+                                <input type="range" id="border-radius" min="0" max="20" value="8">
+                            </div>
+                            <div class="control-group">
+                                <label for="spacing">Spacing: <span id="spacing-value">16px</span></label>
+                                <input type="range" id="spacing" min="8" max="32" value="16">
+                            </div>
+
+                            <div class="preset-themes">
+                                <h5>Preset Themes</h5>
+                                <button onclick="applyTheme('default')">Default</button>
+                                <button onclick="applyTheme('dark')">Dark</button>
+                                <button onclick="applyTheme('vibrant')">Vibrant</button>
+                                <button onclick="applyTheme('minimal')">Minimal</button>
+                            </div>
+                        </div>
+
+                        <div class="css-output">
+                            <h5>Generated CSS Variables</h5>
+                            <div class="code-block">
+                                <code id="css-variables-output">
+:root {
+  --primary-color: #3498db;
+  --secondary-color: #2ecc71;
+  --accent-color: #e74c3c;
+  --font-size: 16px;
+  --border-radius: 8px;
+  --spacing: 16px;
+}
+                                </code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="variables-examples">
+                    <h4>Advanced Variable Techniques</h4>
+                    <div class="example-grid">
+                        <div class="example-card">
+                            <h5>Calculating Values</h5>
+                            <div class="calc-demo">
+                                <div class="calc-element">
+                                    <p>Width: calc(var(--base-width) * 2)</p>
+                                </div>
+                            </div>
+                            <div class="code-snippet">
+                                <code>
+:root {
+  --base-width: 100px;
+}
+
+.element {
+  width: calc(var(--base-width) * 2);
+  height: calc(var(--base-width) / 2);
+}
+                                </code>
+                            </div>
+                        </div>
+
+                        <div class="example-card">
+                            <h5>Fallback Values</h5>
+                            <div class="fallback-demo">
+                                <div class="fallback-element">
+                                    <p>Uses fallback when --custom-color is undefined</p>
+                                </div>
+                            </div>
+                            <div class="code-snippet">
+                                <code>
+.element {
+  background: var(--custom-color, #ff6b6b);
+  color: var(--text-color, white);
+}
+                                </code>
+                            </div>
+                        </div>
+
+                        <div class="example-card">
+                            <h5>Dynamic Inheritance</h5>
+                            <div class="inheritance-demo">
+                                <div class="parent-element">
+                                    Parent (--local-color: blue)
+                                    <div class="child-element">
+                                        Child (inherits --local-color)
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="code-snippet">
+                                <code>
+.parent {
+  --local-color: blue;
+}
+
+.child {
+  background: var(--local-color);
+}
+                                </code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modern CSS Features -->
+        <section class="modern-features-section">
+            <div class="section-header">
+                <h2>Modern CSS Features</h2>
+                <p>Explore cutting-edge CSS features for modern web development.</p>
+            </div>
+
+            <div class="modern-features-grid">
+                <div class="feature-demo">
+                    <h4>CSS Container Queries</h4>
+                    <div class="container-demo">
+                        <div class="resizable-container">
+                            <div class="container-content">
+                                <h5>Responsive Component</h5>
+                                <p>This component changes layout based on its container size, not viewport size.</p>
+                            </div>
+                        </div>
+                        <div class="resize-controls">
+                            <button onclick="setContainerSize('small')">Small (200px)</button>
+                            <button onclick="setContainerSize('medium')">Medium (400px)</button>
+                            <button onclick="setContainerSize('large')">Large (600px)</button>
+                        </div>
+                    </div>
+                    <div class="code-example">
+                        <code>
+.container {
+  container-type: inline-size;
+}
+
+@container (max-width: 300px) {
+  .content { flex-direction: column; }
+}
+
+@container (min-width: 400px) {
+  .content { flex-direction: row; }
+}
+                        </code>
+                    </div>
+                </div>
+
+                <div class="feature-demo">
+                    <h4>CSS Subgrid</h4>
+                    <div class="subgrid-demo">
+                        <div class="grid-parent">
+                            <div class="grid-item">
+                                <h5>Card 1</h5>
+                                <p>Content that aligns with subgrid</p>
+                                <button>Action</button>
+                            </div>
+                            <div class="grid-item">
+                                <h5>Card 2 with Longer Title</h5>
+                                <p>This card has more content but buttons align perfectly</p>
+                                <button>Action</button>
+                            </div>
+                            <div class="grid-item">
+                                <h5>Card 3</h5>
+                                <p>Short content</p>
+                                <button>Action</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="code-example">
+                        <code>
+.grid-parent {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto auto auto;
+}
+
+.grid-item {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+}
+                        </code>
+                    </div>
+                </div>
+
+                <div class="feature-demo">
+                    <h4>CSS :has() Selector</h4>
+                    <div class="has-selector-demo">
+                        <div class="form-example">
+                            <div class="form-field">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" required>
+                                <span class="error-message">Please enter a valid email</span>
+                            </div>
+                            <div class="form-field">
+                                <label for="password">Password</label>
+                                <input type="password" id="password" required>
+                                <span class="error-message">Password is required</span>
+                            </div>
+                        </div>
+                        <p><em>Try focusing inputs or making them invalid to see :has() in action</em></p>
+                    </div>
+                    <div class="code-example">
+                        <code>
+/* Style parent based on child state */
+.form-field:has(:invalid) {
+  border-color: red;
+}
+
+.form-field:has(:focus) {
+  background: lightblue;
+}
+
+.form-field:has(:invalid) .error-message {
+  display: block;
+}
+                        </code>
+                    </div>
+                </div>
+
+                <div class="feature-demo">
+                    <h4>CSS Logical Properties</h4>
+                    <div class="logical-properties-demo">
+                        <div class="writing-modes">
+                            <div class="writing-mode horizontal-tb">
+                                <h5>Horizontal (English)</h5>
+                                <p>This text flows horizontally with logical properties</p>
+                            </div>
+                            <div class="writing-mode vertical-rl">
+                                <h5>Vertical (Japanese)</h5>
+                                <p>This text flows vertically with the same logical properties</p>
+                            </div>
+                        </div>
+                        <button onclick="toggleWritingMode()">Toggle Writing Mode</button>
+                    </div>
+                    <div class="code-example">
+                        <code>
+.element {
+  margin-inline-start: 20px;    /* left in LTR, right in RTL */
+  margin-inline-end: 20px;      /* right in LTR, left in RTL */
+  margin-block-start: 10px;     /* top */
+  margin-block-end: 10px;       /* bottom */
+  
+  inline-size: 200px;           /* width */
+  block-size: 100px;            /* height */
+}
+                        </code>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Performance & Best Practices -->
+        <section class="performance-section">
+            <div class="section-header">
+                <h2>CSS Performance & Best Practices</h2>
+                <p>Optimize your CSS for better performance and maintainability.</p>
+            </div>
+
+            <div class="performance-demos">
+                <div class="performance-tips">
+                    <div class="tip-card">
+                        <h4>🚀 Selector Performance</h4>
+                        <div class="performance-example">
+                            <div class="good-example">
+                                <h5>✅ Efficient Selectors</h5>
+                                <code>
+.btn { } /* Class selector - Fast */
+#header { } /* ID selector - Fast */
+[data-state="active"] { } /* Attribute - Moderate */
+                                </code>
+                            </div>
+                            <div class="bad-example">
+                                <h5>❌ Inefficient Selectors</h5>
+                                <code>
+* { } /* Universal - Slow */
+.nav ul li a { } /* Deep nesting - Slow */
+div > div > div { } /* Complex - Slow */
+                                </code>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tip-card">
+                        <h4>🎨 Animation Performance</h4>
+                        <div class="animation-performance">
+                            <div class="demo-comparison">
+                                <div class="animation-good">
+                                    <div class="animated-element efficient">Efficient Animation (Transform)</div>
+                                </div>
+                                <div class="animation-bad">
+                                    <div class="animated-element inefficient">Inefficient Animation (Layout)</div>
+                                </div>
+                            </div>
+                            <div class="performance-tips-list">
+                                <h5>Animation Best Practices:</h5>
+                                <ul>
+                                    <li>Use <code>transform</code> and <code>opacity</code></li>
+                                    <li>Avoid animating <code>width</code>, <code>height</code>, <code>top</code>, <code>left</code></li>
+                                    <li>Use <code>will-change</code> property for complex animations</li>
+                                    <li>Prefer <code>transform3d()</code> for hardware acceleration</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tip-card">
+                        <h4>📱 Responsive Performance</h4>
+                        <div class="responsive-performance">
+                            <div class="performance-metrics">
+                                <div class="metric">
+                                    <span class="metric-label">CSS Size:</span>
+                                    <span class="metric-value" id="css-size">~45KB</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">Load Time:</span>
+                                    <span class="metric-value" id="load-time">~120ms</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">Render Blocks:</span>
+                                    <span class="metric-value" id="render-blocks">3</span>
+                                </div>
+                            </div>
+                            <div class="optimization-tips">
+                                <h5>Optimization Strategies:</h5>
+                                <ul>
+                                    <li>Minimize and compress CSS files</li>
+                                    <li>Use critical CSS for above-the-fold content</li>
+                                    <li>Load non-critical CSS asynchronously</li>
+                                    <li>Remove unused CSS with tools like PurgeCSS</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="css-architecture">
+                    <h4>🏗️ CSS Architecture Patterns</h4>
+                    <div class="architecture-examples">
+                        <div class="methodology">
+                            <h5>BEM Methodology</h5>
+                            <div class="bem-example">
+                                <div class="card card--featured">
+                                    <div class="card__header">
+                                        <h6 class="card__title">Featured Card</h6>
+                                    </div>
+                                    <div class="card__body">
+                                        <p class="card__text">This demonstrates BEM naming convention.</p>
+                                    </div>
+                                    <div class="card__footer">
+                                        <button class="card__button card__button--primary">Action</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="code-example">
+                                <code>
+/* Block */
+.card { }
+
+/* Element */
+.card__header { }
+.card__title { }
+.card__button { }
+
+/* Modifier */
+.card--featured { }
+.card__button--primary { }
+                                </code>
+                            </div>
+                        </div>
+
+                        <div class="methodology">
+                            <h5>Utility-First CSS</h5>
+                            <div class="utility-example">
+                                <div class="p-4 bg-blue-500 text-white rounded-lg shadow-lg">
+                                    <h6 class="text-xl font-bold mb-2">Utility Classes</h6>
+                                    <p class="mb-4">Built with utility classes for rapid development.</p>
+                                    <button class="bg-white text-blue-500 px-4 py-2 rounded hover:bg-gray-100">
+                                        Action
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="code-example">
+                                <code>
+/* Utility classes */
+.p-4 { padding: 1rem; }
+.bg-blue-500 { background-color: #3b82f6; }
+.text-white { color: white; }
+.rounded-lg { border-radius: 0.5rem; }
+.shadow-lg { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+                                </code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final Challenge -->
+        <section class="final-challenge">
+            <div class="section-header">
+                <h2>🎯 Final Challenge: Complete CSS Showcase</h2>
+                <p>Apply everything you've learned to create an advanced, interactive component.</p>
+            </div>
+
+            <div class="challenge-container">
+                <div class="challenge-brief">
+                    <h4>Challenge: Advanced Card Component</h4>
+                    <div class="requirements">
+                        <h5>Requirements:</h5>
+                        <ul>
+                            <li>Use CSS Custom Properties for theming</li>
+                            <li>Implement smooth hover animations (transform + opacity only)</li>
+                            <li>Add 3D transform effects</li>
+                            <li>Include responsive behavior without media queries (container queries or clamp())</li>
+                            <li>Use modern CSS features like :has(), logical properties, or subgrid</li>
+                            <li>Follow BEM methodology for class names</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="challenge-workspace">
+                    <div class="challenge-editor">
+                        <h5>Your CSS Solution</h5>
+                        <textarea id="final-challenge-css" placeholder="Write your advanced CSS here...">/* Advanced Card Component Challenge */
+
+:root {
+  --card-bg: #ffffff;
+  --card-shadow: rgba(0, 0, 0, 0.1);
+  --card-border-radius: 12px;
+  --card-padding: clamp(1rem, 4vw, 2rem);
+  --primary-color: #3b82f6;
+  --text-color: #1f2937;
+}
+
+.card-showcase {
+  /* Your CSS here */
+}
+
+.card-showcase__header {
+  /* Header styles */
+}
+
+.card-showcase__body {
+  /* Body styles */
+}
+
+.card-showcase__footer {
+  /* Footer styles */
+}</textarea>
+                        <button class="test-solution-btn" onclick="applyChallengeCSS()">Test Solution</button>
+                    </div>
+
+                    <div class="challenge-preview">
+                        <h5>Live Preview</h5>
+                        <div class="challenge-result">
+                            <div class="card-showcase" id="challenge-card">
+                                <div class="card-showcase__header">
+                                    <h6>Advanced Card</h6>
+                                    <span class="card-showcase__badge">Premium</span>
+                                </div>
+                                <div class="card-showcase__body">
+                                    <p>This card demonstrates advanced CSS techniques including custom properties, transforms, and modern features.</p>
+                                </div>
+                                <div class="card-showcase__footer">
+                                    <button class="card-showcase__button">Learn More</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="challenge-feedback" id="challenge-feedback">
+                            <p>Apply your CSS to see the results and get feedback!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- JavaScript for Interactive Features -->
+    <script>
+        // Demo tab switching
+        document.querySelectorAll('.demo-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs and demos
+                document.querySelectorAll('.demo-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.animation-demo').forEach(d => d.classList.remove('active'));
+                
+                // Add active class to clicked tab and corresponding demo
+                tab.classList.add('active');
+                const demoId = tab.getAttribute('data-demo');
+                document.getElementById(demoId).classList.add('active');
+            });
+        });
+
+        // Basic animation replay
+        function replayBasicAnimations() {
+            const boxes = document.querySelectorAll('.basic-animations .animation-box');
+            boxes.forEach((box, index) => {
+                box.style.animation = 'none';
+                setTimeout(() => {
+                    box.style.animation = '';
+                }, index * 200);
+            });
+        }
+
+        // Toggle animations
+        function toggleAnimation(className) {
+            const element = document.querySelector('.' + className);
+            element.style.animationPlayState = 
+                element.style.animationPlayState === 'paused' ? 'running' : 'paused';
+        }
+
+        // Animation properties control
+        function applyAnimationProperties() {
+            const box = document.getElementById('property-box');
+            const duration = document.getElementById('duration-slider').value + 's';
+            const delay = document.getElementById('delay-slider').value + 's';
+            const timingFunction = document.getElementById('timing-function').value;
+            const iterationCount = document.getElementById('iteration-count').value;
+            const direction = document.getElementById('direction').value;
+            const fillMode = document.getElementById('fill-mode').value;
+
+            const animationCSS = `slideScale ${duration} ${timingFunction} ${delay} ${iterationCount} ${direction} ${fillMode}`;
+            box.style.animation = animationCSS;
+            
+            document.getElementById('generated-animation-css').textContent = `animation: ${animationCSS};`;
+        }
+
+        // Update sliders
+        document.querySelectorAll('input[type="range"]').forEach(slider => {
+            slider.addEventListener('input', (e) => {
+                const valueSpan = document.getElementById(e.target.id + '-value');
+                if (valueSpan) {
+                    const value = e.target.value;
+                    const unit = e.target.id.includes('duration') || e.target.id.includes('delay') ? 's' :
+                                e.target.id.includes('deg') || e.target.id.includes('rotate') || e.target.id.includes('skew') ? 'deg' :
+                                e.target.id.includes('px') || e.target.id.includes('font-size') || e.target.id.includes('border-radius') || e.target.id.includes('spacing') ? 'px' : '';
+                    valueSpan.textContent = value + unit;
+                }
+            });
+        });
+
+        // Interactive animation triggers
+        function triggerClickAnimation(element, animationType) {
+            element.classList.add(animationType + '-animation');
+            setTimeout(() => {
+                element.classList.remove(animationType + '-animation');
+            }, 1000);
+        }
+
+        // Transform functions
+        function applyTransform(element, transform) {
+            element.style.transform = transform;
+            setTimeout(() => {
+                element.style.transform = '';
+            }, 2000);
+        }
+
+        // 3D Cube controls
+        let cubeRotation = { x: 0, y: 0, z: 0 };
+
+        function rotateCube(axis, degrees) {
+            cubeRotation[axis.slice(-1).toLowerCase()] += degrees;
+            updateCube();
+        }
+
+        function resetCube() {
+            cubeRotation = { x: 0, y: 0, z: 0 };
+            updateCube();
+        }
+
+        function updateCube() {
+            const cube = document.querySelector('.cube');
+            cube.style.transform = `rotateX(${cubeRotation.x}deg) rotateY(${cubeRotation.y}deg) rotateZ(${cubeRotation.z}deg)`;
+        }
+
+        // Transform playground
+        function updateTransform() {
+            const target = document.getElementById('transform-target');
+            const translateX = document.getElementById('translateX').value;
+            const translateY = document.getElementById('translateY').value;
+            const rotate = document.getElementById('rotate').value;
+            const scale = document.getElementById('scale').value;
+            const skewX = document.getElementById('skewX').value;
+            const skewY = document.getElementById('skewY').value;
+
+            const transform = `translate(${translateX}px, ${translateY}px) rotate(${rotate}deg) scale(${scale}) skew(${skewX}deg, ${skewY}deg)`;
+            target.style.transform = transform;
+            document.getElementById('transform-css').textContent = `transform: ${transform};`;
+        }
+
+        function resetTransform() {
+            ['translateX', 'translateY', 'rotate', 'skewX', 'skewY'].forEach(id => {
+                document.getElementById(id).value = 0;
+                const valueSpan = document.getElementById(id + '-value');
+                if (valueSpan) valueSpan.textContent = '0' + (id.includes('rotate') || id.includes('skew') ? 'deg' : 'px');
+            });
+            document.getElementById('scale').value = 1;
+            document.getElementById('scale-value').textContent = '1';
+            updateTransform();
+        }
+
+        // Add event listeners for transform controls
+        ['translateX', 'translateY', 'rotate', 'scale', 'skewX', 'skewY'].forEach(id => {
+            document.getElementById(id).addEventListener('input', updateTransform);
+        });
+
+        // CSS Variables theme customizer
+        function updateCSSVariable(property, value) {
+            document.documentElement.style.setProperty(property, value);
+            updateCSSOutput();
+        }
+
+        function updateCSSOutput() {
+            const root = document.documentElement;
+            const primaryColor = root.style.getPropertyValue('--primary-color') || '#3498db';
+            const secondaryColor = root.style.getPropertyValue('--secondary-color') || '#2ecc71';
+            const accentColor = root.style.getPropertyValue('--accent-color') || '#e74c3c';
+            const fontSize = root.style.getPropertyValue('--font-size') || '16px';
+            const borderRadius = root.style.getPropertyValue('--border-radius') || '8px';
+            const spacing = root.style.getPropertyValue('--spacing') || '16px';
+
+            document.getElementById('css-variables-output').textContent = `:root {
+  --primary-color: ${primaryColor};
+  --secondary-color: ${secondaryColor};
+  --accent-color: ${accentColor};
+  --font-size: ${fontSize};
+  --border-radius: ${borderRadius};
+  --spacing: ${spacing};
+}`;
+        }
+
+        // Theme presets
+        function applyTheme(themeName) {
+            const themes = {
+                default: {
+                    '--primary-color': '#3498db',
+                    '--secondary-color': '#2ecc71',
+                    '--accent-color': '#e74c3c',
+                    '--font-size': '16px',
+                    '--border-radius': '8px',
+                    '--spacing': '16px'
+                },
+                dark: {
+                    '--primary-color': '#1a202c',
+                    '--secondary-color': '#2d3748',
+                    '--accent-color': '#ed64a6',
+                    '--font-size': '16px',
+                    '--border-radius': '4px',
+                    '--spacing': '20px'
+                },
+                vibrant: {
+                    '--primary-color': '#ff6b6b',
+                    '--secondary-color': '#4ecdc4',
+                    '--accent-color': '#45b7d1',
+                    '--font-size': '18px',
+                    '--border-radius': '16px',
+                    '--spacing': '24px'
+                },
+                minimal: {
+                    '--primary-color': '#2c3e50',
+                    '--secondary-color': '#ecf0f1',
+                    '--accent-color': '#3498db',
+                    '--font-size': '14px',
+                    '--border-radius': '2px',
+                    '--spacing': '12px'
+                }
+            };
+
+            const theme = themes[themeName];
+            Object.entries(theme).forEach(([property, value]) => {
+                document.documentElement.style.setProperty(property, value);
+                const input = document.querySelector(`input[data-property="${property}"]`);
+                if (input) input.value = value;
+            });
+            updateCSSOutput();
+        }
+
+        // Color and range input listeners for theme customizer
+        document.getElementById('primary-color').addEventListener('input', (e) => {
+            updateCSSVariable('--primary-color', e.target.value);
+        });
+
+        document.getElementById('secondary-color').addEventListener('input', (e) => {
+            updateCSSVariable('--secondary-color', e.target.value);
+        });
+
+        document.getElementById('accent-color').addEventListener('input', (e) => {
+            updateCSSVariable('--accent-color', e.target.value);
+        });
+
+        document.getElementById('font-size').addEventListener('input', (e) => {
+            updateCSSVariable('--font-size', e.target.value + 'px');
+        });
+
+        document.getElementById('border-radius').addEventListener('input', (e) => {
+            updateCSSVariable('--border-radius', e.target.value + 'px');
+        });
+
+        document.getElementById('spacing').addEventListener('input', (e) => {
+            updateCSSVariable('--spacing', e.target.value + 'px');
+        });
+
+        // Modern CSS features demos
+        function setContainerSize(size) {
+            const container = document.querySelector('.resizable-container');
+            const sizes = {
+                small: '200px',
+                medium: '400px',
+                large: '600px'
+            };
+            container.style.width = sizes[size];
+        }
+
+        function toggleWritingMode() {
+            const elements = document.querySelectorAll('.writing-mode');
+            elements.forEach(el => {
+                el.style.writingMode = 
+                    el.style.writingMode === 'vertical-rl' ? 'horizontal-tb' : 'vertical-rl';
+            });
+        }
+
+        // Final challenge
+        function applyChallengeCSS() {
+            const css = document.getElementById('final-challenge-css').value;
+            const styleElement = document.createElement('style');
+            styleElement.textContent = css;
+            
+            // Remove previous challenge styles
+            const oldStyle = document.getElementById('challenge-styles');
+            if (oldStyle) oldStyle.remove();
+            
+            styleElement.id = 'challenge-styles';
+            document.head.appendChild(styleElement);
+            
+            // Provide feedback
+            const feedback = document.getElementById('challenge-feedback');
+            feedback.innerHTML = `
+                <h6>✅ CSS Applied Successfully!</h6>
+                <p>Your styles have been applied. Check how your card looks and experiment with different properties!</p>
+                <p><strong>Tips:</strong> Try adding hover effects, 3D transforms, or custom properties for theming.</p>
+            `;
+            feedback.className = 'challenge-feedback success';
+        }
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const animation = entry.target.dataset.animation;
+                    entry.target.classList.add(`animate-${animation}`);
+                }
+            });
+        }, observerOptions);
+
+        // Observe scroll items
+        document.querySelectorAll('.scroll-item').forEach(item => {
+            observer.observe(item);
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            updateCSSOutput();
+            // Start some animations
+            setTimeout(replayBasicAnimations, 1000);
+        });
+    </script>
+</body>
+</html>
